@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "org_id": "ORG-SB-99",
+    "last_updated": "2026-03-19T11:30:00Z"
+  },
+  "organizational_context": {
+    "industry_sector": "Finance",
+    "geographic_location": ["Global"]
+  },
+  "technology_stack": {
+    "inventory_type": "CPE_List",
+    "assets": [
+      { "asset_name": "SWIFT Gateway", "cpe": "cpe:2.3:a:swift:alliance_gateway:7.4:*:*:*:*:*:*:*", "criticality": 5 },
+      { "asset_name": "Oracle Database", "cpe": "cpe:2.3:a:oracle:database_server:19c:*:*:*:*:*:*:*", "criticality": 4 }
+    ]
+  },
+  "risk_profile": {
+    "critical_assets": ["Customer Financial Records", "Transaction Processing"],
+    "threat_landscape": ["T1110 - Brute Force", "FIN7"]
+  }
+}
