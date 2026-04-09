@@ -18,7 +18,7 @@ Infrastructure/: Holds the misp installation guides and docker configs.
 Profiling/: Contains the organization profile schema and json instances.
 Analytics/: Home for NLP and machine learning source code.
 The Team
-ZeXin Zhao: Team leader and machine learning.
+Zexin Zhao: Team leader and machine learning.
 Maaz Arshad Beg: Technical lead and system integration.
 Aini Li: Text analysis specialist and scrum master.
 Jiarui Li: Organization profiling.
