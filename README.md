@@ -20,6 +20,6 @@ Analytics/: Home for NLP and machine learning source code.
 The Team
 ZeXin Zhao: Team leader and machine learning.
 Maaz Arshad Beg: Technical lead and system integration.
-Aini Li: Text analysis specialist.
+Aini Li: Text analysis specialist and scrum master.
 Jiarui Li: Organization profiling.
 Freshin Frances: Project support.
