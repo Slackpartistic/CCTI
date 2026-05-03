@@ -1,6 +1,5 @@
 .DS_Store
-<<<<<<< HEAD
-=======
+
 
 # Large cleaned data outputs (regenerate with filtering/cti_filter.py)
 data/cleaned/*.json
@@ -18,4 +17,3 @@ env/
 
 # ChromaDB vector store (regenerate with stix_ingestor.py)
 chroma_db/
->>>>>>> cbb3626 (cleanup of project directory for global use)
