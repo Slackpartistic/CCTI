@@ -1,0 +1,414 @@
+"""
+Threats / Display endpoints — DEV-XX
+====================================
+
+User Story
+----------
+As system developers, we want to display CTI analysis results in a simple
+interface so that users can easily understand the extracted threat
+information.
+
+Acceptance Criteria
+-------------------
+1. CTI data is displayed in a readable format (table or UI).
+2. Extracted entities (threat actors, malware, industries) are visible.
+3. Severity and summary fields are displayed.
+4. Data is loaded from pipeline output (JSON or API).
+
+Module responsibilities
+-----------------------
+This module exposes a thin REST surface that the static frontend consumes:
+
+  - ``GET  /api/v1/threats``         — paged & filtered list of cleaned IoCs.
+  - ``GET  /api/v1/threats/{uuid}``  — single attribute detail.
+  - ``GET  /api/v1/threats/stats``   — counts, drop-reasons, severity histogram.
+  - ``GET  /api/v1/entities``        — extracted entities from the NER pipeline.
+  - ``GET  /``                       — serves the static HTML dashboard.
+
+All endpoints read from the cleaned dataset produced by
+``filtering/cti_filter.py`` (default: ``data/cleaned/misp_filtered_<DATE>.json``)
+and the NER results produced by ``ner/ner_cti.py``. Filenames may be
+overridden by the ``CCTI_CLEANED_DIR`` and ``CCTI_NER_FILE`` environment
+variables.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import sys
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+
+# --------------------------------------------------------------------------- #
+# Logging — match the api.py convention.
+# --------------------------------------------------------------------------- #
+logger = logging.getLogger("Threats_API")
+
+
+# --------------------------------------------------------------------------- #
+# Path resolution
+# --------------------------------------------------------------------------- #
+# Repo layout (relative to this file):
+#   CCTI/
+#   ├── cti_microservice_v1/threats_endpoints.py  <- this file
+#   ├── cti_microservice_v1/static/index.html
+#   ├── data/cleaned/misp_filtered_<DATE>.json
+#   └── ner/ner_results_v3.json
+_HERE = Path(__file__).resolve().parent
+_REPO_ROOT = _HERE.parent
+_DEFAULT_CLEANED_DIR = _REPO_ROOT / "data" / "cleaned"
+_DEFAULT_NER_FILE = _REPO_ROOT / "ner" / "ner_results_v3.json"
+_STATIC_DIR = _HERE / "static"
+
+
+def _cleaned_dir() -> Path:
+    return Path(os.getenv("CCTI_CLEANED_DIR", str(_DEFAULT_CLEANED_DIR)))
+
+
+def _ner_file() -> Path:
+    return Path(os.getenv("CCTI_NER_FILE", str(_DEFAULT_NER_FILE)))
+
+
+# --------------------------------------------------------------------------- #
+# Declarative rules (severity heuristic, NER label keywords, UI tunables)
+# --------------------------------------------------------------------------- #
+# We re-use ``filtering/rules.json`` rather than maintaining a second source
+# of truth. Everything UI-tunable lives under the ``ui`` key; severity rules
+# under ``severity``; NER mapping under ``ner_label_keywords``.
+_FILTERING_PKG = _REPO_ROOT / "filtering"
+if str(_FILTERING_PKG) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+try:
+    # ``load_rules()`` already merges hardcoded fallbacks for every key, so
+    # this call is safe even on a fresh clone where rules.json is missing.
+    from filtering.cti_filter import load_rules as _load_filter_rules
+    _RULES: Dict[str, Any] = _load_filter_rules()
+except Exception as exc:  # noqa: BLE001
+    logging.getLogger("Threats_API").warning(
+        "Could not load filtering rules.json (%s); using inline fallbacks.", exc)
+    _RULES = {}
+
+_SEVERITY_RULES = _RULES.get("severity") or {}
+_HIGH_RISK_CATEGORIES = set(_SEVERITY_RULES.get("high_risk_categories") or [
+    "Payload delivery", "Payload installation",
+    "Persistence mechanism", "Financial fraud",
+])
+_MEDIUM_RISK_CATEGORIES = set(_SEVERITY_RULES.get("medium_risk_categories") or [
+    "Network activity", "Artifacts dropped", "Attribution", "Targeting data",
+])
+_HIGH_RISK_TAGS = {t.lower() for t in (_SEVERITY_RULES.get("high_risk_tags")
+                                        or ["tlp:red", "apt", "ransomware"])}
+
+_NER_KEYWORDS: Dict[str, List[str]] = (_RULES.get("ner_label_keywords") or {
+    "threat_actors": ["threat", "actor", "apt"],
+    "malware":       ["malware", "tool"],
+    "industries":    ["industry", "sector"],
+})
+
+_UI = _RULES.get("ui") or {}
+DEFAULT_PAGE_SIZE: int = int(os.getenv("DASHBOARD_DEFAULT_PAGE_SIZE",
+                                       _UI.get("default_page_size", 50)))
+MAX_PAGE_SIZE: int = int(os.getenv("DASHBOARD_MAX_PAGE_SIZE",
+                                   _UI.get("max_page_size", 500)))
+STATS_TOP_TYPES: int = int(os.getenv("DASHBOARD_STATS_TOP_TYPES",
+                                     _UI.get("stats_top_types", 25)))
+SIDEBAR_TOP_CATEGORIES: int = int(os.getenv("DASHBOARD_SIDEBAR_TOP_CATEGORIES",
+                                            _UI.get("sidebar_top_categories", 12)))
+ENTITIES_PER_BUCKET: int = int(os.getenv("DASHBOARD_ENTITIES_PER_BUCKET",
+                                         _UI.get("entities_per_bucket", 50)))
+
+
+# --------------------------------------------------------------------------- #
+# Pydantic response models
+# --------------------------------------------------------------------------- #
+class ThreatRecord(BaseModel):
+    """Public projection of one cleaned MISP attribute."""
+    id: str
+    uuid: str = ""
+    type: str
+    category: str
+    value: str
+    severity: str = Field(..., description="low | medium | high | critical")
+    to_ids: bool = False
+    comment: str = ""
+    timestamp: str = ""
+    event_id: str = ""
+    event_info: str = ""
+    tags: List[str] = []
+
+
+class ThreatPage(BaseModel):
+    items: List[ThreatRecord]
+    total: int
+    page: int
+    page_size: int
+
+
+class StatsResponse(BaseModel):
+    total: int
+    by_category: Dict[str, int]
+    by_severity: Dict[str, int]
+    by_type: Dict[str, int]
+    drop_reasons: Dict[str, int] = {}
+    source_file: str
+
+
+class EntityList(BaseModel):
+    threat_actors: List[str] = []
+    malware: List[str] = []
+    industries: List[str] = []
+    other: Dict[str, List[str]] = {}
+
+
+# --------------------------------------------------------------------------- #
+# Severity heuristic — driven by ``filtering/rules.json`` (severity section).
+# Pure function; trivially unit-testable.
+# --------------------------------------------------------------------------- #
+def derive_severity(attr: Dict[str, Any]) -> str:
+    """Project a MISP attribute onto our 4-level severity scale.
+
+    The mapping is intentionally simple — it's a placeholder until the
+    recommendation_engine.py scoring is wired in (DEV-future). Edit
+    ``filtering/rules.json`` (``severity`` block) to tune without code changes.
+    """
+    tags_lower = {str(t).lower() for t in attr.get("tags") or []}
+    if tags_lower & _HIGH_RISK_TAGS:
+        return "critical"
+    cat = attr.get("category", "")
+    if cat in _HIGH_RISK_CATEGORIES:
+        return "high"
+    if cat in _MEDIUM_RISK_CATEGORIES:
+        return "medium"
+    return "low"
+
+
+# --------------------------------------------------------------------------- #
+# Cached loaders — pipeline output rarely changes within a process lifetime,
+# but ``reload_cache()`` lets the UI force a refresh after a new run.
+# --------------------------------------------------------------------------- #
+@lru_cache(maxsize=1)
+def _latest_cleaned_path() -> Optional[Path]:
+    """Resolve the most recent ``misp_filtered_*.json`` in the cleaned dir."""
+    cleaned_dir = _cleaned_dir()
+    if not cleaned_dir.is_dir():
+        return None
+    candidates = sorted(cleaned_dir.glob("misp_filtered_*.json"))
+    return candidates[-1] if candidates else None
+
+
+@lru_cache(maxsize=1)
+def _load_cleaned() -> List[Dict[str, Any]]:
+    path = _latest_cleaned_path()
+    if path is None:
+        logger.warning("No cleaned dataset found under %s", _cleaned_dir())
+        return []
+    logger.info("Loading cleaned dataset: %s", path)
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.error("Failed to load %s: %s", path, exc)
+        return []
+
+    # Attach a derived ``severity`` once per load — keeps the hot path cheap.
+    for attr in data:
+        attr["severity"] = derive_severity(attr)
+    return data
+
+
+@lru_cache(maxsize=1)
+def _load_stats_file() -> Dict[str, Any]:
+    """Load the companion stats JSON if present (drop-reason counters)."""
+    path = _latest_cleaned_path()
+    if path is None:
+        return {}
+    stats_path = path.with_name(path.name.replace("misp_filtered_", "misp_filter_stats_"))
+    if not stats_path.exists():
+        return {}
+    try:
+        with stats_path.open("r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("Could not read stats file %s: %s", stats_path, exc)
+        return {}
+
+
+@lru_cache(maxsize=1)
+def _load_entities() -> Dict[str, List[str]]:
+    """Aggregate NER results into entity buckets the UI can render."""
+    path = _ner_file()
+    if not path.exists():
+        return {"threat_actors": [], "malware": [], "industries": [], "other": {}}
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("Could not read NER file %s: %s", path, exc)
+        return {"threat_actors": [], "malware": [], "industries": [], "other": {}}
+
+    # The NER output may be either a flat list of {label, text} pairs or a
+    # nested {filename: [...]} mapping — handle both.
+    flat: List[Dict[str, Any]] = []
+    if isinstance(payload, list):
+        flat = payload
+    elif isinstance(payload, dict):
+        for value in payload.values():
+            if isinstance(value, list):
+                flat.extend(value)
+
+    buckets: Dict[str, set[str]] = {bucket: set() for bucket in _NER_KEYWORDS}
+    other: Dict[str, set[str]] = {}
+    for ent in flat:
+        if not isinstance(ent, dict):
+            continue
+        label = (ent.get("label") or ent.get("type") or "").lower()
+        text = (ent.get("text") or ent.get("entity") or "").strip()
+        if not text:
+            continue
+        # Walk the keyword map from ``rules.json`` and assign on first match;
+        # anything unmatched falls into ``other`` keyed by raw label.
+        placed = False
+        for bucket, keywords in _NER_KEYWORDS.items():
+            if any(kw.lower() in label for kw in keywords):
+                buckets.setdefault(bucket, set()).add(text)
+                placed = True
+                break
+        if not placed:
+            other.setdefault(label or "unlabelled", set()).add(text)
+
+    return {
+        **{bucket: sorted(values) for bucket, values in buckets.items()},
+        "other": {k: sorted(v) for k, v in other.items()},
+    }
+
+
+def reload_cache() -> None:
+    """Drop cached pipeline output — call after re-running the filter."""
+    _latest_cleaned_path.cache_clear()
+    _load_cleaned.cache_clear()
+    _load_stats_file.cache_clear()
+    _load_entities.cache_clear()
+
+
+# --------------------------------------------------------------------------- #
+# Router
+# --------------------------------------------------------------------------- #
+router = APIRouter()
+
+
+def _matches(attr: Dict[str, Any], q: Optional[str]) -> bool:
+    if not q:
+        return True
+    q_lower = q.lower()
+    return any(q_lower in str(attr.get(field, "")).lower()
+               for field in ("value", "comment", "event_info", "type", "category"))
+
+
+@router.get("/api/v1/threats", response_model=ThreatPage, tags=["Threat Intelligence"])
+async def list_threats(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(DEFAULT_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
+    category: Optional[str] = None,
+    severity: Optional[str] = Query(None, pattern="^(low|medium|high|critical)$"),
+    type_: Optional[str] = Query(None, alias="type"),
+    q: Optional[str] = Query(None, description="Free-text search across value/comment/event."),
+):
+    """Return a filtered & paginated slice of the cleaned dataset."""
+    data = _load_cleaned()
+
+    def keep(attr: Dict[str, Any]) -> bool:
+        if category and attr.get("category") != category:
+            return False
+        if severity and attr.get("severity") != severity:
+            return False
+        if type_ and attr.get("type") != type_:
+            return False
+        return _matches(attr, q)
+
+    filtered = [a for a in data if keep(a)]
+    start = (page - 1) * page_size
+    items = filtered[start:start + page_size]
+    return ThreatPage(items=items, total=len(filtered), page=page, page_size=page_size)
+
+
+@router.get("/api/v1/threats/stats", response_model=StatsResponse, tags=["Threat Intelligence"])
+async def threats_stats():
+    """Aggregate counts plus drop-reason breakdown from the last filter run."""
+    data = _load_cleaned()
+    stats = _load_stats_file()
+    by_category: Dict[str, int] = {}
+    by_severity: Dict[str, int] = {"low": 0, "medium": 0, "high": 0, "critical": 0}
+    by_type: Dict[str, int] = {}
+    for a in data:
+        by_category[a["category"]] = by_category.get(a["category"], 0) + 1
+        by_severity[a["severity"]] = by_severity.get(a["severity"], 0) + 1
+        by_type[a["type"]] = by_type.get(a["type"], 0) + 1
+    source = _latest_cleaned_path()
+    return StatsResponse(
+        total=len(data),
+        by_category=dict(sorted(by_category.items(), key=lambda kv: -kv[1])),
+        by_severity=by_severity,
+        by_type=dict(sorted(by_type.items(), key=lambda kv: -kv[1])[:STATS_TOP_TYPES]),
+        drop_reasons=stats.get("drop_reasons", {}),
+        source_file=str(source) if source else "",
+    )
+
+
+@router.get("/api/v1/threats/{uuid}", response_model=ThreatRecord, tags=["Threat Intelligence"])
+async def get_threat(uuid: str):
+    """Fetch one cleaned attribute by UUID."""
+    for attr in _load_cleaned():
+        if attr.get("uuid") == uuid or attr.get("id") == uuid:
+            return ThreatRecord(**attr)
+    raise HTTPException(status_code=404, detail=f"No threat found with uuid={uuid}")
+
+
+@router.get("/api/v1/entities", response_model=EntityList, tags=["Threat Intelligence"])
+async def list_entities():
+    """Entities (threat actors, malware, industries) extracted by NER."""
+    return EntityList(**_load_entities())
+
+
+@router.post("/api/v1/admin/reload", tags=["System"])
+async def reload_pipeline_cache():
+    """Force a re-read of pipeline outputs (useful after a fresh filter run)."""
+    reload_cache()
+    return {"status": "ok", "message": "Pipeline output cache cleared."}
+
+
+@router.get("/api/v1/config", tags=["System"])
+async def ui_config():
+    """Surface UI tunables so the dashboard isn't shipped with magic numbers.
+
+    Frontend fetches this on startup; falls back to its own defaults if the
+    request fails. All values are env-var or rules.json-overridable on the server.
+    """
+    return {
+        "apiBase": "/api/v1",
+        "pageSize": DEFAULT_PAGE_SIZE,
+        "maxPageSize": MAX_PAGE_SIZE,
+        "categoriesShown": SIDEBAR_TOP_CATEGORIES,
+        "entitiesShown": ENTITIES_PER_BUCKET,
+        "severities": ["critical", "high", "medium", "low"],
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Static frontend
+# --------------------------------------------------------------------------- #
+@router.get("/", include_in_schema=False)
+async def index():
+    """Serve the dashboard HTML at the root path."""
+    index_path = _STATIC_DIR / "index.html"
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail="Dashboard not deployed.")
+    return FileResponse(index_path)

@@ -1,0 +1,34 @@
+{
+  "seen": 881507,
+  "kept": 669274,
+  "dropped": 212233,
+  "drop_reasons": {
+    "duplicate": 210476,
+    "noise_type": 950,
+    "empty_or_short_value": 521,
+    "private_ip": 200,
+    "invalid_ip": 36,
+    "noise_category": 33,
+    "value_too_long": 17
+  },
+  "config": {
+    "noise_categories": [
+      "Internal reference",
+      "Person",
+      "Support Tool"
+    ],
+    "noise_type_prefixes": [
+      "comment",
+      "email-header",
+      "email-message-id",
+      "email-reply-to",
+      "email-subject",
+      "named pipe",
+      "phone-number",
+      "whois-"
+    ],
+    "require_to_ids": false,
+    "drop_private_ips": true,
+    "dedup_strategy": "latest"
+  }
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CCTI — Threat Intelligence Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Subtle scrollbar in WebKit; doesn't fight Tailwind. */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: #1f2937; }
+  .sev-low      { background:#374151; color:#d1d5db; }
+  .sev-medium   { background:#854d0e; color:#fef3c7; }
+  .sev-high     { background:#9a3412; color:#fed7aa; }
+  .sev-critical { background:#7f1d1d; color:#fecaca; }
+  .ellipsis     { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:42ch; }
+</style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+<header class="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+  <div>
+    <h1 class="text-2xl font-semibold">CCTI Threat Dashboard</h1>
+    <p id="source-line" class="text-sm text-gray-400">Loading pipeline output…</p>
+  </div>
+  <button id="refresh-btn"
+          class="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 text-sm font-medium">
+    Reload pipeline cache
+  </button>
+</header>
+
+<main class="grid grid-cols-12 gap-6 p-6">
+  <!-- Stats / sidebar (left) -->
+  <aside class="col-span-12 lg:col-span-3 space-y-6">
+    <section class="bg-gray-800 rounded-lg p-4">
+      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">Overview</h2>
+      <div id="stats-overview" class="space-y-2 text-sm">
+        <div class="flex justify-between"><span>Total IoCs</span><span id="stat-total">–</span></div>
+        <div class="flex justify-between"><span class="sev-critical px-2 rounded">Critical</span><span id="sev-critical">–</span></div>
+        <div class="flex justify-between"><span class="sev-high     px-2 rounded">High</span>    <span id="sev-high">–</span></div>
+        <div class="flex justify-between"><span class="sev-medium   px-2 rounded">Medium</span>  <span id="sev-medium">–</span></div>
+        <div class="flex justify-between"><span class="sev-low      px-2 rounded">Low</span>     <span id="sev-low">–</span></div>
+      </div>
+    </section>
+
+    <section class="bg-gray-800 rounded-lg p-4">
+      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">By category</h2>
+      <ul id="by-category" class="text-sm space-y-1"></ul>
+    </section>
+
+    <section class="bg-gray-800 rounded-lg p-4">
+      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">Drop reasons</h2>
+      <ul id="drop-reasons" class="text-sm space-y-1 text-gray-300"></ul>
+    </section>
+
+    <section class="bg-gray-800 rounded-lg p-4">
+      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">Entities (NER)</h2>
+      <div class="space-y-3 text-sm">
+        <details open>
+          <summary class="cursor-pointer text-gray-300">Threat actors</summary>
+          <ul id="ent-threat-actors" class="ml-3 mt-1 list-disc list-inside text-gray-400"></ul>
+        </details>
+        <details>
+          <summary class="cursor-pointer text-gray-300">Malware</summary>
+          <ul id="ent-malware" class="ml-3 mt-1 list-disc list-inside text-gray-400"></ul>
+        </details>
+        <details>
+          <summary class="cursor-pointer text-gray-300">Industries</summary>
+          <ul id="ent-industries" class="ml-3 mt-1 list-disc list-inside text-gray-400"></ul>
+        </details>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Threat list (right) -->
+  <section class="col-span-12 lg:col-span-9 bg-gray-800 rounded-lg p-4">
+    <div class="flex flex-wrap items-end gap-3 mb-4">
+      <input id="q" type="text" placeholder="Search value, comment, event…"
+             class="bg-gray-900 rounded-md px-3 py-2 text-sm w-72 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <select id="filter-severity"
+              class="bg-gray-900 rounded-md px-3 py-2 text-sm">
+        <option value="">All severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="filter-category" class="bg-gray-900 rounded-md px-3 py-2 text-sm">
+        <option value="">All categories</option>
+      </select>
+      <select id="filter-type" class="bg-gray-900 rounded-md px-3 py-2 text-sm">
+        <option value="">All types</option>
+      </select>
+      <span id="row-count" class="ml-auto text-sm text-gray-400">–</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead>
+          <tr class="text-left text-gray-400 border-b border-gray-700">
+            <th class="px-3 py-2">Severity</th>
+            <th class="px-3 py-2">Category</th>
+            <th class="px-3 py-2">Type</th>
+            <th class="px-3 py-2">Value</th>
+            <th class="px-3 py-2">Event</th>
+            <th class="px-3 py-2">Tags</th>
+          </tr>
+        </thead>
+        <tbody id="threats-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="flex items-center justify-between mt-4 text-sm">
+      <button id="prev-btn" class="px-3 py-1.5 rounded-md bg-gray-700 hover:bg-gray-600 disabled:opacity-40">‹ Prev</button>
+      <span id="page-label" class="text-gray-400">Page 1</span>
+      <button id="next-btn" class="px-3 py-1.5 rounded-md bg-gray-700 hover:bg-gray-600 disabled:opacity-40">Next ›</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Runtime configuration. Defaults are used only as a last-resort fallback if
+// /api/v1/config is unreachable; in normal operation the server sends fresh
+// values from filtering/rules.json (or env-var overrides) on every page load.
+const DEFAULT_CONFIG = Object.freeze({
+  apiBase: "/api/v1",
+  pageSize: 50,
+  maxPageSize: 500,
+  categoriesShown: 12,
+  entitiesShown: 50,
+});
+let CONFIG = { ...DEFAULT_CONFIG };
+function API() { return CONFIG.apiBase; }
+
+let state = { page: 1, pageSize: DEFAULT_CONFIG.pageSize, q: "", severity: "", category: "", type: "" };
+
+function el(id) { return document.getElementById(id); }
+function escape(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function severityBadge(sev) {
+  return `<span class="sev-${sev} px-2 py-0.5 rounded text-xs uppercase">${escape(sev)}</span>`;
+}
+function tagsCell(tags) {
+  if (!tags || !tags.length) return "";
+  return tags.map(t => `<span class="bg-gray-700 px-1.5 py-0.5 rounded mr-1 text-xs">${escape(t)}</span>`).join("");
+}
+
+async function getJSON(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${path} -> HTTP ${r.status}`);
+  return r.json();
+}
+
+async function loadConfig() {
+  // Best-effort fetch — keep DEFAULT_CONFIG if the server hasn't deployed
+  // /api/v1/config yet (older API build) or the request errors.
+  try {
+    const cfg = await getJSON(`${DEFAULT_CONFIG.apiBase}/config`);
+    CONFIG = { ...DEFAULT_CONFIG, ...cfg };
+    state.pageSize = CONFIG.pageSize;
+  } catch (e) {
+    console.warn("Config fetch failed; using defaults.", e);
+  }
+}
+
+async function loadStats() {
+  try {
+    const s = await getJSON(`${API()}/threats/stats`);
+    el("stat-total").textContent = s.total.toLocaleString();
+    el("sev-critical").textContent = (s.by_severity.critical ?? 0).toLocaleString();
+    el("sev-high").textContent     = (s.by_severity.high     ?? 0).toLocaleString();
+    el("sev-medium").textContent   = (s.by_severity.medium   ?? 0).toLocaleString();
+    el("sev-low").textContent      = (s.by_severity.low      ?? 0).toLocaleString();
+
+    el("source-line").textContent = s.source_file
+      ? `Source: ${s.source_file}` : "No cleaned dataset on disk yet.";
+
+    const catList = el("by-category");
+    catList.innerHTML = Object.entries(s.by_category).slice(0, CONFIG.categoriesShown).map(([k, v]) =>
+      `<li class="flex justify-between"><span class="ellipsis">${escape(k)}</span><span>${v.toLocaleString()}</span></li>`).join("");
+
+    const catSelect = el("filter-category");
+    catSelect.innerHTML = `<option value="">All categories</option>` +
+      Object.keys(s.by_category).map(k => `<option value="${escape(k)}">${escape(k)}</option>`).join("");
+    catSelect.value = state.category;
+
+    const typeSelect = el("filter-type");
+    typeSelect.innerHTML = `<option value="">All types</option>` +
+      Object.keys(s.by_type).map(k => `<option value="${escape(k)}">${escape(k)}</option>`).join("");
+    typeSelect.value = state.type;
+
+    const drops = el("drop-reasons");
+    const entries = Object.entries(s.drop_reasons || {});
+    drops.innerHTML = entries.length
+      ? entries.map(([k, v]) => `<li class="flex justify-between"><span>${escape(k)}</span><span>${v.toLocaleString()}</span></li>`).join("")
+      : `<li class="text-gray-500 italic">No stats file found.</li>`;
+  } catch (e) {
+    console.error(e);
+    el("source-line").textContent = `Stats failed: ${e.message}`;
+  }
+}
+
+async function loadEntities() {
+  try {
+    const e = await getJSON(`${API()}/entities`);
+    const fill = (id, list) => el(id).innerHTML = list.length
+      ? list.slice(0, CONFIG.entitiesShown).map(x => `<li>${escape(x)}</li>`).join("")
+      : `<li class="text-gray-500 italic">none</li>`;
+    fill("ent-threat-actors", e.threat_actors);
+    fill("ent-malware", e.malware);
+    fill("ent-industries", e.industries);
+  } catch (err) {
+    console.warn("entities load failed:", err);
+  }
+}
+
+async function loadThreats() {
+  const params = new URLSearchParams({
+    page: state.page, page_size: state.pageSize,
+  });
+  if (state.q)        params.set("q", state.q);
+  if (state.severity) params.set("severity", state.severity);
+  if (state.category) params.set("category", state.category);
+  if (state.type)     params.set("type", state.type);
+
+  try {
+    const data = await getJSON(`${API()}/threats?${params}`);
+    const tbody = el("threats-tbody");
+    if (!data.items.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-500 italic">No matches.</td></tr>`;
+    } else {
+      tbody.innerHTML = data.items.map(a => `
+        <tr class="border-b border-gray-800 hover:bg-gray-700/40">
+          <td class="px-3 py-2">${severityBadge(a.severity)}</td>
+          <td class="px-3 py-2 text-gray-300">${escape(a.category)}</td>
+          <td class="px-3 py-2 text-gray-300">${escape(a.type)}</td>
+          <td class="px-3 py-2 ellipsis font-mono text-xs" title="${escape(a.value)}">${escape(a.value)}</td>
+          <td class="px-3 py-2 ellipsis text-gray-400" title="${escape(a.event_info)}">${escape(a.event_info)}</td>
+          <td class="px-3 py-2">${tagsCell(a.tags)}</td>
+        </tr>`).join("");
+    }
+    el("row-count").textContent = `${data.items.length} of ${data.total.toLocaleString()} matches`;
+    el("page-label").textContent = `Page ${data.page}`;
+    el("prev-btn").disabled = state.page <= 1;
+    el("next-btn").disabled = (state.page * state.pageSize) >= data.total;
+  } catch (e) {
+    el("threats-tbody").innerHTML =
+      `<tr><td colspan="6" class="text-center py-8 text-red-400">${escape(e.message)}</td></tr>`;
+  }
+}
+
+function bind() {
+  el("q").addEventListener("input", debounce(() => { state.q = el("q").value; state.page = 1; loadThreats(); }, 250));
+  el("filter-severity").addEventListener("change", () => { state.severity = el("filter-severity").value; state.page = 1; loadThreats(); });
+  el("filter-category").addEventListener("change", () => { state.category = el("filter-category").value; state.page = 1; loadThreats(); });
+  el("filter-type").addEventListener("change",     () => { state.type     = el("filter-type").value;     state.page = 1; loadThreats(); });
+  el("prev-btn").addEventListener("click", () => { if (state.page > 1) { state.page--; loadThreats(); } });
+  el("next-btn").addEventListener("click", () => { state.page++; loadThreats(); });
+  el("refresh-btn").addEventListener("click", async () => {
+    el("refresh-btn").disabled = true;
+    try { await fetch(`${API()}/admin/reload`, { method: "POST" }); await Promise.all([loadStats(), loadEntities(), loadThreats()]); }
+    finally { el("refresh-btn").disabled = false; }
+  });
+}
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+(async function init() {
+  bind();
+  await loadConfig();                 // CONFIG must land before the others use it.
+  await Promise.all([loadStats(), loadEntities(), loadThreats()]);
+})();
+</script>
+</body>
+</html>

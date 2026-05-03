@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field
 
 # Import your RAG Engine
 from rag_engine import ThreatIntelRAG
+# Threats / dashboard endpoints (DEV-XX: Basic Output / Frontend Display)
+from threats_endpoints import router as threats_router
 
 # --- Logging Setup ---
 logging.basicConfig(
@@ -85,6 +87,10 @@ def get_rag_engine() -> ThreatIntelRAG:
 
 
 # --- API Endpoints ---
+
+# Mount the threats / dashboard router (cleaned dataset + entity views).
+app.include_router(threats_router)
+
 
 @app.get("/api/v1/health", tags=["System"])
 async def health_check():
