@@ -1,0 +1,102 @@
+======================================================================
+  CTI Recommendation Engine — Evaluation Report  (DEV-48)
+  Generated      : 2026-05-04 09:40 UTC
+  Organisations  : ORG-EN-001, ORG-SB-99
+  CTI events     : 233
+  Top-N analysed : 20
+======================================================================
+
+SECTION 1 — Top-10 recommendations per organisation
+----------------------------------------------------------------------
+
+  ORG-EN-001  (Energy)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 30.8           | low            | -              | New wave of cy |
+| 2              | 18.3           | low            | -              | Phishtank onli |
+| 3              | 11.6           | low            | -              | KillDisk and B |
+| 4              | 8.1            | high           | -              | OSINT - Turla  |
+| 5              | 5.7            | medium         | -              | New OS X Ranso |
+| 6              | 5.3            | high           | -              | Industroyer: B |
+| 7              | 5.1            | high           | -              | New Mirai Vari |
+| 8              | 3.2            | medium         | -              | Oracle PoS hac |
+| 9              | 3.0            | high           | -              | Operation Coma |
+| 10             | 2.1            | low            | -              | DHL-themed mal |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-SB-99  (Finance)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 67.7           | medium         | yes            | Mahalo FIN7: R |
+| 2              | 47.6           | high           | yes            | New Mirai Vari |
+| 3              | 45.3           | high           | yes            | New wave of Mi |
+| 4              | 42.3           | low            | yes            | FIN7 Evolution |
+| 5              | 24.4           | medium         | -              | Oracle PoS hac |
+| 6              | 18.8           | medium         | -              | Argenta phishi |
+| 7              | 15.0           | low            | -              | Beobank Phishi |
+| 8              | 13.0           | high           | -              | Several polish |
+| 9              | 12.4           | low            | -              | Silence â€“ a  |
+| 10             | 11.9           | high           | -              | New Android Tr |
++----------------+----------------+----------------+----------------+----------------+
+
+SECTION 2 — Cross-organisation differentiation (Overlap@10)
+----------------------------------------------------------------------
+
+  ORG-EN-001  vs  ORG-SB-99
+    Overlap@10 : 11.11%  [PASS — engine differentiates well]
+
+
+SECTION 3 — Ablation study: MITRE ATT&CK matching contribution
+----------------------------------------------------------------------
+  Question: does adding MITRE matching improve over TF-IDF + CPE alone?
+
+  ORG-EN-001  (Energy)
+    No MITRE bonus applied.
+    Check that threat_landscape in the profile uses recognised
+    technique IDs (e.g. T1078) or keywords (e.g. 'ransomware').
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 100.0%
+      CPE boost     : 0.0%
+      MITRE bonus   : 0.0%
+
+  ORG-SB-99  (Finance)
+    Events improved by MITRE  : 4 / 20
+    Mean score lift            : +7.65 points
+    Max lift (single event)    : +45.0 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 20.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 80.6%
+      CPE boost     : 4.1%
+      MITRE bonus   : 15.3%
+
+    Most frequently matched techniques/actors:
+      FIN7                 : 2 event(s)
+      T1110                : 2 event(s)
+
+SECTION 4 — Severity distribution in top-N results
+----------------------------------------------------------------------
+
++----------------+----------------+----------------+----------------+----------------+----------------+
+| Org ID         | Critical       | High           | Medium         | Low            | Unknown        |
++----------------+----------------+----------------+----------------+----------------+----------------+
+| ORG-EN-001     | 0              | 6              | 5              | 9              | 0              |
+| ORG-SB-99      | 0              | 12             | 4              | 4              | 0              |
++----------------+----------------+----------------+----------------+----------------+----------------+
+
+SECTION 5 — Key findings
+----------------------------------------------------------------------
+
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-SB-99 is 11%. The engine produces sector-specific results.
+  [NOTE] MITRE matching (ORG-EN-001): no bonus applied. Review threat_landscape entries in the org profile.
+  [PASS] MITRE matching (ORG-SB-99): improved 4 events, max lift +45.0 pts, 20.0% of top-N matched.
+
+======================================================================
+  End of report
+======================================================================

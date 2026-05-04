@@ -1,0 +1,310 @@
+{
+  "generated_at": "2026-05-04T09:13:32.167056+00:00",
+  "org_id": "ORG-EN-001",
+  "industry": "Energy",
+  "total_recommendations": 11,
+  "recommendations": [
+    {
+      "rank": 1,
+      "score": 30.762,
+      "cosine_sim": 0.3845,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "12",
+      "title": "New wave of cyberattacks against Ukrainian power industry",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "energy"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [],
+        "severity": "low",
+        "summary": "Cyberattacks targeting Ukraine's power industry have been reported."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 2,
+      "score": 18.307,
+      "cosine_sim": 0.2288,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "11",
+      "title": "Phishtank online valid phishing feed",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "energy"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "Ongoing phishing campaigns targeting the energy sector through various online resources."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 3,
+      "score": 11.636,
+      "cosine_sim": 0.1454,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "62",
+      "title": "KillDisk and BlackEnergy Are Not Just Energy Sector Threats",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "energy"
+        ],
+        "threat_actors": [
+          "KillDisk",
+          "BlackEnergy"
+        ],
+        "attack_techniques": [],
+        "severity": "low",
+        "summary": "KillDisk and BlackEnergy threats are not limited to the energy sector."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 4,
+      "score": 8.134,
+      "cosine_sim": 0.0678,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "41",
+      "title": "OSINT - Turla - Harnessing SSL Certificates Using Infrastructure Chaining",
+      "entities": {
+        "technologies": [
+          "OSINT",
+          "SSL Certificates"
+        ],
+        "industries": [
+          "finance",
+          "government",
+          "healthcare",
+          "energy"
+        ],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [
+          "infrastructure chaining",
+          "OSINT techniques"
+        ],
+        "severity": "high",
+        "summary": "Turla is exploiting SSL certificates using infrastructure chaining and OSINT to target multiple industries."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 5,
+      "score": 5.672,
+      "cosine_sim": 0.0567,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "52",
+      "title": "New OS X Ransomware KeRanger Infected Transmission BitTorrent Client Installer",
+      "entities": {
+        "technologies": [
+          "OS X",
+          "Transmission BitTorrent"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "New OS X ransomware KeRanger is spreading through infected Transmission BitTorrent client installers."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 6,
+      "score": 5.34,
+      "cosine_sim": 0.0445,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "115",
+      "title": "Industroyer: Biggest threat to industrial control systems since Stuxnet",
+      "entities": {
+        "technologies": [
+          "Industrial Control Systems"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [],
+        "severity": "high",
+        "summary": "Industroyer represents a significant threat to industrial control systems, comparable to Stuxnet."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 5.093,
+      "cosine_sim": 0.0424,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "170",
+      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+      "entities": {
+        "technologies": [
+          "wireless presentation systems",
+          "display systems"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai botnet"
+        ],
+        "attack_techniques": [
+          "brute force attack"
+        ],
+        "severity": "high",
+        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 3.161,
+      "cosine_sim": 0.0316,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "83",
+      "title": "Oracle PoS hack",
+      "entities": {
+        "technologies": [
+          "POS systems",
+          "Oracle"
+        ],
+        "industries": [
+          "Retail"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "malware",
+          "T1059"
+        ],
+        "severity": "medium",
+        "summary": "Attackers compromised Oracle's PoS systems using malware to steal financial data."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 3.016,
+      "cosine_sim": 0.0251,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "166",
+      "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+      "entities": {
+        "technologies": [
+          "POS systems"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "Operation Comando",
+          "Roma225"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malware distribution"
+        ],
+        "severity": "high",
+        "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 10,
+      "score": 2.08,
+      "cosine_sim": 0.026,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "156",
+      "title": "DHL-themed malspam reveals embedded malware in animated gif",
+      "entities": {
+        "technologies": [
+          "email systems",
+          "animated GIFs"
+        ],
+        "industries": [
+          "transportation/logistics"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "low",
+        "summary": "A phishing email campaign targeting DHL employees with malicious animated GIFs was uncovered."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 1.642,
+      "cosine_sim": 0.0205,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "167",
+      "title": "GlitchPOS: New PoS malware for sale",
+      "entities": {
+        "technologies": [
+          "Point-of-sale systems"
+        ],
+        "industries": [
+          "Retail"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "Malware",
+          "Point of sale (PoS) malware"
+        ],
+        "severity": "low",
+        "summary": "GlitchPOS is a new PoS malware being sold, targeting point-of-sale systems in retail environments."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    }
+  ]
+}
