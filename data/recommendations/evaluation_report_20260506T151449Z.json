@@ -1,0 +1,5547 @@
+{
+  "generated_at": "2026-05-06T15:14:49.717783+00:00",
+  "org_ids": [
+    "ORG-FB-001",
+    "ORG-EN-001",
+    "ORG-CL-003",
+    "ORG-CL-002",
+    "ORG-CL-001",
+    "ORG-HC-002",
+    "ORG-FB-002",
+    "ORG-HC-003",
+    "ORG-EN-002",
+    "ORG-HC-001",
+    "ORG-SB-99",
+    "ORG-EN-003"
+  ],
+  "cti_event_count": 233,
+  "top_n": 20,
+  "overlap_matrix": {
+    "ORG-FB-001_vs_ORG-EN-001": 0.4286,
+    "ORG-FB-001_vs_ORG-CL-003": 0.5385,
+    "ORG-FB-001_vs_ORG-CL-002": 1.0,
+    "ORG-FB-001_vs_ORG-CL-001": 0.5385,
+    "ORG-FB-001_vs_ORG-HC-002": 0.5385,
+    "ORG-FB-001_vs_ORG-FB-002": 0.8182,
+    "ORG-FB-001_vs_ORG-HC-003": 0.6667,
+    "ORG-FB-001_vs_ORG-EN-002": 0.5385,
+    "ORG-FB-001_vs_ORG-HC-001": 0.5385,
+    "ORG-FB-001_vs_ORG-SB-99": 0.1765,
+    "ORG-FB-001_vs_ORG-EN-003": 0.5385,
+    "ORG-EN-001_vs_ORG-CL-003": 0.5385,
+    "ORG-EN-001_vs_ORG-CL-002": 0.4286,
+    "ORG-EN-001_vs_ORG-CL-001": 0.5385,
+    "ORG-EN-001_vs_ORG-HC-002": 0.4286,
+    "ORG-EN-001_vs_ORG-FB-002": 0.4286,
+    "ORG-EN-001_vs_ORG-HC-003": 0.5385,
+    "ORG-EN-001_vs_ORG-EN-002": 0.6667,
+    "ORG-EN-001_vs_ORG-HC-001": 0.4286,
+    "ORG-EN-001_vs_ORG-SB-99": 0.0526,
+    "ORG-EN-001_vs_ORG-EN-003": 0.8182,
+    "ORG-CL-003_vs_ORG-CL-002": 0.5385,
+    "ORG-CL-003_vs_ORG-CL-001": 0.6667,
+    "ORG-CL-003_vs_ORG-HC-002": 0.5385,
+    "ORG-CL-003_vs_ORG-FB-002": 0.4286,
+    "ORG-CL-003_vs_ORG-HC-003": 0.5385,
+    "ORG-CL-003_vs_ORG-EN-002": 0.4286,
+    "ORG-CL-003_vs_ORG-HC-001": 0.8182,
+    "ORG-CL-003_vs_ORG-SB-99": 0.0526,
+    "ORG-CL-003_vs_ORG-EN-003": 0.6667,
+    "ORG-CL-002_vs_ORG-CL-001": 0.5385,
+    "ORG-CL-002_vs_ORG-HC-002": 0.5385,
+    "ORG-CL-002_vs_ORG-FB-002": 0.8182,
+    "ORG-CL-002_vs_ORG-HC-003": 0.6667,
+    "ORG-CL-002_vs_ORG-EN-002": 0.5385,
+    "ORG-CL-002_vs_ORG-HC-001": 0.5385,
+    "ORG-CL-002_vs_ORG-SB-99": 0.1765,
+    "ORG-CL-002_vs_ORG-EN-003": 0.5385,
+    "ORG-CL-001_vs_ORG-HC-002": 0.5385,
+    "ORG-CL-001_vs_ORG-FB-002": 0.5385,
+    "ORG-CL-001_vs_ORG-HC-003": 0.4286,
+    "ORG-CL-001_vs_ORG-EN-002": 0.4286,
+    "ORG-CL-001_vs_ORG-HC-001": 0.5385,
+    "ORG-CL-001_vs_ORG-SB-99": 0.1111,
+    "ORG-CL-001_vs_ORG-EN-003": 0.5385,
+    "ORG-HC-002_vs_ORG-FB-002": 0.5385,
+    "ORG-HC-002_vs_ORG-HC-003": 0.6667,
+    "ORG-HC-002_vs_ORG-EN-002": 0.5385,
+    "ORG-HC-002_vs_ORG-HC-001": 0.6667,
+    "ORG-HC-002_vs_ORG-SB-99": 0.0526,
+    "ORG-HC-002_vs_ORG-EN-003": 0.4286,
+    "ORG-FB-002_vs_ORG-HC-003": 0.5385,
+    "ORG-FB-002_vs_ORG-EN-002": 0.5385,
+    "ORG-FB-002_vs_ORG-HC-001": 0.4286,
+    "ORG-FB-002_vs_ORG-SB-99": 0.25,
+    "ORG-FB-002_vs_ORG-EN-003": 0.4286,
+    "ORG-HC-003_vs_ORG-EN-002": 0.6667,
+    "ORG-HC-003_vs_ORG-HC-001": 0.6667,
+    "ORG-HC-003_vs_ORG-SB-99": 0.0526,
+    "ORG-HC-003_vs_ORG-EN-003": 0.6667,
+    "ORG-EN-002_vs_ORG-HC-001": 0.4286,
+    "ORG-EN-002_vs_ORG-SB-99": 0.0526,
+    "ORG-EN-002_vs_ORG-EN-003": 0.5385,
+    "ORG-HC-001_vs_ORG-SB-99": 0.0526,
+    "ORG-HC-001_vs_ORG-EN-003": 0.5385,
+    "ORG-SB-99_vs_ORG-EN-003": 0.0526
+  },
+  "per_org": {
+    "ORG-FB-001": {
+      "metrics": {
+        "industry": "Finance",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 13,
+          "low": 2,
+          "medium": 5
+        },
+        "score_lift": {
+          "mean_lift": 47.25,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 17.5,
+          "cpe_avg_pct": 1.7,
+          "mitre_avg_pct": 80.8
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              15
+            ],
+            [
+              "T1486",
+              9
+            ],
+            [
+              "FIN7",
+              2
+            ],
+            [
+              "T1110",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.1223,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 14.674,
+          "score_with_mitre": 86.674,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.1127,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 13.52,
+          "score_with_mitre": 85.52,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0746,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.947,
+          "score_with_mitre": 80.947,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0172,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.064,
+          "score_with_mitre": 74.064,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "107",
+          "title": "FIN7 Evolution and the Phishing LNK",
+          "severity": "low",
+          "cosine_sim": 0.1493,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 0.8,
+          "score_no_mitre": 11.942,
+          "score_with_mitre": 71.942,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0737,
+          "cpe_boost": 0.2,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 32.844,
+          "score_with_mitre": 68.844,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0238,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.38,
+          "score_with_mitre": 62.38,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0218,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.184,
+          "score_with_mitre": 62.184,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "191",
+          "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+          "severity": "medium",
+          "cosine_sim": 0.1623,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 16.232,
+          "score_with_mitre": 61.232,
+          "mitre_matches": [
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0898,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.185,
+          "score_with_mitre": 55.185,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "121",
+          "title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
+          "severity": "high",
+          "cosine_sim": 0.1571,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 18.855,
+          "score_with_mitre": 54.855,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "101",
+          "title": "Several polish banks hacked, information stolen by unknown attackers",
+          "severity": "high",
+          "cosine_sim": 0.0985,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.823,
+          "score_with_mitre": 47.823,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "131",
+          "title": "Argenta phishing website",
+          "severity": "medium",
+          "cosine_sim": 0.1772,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 17.721,
+          "score_with_mitre": 47.721,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "170",
+          "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+          "severity": "high",
+          "cosine_sim": 0.0691,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.288,
+          "score_with_mitre": 44.288,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "32",
+          "title": "Butterfly/WildNeutron - Symantec / Kaspersky",
+          "severity": "high",
+          "cosine_sim": 0.0676,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.115,
+          "score_with_mitre": 44.115,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "77",
+          "title": "Neutrino EK and CryptXXX",
+          "severity": "high",
+          "cosine_sim": 0.0666,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.989,
+          "score_with_mitre": 43.989,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "94",
+          "title": "New wave of Mirai attacking home routers",
+          "severity": "high",
+          "cosine_sim": 0.0554,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.643,
+          "score_with_mitre": 42.643,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "162",
+          "title": "Hide and Script: Inserted Malicious URLs within Office Documentsâ€™ Embedded Vid",
+          "severity": "high",
+          "cosine_sim": 0.055,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.595,
+          "score_with_mitre": 42.595,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "126",
+          "title": "Sneaky *.BAT File Leads to Spoofed Banking Page",
+          "severity": "medium",
+          "cosine_sim": 0.1249,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 12.487,
+          "score_with_mitre": 42.487,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.0512,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.138,
+          "score_with_mitre": 42.138,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-EN-001": {
+      "metrics": {
+        "industry": "Energy",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 13,
+          "medium": 4,
+          "low": 3
+        },
+        "score_lift": {
+          "mean_lift": 58.2,
+          "max_lift": 108.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 9.3,
+          "cpe_avg_pct": 0.0,
+          "mitre_avg_pct": 90.7
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              13
+            ],
+            [
+              "T1486",
+              8
+            ],
+            [
+              "SOFACY",
+              5
+            ],
+            [
+              "TURLA",
+              3
+            ],
+            [
+              "APT28",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.0336,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.9,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.035,
+          "score_with_mitre": 112.035,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "APT28",
+              "cti_technique": "APT28",
+              "match_type": "actor"
+            },
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "136",
+          "title": "Sofacy Attacks Multiple Government Entities",
+          "severity": "high",
+          "cosine_sim": 0.0483,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.798,
+          "score_with_mitre": 95.798,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "79",
+          "title": "New Sofacy Attacks Against US Government Agency",
+          "severity": "high",
+          "cosine_sim": 0.042,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.039,
+          "score_with_mitre": 95.039,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0346,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.158,
+          "score_with_mitre": 76.158,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0229,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.754,
+          "score_with_mitre": 74.754,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0215,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.585,
+          "score_with_mitre": 74.585,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0145,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.736,
+          "score_with_mitre": 73.736,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "41",
+          "title": "OSINT - Turla - Harnessing SSL Certificates Using Infrastructure Chaining",
+          "severity": "high",
+          "cosine_sim": 0.0831,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 9.968,
+          "score_with_mitre": 63.968,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.02,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.002,
+          "score_with_mitre": 62.002,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0184,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.837,
+          "score_with_mitre": 61.837,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "42",
+          "title": "A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.0454,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.444,
+          "score_with_mitre": 59.444,
+          "mitre_matches": [
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "158",
+          "title": "Turla: Mosquito Whitepaper",
+          "severity": "high",
+          "cosine_sim": 0.0308,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.694,
+          "score_with_mitre": 57.694,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0917,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.335,
+          "score_with_mitre": 55.335,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "601",
+          "title": "Indicator: Tsar Team | Context: osint new sofacy attacks against us government a",
+          "severity": "medium",
+          "cosine_sim": 0.0633,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 6.33,
+          "score_with_mitre": 51.33,
+          "mitre_matches": [
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "8",
+          "title": "APT28 Under the Scope - A Journey into Exfiltrating Intelligence and Government ",
+          "severity": "medium",
+          "cosine_sim": 0.0527,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 5.266,
+          "score_with_mitre": 50.266,
+          "mitre_matches": [
+            {
+              "org_technique": "APT28",
+              "cti_technique": "APT28",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "11",
+          "title": "Phishtank online valid phishing feed",
+          "severity": "low",
+          "cosine_sim": 0.2289,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 0.8,
+          "score_no_mitre": 18.315,
+          "score_with_mitre": 42.315,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "39",
+          "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+          "severity": "high",
+          "cosine_sim": 0.0391,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.687,
+          "score_with_mitre": 40.687,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "180",
+          "title": "Turla PowerShell blogpost",
+          "severity": "low",
+          "cosine_sim": 0.0481,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 0.8,
+          "score_no_mitre": 3.851,
+          "score_with_mitre": 39.851,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0318,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.818,
+          "score_with_mitre": 39.818,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.0301,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.614,
+          "score_with_mitre": 39.614,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-CL-003": {
+      "metrics": {
+        "industry": "Other",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 15,
+          "medium": 3,
+          "low": 2
+        },
+        "score_lift": {
+          "mean_lift": 47.7,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 7.7,
+          "cpe_avg_pct": 18.1,
+          "mitre_avg_pct": 74.3
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              15
+            ],
+            [
+              "T1486",
+              9
+            ],
+            [
+              "TURLA",
+              3
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0391,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.693,
+          "score_with_mitre": 94.693,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0906,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 10.868,
+          "score_with_mitre": 82.868,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.056,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.72,
+          "score_with_mitre": 78.72,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0341,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.411,
+          "score_with_mitre": 78.411,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0313,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.13,
+          "score_with_mitre": 78.13,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0375,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.504,
+          "score_with_mitre": 76.504,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0765,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 27.184,
+          "score_with_mitre": 63.184,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "81",
+          "title": "Patchwork â€“ Targeted Attack (APT)",
+          "severity": "high",
+          "cosine_sim": 0.0362,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.347,
+          "score_with_mitre": 58.347,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "97",
+          "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy",
+          "severity": "high",
+          "cosine_sim": 0.0357,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.279,
+          "score_with_mitre": 58.279,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "79",
+          "title": "New Sofacy Attacks Against US Government Agency",
+          "severity": "high",
+          "cosine_sim": 0.0286,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.428,
+          "score_with_mitre": 57.428,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "158",
+          "title": "Turla: Mosquito Whitepaper",
+          "severity": "high",
+          "cosine_sim": 0.0277,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.325,
+          "score_with_mitre": 57.325,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "198",
+          "title": "Operation Ghost - White Paper",
+          "severity": "high",
+          "cosine_sim": 0.0277,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.319,
+          "score_with_mitre": 57.319,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.021,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.514,
+          "score_with_mitre": 56.514,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "22",
+          "title": "LOWBOW - FireEye",
+          "severity": "high",
+          "cosine_sim": 0.0196,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.355,
+          "score_with_mitre": 56.355,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "41",
+          "title": "OSINT - Turla - Harnessing SSL Certificates Using Infrastructure Chaining",
+          "severity": "high",
+          "cosine_sim": 0.0187,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.24,
+          "score_with_mitre": 56.24,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "200",
+          "title": "Dridex Malware - Alert (AA19-339A)",
+          "severity": "high",
+          "cosine_sim": 0.0158,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 19.891,
+          "score_with_mitre": 55.891,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0933,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.461,
+          "score_with_mitre": 55.461,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "157",
+          "title": "Turla Outlook White Paper",
+          "severity": "low",
+          "cosine_sim": 0.0184,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.45,
+          "severity_mult": 0.8,
+          "score_no_mitre": 13.47,
+          "score_with_mitre": 49.47,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "96",
+          "title": "Spear Phishing Attack Hits Industrial Companies",
+          "severity": "medium",
+          "cosine_sim": 0.0381,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.813,
+          "score_with_mitre": 48.813,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "91",
+          "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+          "severity": "high",
+          "cosine_sim": 0.1035,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 12.419,
+          "score_with_mitre": 48.419,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-CL-002": {
+      "metrics": {
+        "industry": "Other",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 14,
+          "low": 2,
+          "medium": 4
+        },
+        "score_lift": {
+          "mean_lift": 47.55,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 12.1,
+          "cpe_avg_pct": 1.7,
+          "mitre_avg_pct": 86.2
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              17
+            ],
+            [
+              "T1486",
+              9
+            ],
+            [
+              "FIN7",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0457,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.48,
+          "score_with_mitre": 77.48,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0302,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.63,
+          "score_with_mitre": 75.63,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0284,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.407,
+          "score_with_mitre": 75.407,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0191,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.288,
+          "score_with_mitre": 74.288,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0817,
+          "cpe_boost": 0.2,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 33.805,
+          "score_with_mitre": 69.805,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "107",
+          "title": "FIN7 Evolution and the Phishing LNK",
+          "severity": "low",
+          "cosine_sim": 0.0911,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.285,
+          "score_with_mitre": 67.285,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0264,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.639,
+          "score_with_mitre": 62.639,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0242,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.422,
+          "score_with_mitre": 62.422,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0996,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.965,
+          "score_with_mitre": 55.965,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "191",
+          "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+          "severity": "medium",
+          "cosine_sim": 0.0737,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 7.369,
+          "score_with_mitre": 52.369,
+          "mitre_matches": [
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "91",
+          "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+          "severity": "high",
+          "cosine_sim": 0.1105,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 13.259,
+          "score_with_mitre": 49.259,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.0633,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.597,
+          "score_with_mitre": 43.597,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "162",
+          "title": "Hide and Script: Inserted Malicious URLs within Office Documentsâ€™ Embedded Vid",
+          "severity": "high",
+          "cosine_sim": 0.0609,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.311,
+          "score_with_mitre": 43.311,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "39",
+          "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+          "severity": "high",
+          "cosine_sim": 0.0515,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.178,
+          "score_with_mitre": 42.178,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "136",
+          "title": "Sofacy Attacks Multiple Government Entities",
+          "severity": "high",
+          "cosine_sim": 0.0495,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.943,
+          "score_with_mitre": 41.943,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "165",
+          "title": "More Russian language malspam pushing Shade (Troldesh) ransomware",
+          "severity": "medium",
+          "cosine_sim": 0.1169,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 11.688,
+          "score_with_mitre": 41.688,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "129",
+          "title": "Microsoft Office Vulnerabilities Used to Distribute Zyklon Malware in Recent Cam",
+          "severity": "high",
+          "cosine_sim": 0.0467,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.6,
+          "score_with_mitre": 41.6,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "100",
+          "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+          "severity": "high",
+          "cosine_sim": 0.0415,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.981,
+          "score_with_mitre": 40.981,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "81",
+          "title": "Patchwork â€“ Targeted Attack (APT)",
+          "severity": "high",
+          "cosine_sim": 0.0299,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.591,
+          "score_with_mitre": 39.591,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "76",
+          "title": "The Kelihos & Severa; the \"All Out\" version",
+          "severity": "high",
+          "cosine_sim": 0.0271,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.253,
+          "score_with_mitre": 39.253,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-CL-001": {
+      "metrics": {
+        "industry": "Other",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 13,
+          "low": 2,
+          "medium": 5
+        },
+        "score_lift": {
+          "mean_lift": 47.25,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 19
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 8.5,
+          "cpe_avg_pct": 17.8,
+          "mitre_avg_pct": 73.7
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              18
+            ],
+            [
+              "T1486",
+              7
+            ],
+            [
+              "FIN7",
+              2
+            ],
+            [
+              "T1110",
+              1
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0405,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.862,
+          "score_with_mitre": 94.862,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "107",
+          "title": "FIN7 Evolution and the Phishing LNK",
+          "severity": "low",
+          "cosine_sim": 0.1077,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.75,
+          "severity_mult": 0.8,
+          "score_no_mitre": 20.613,
+          "score_with_mitre": 80.613,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0353,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.534,
+          "score_with_mitre": 78.534,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0324,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.243,
+          "score_with_mitre": 78.243,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0443,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.318,
+          "score_with_mitre": 77.318,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0276,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.306,
+          "score_with_mitre": 75.306,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0185,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.22,
+          "score_with_mitre": 74.22,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "97",
+          "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy",
+          "severity": "high",
+          "cosine_sim": 0.0369,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.434,
+          "score_with_mitre": 58.434,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "79",
+          "title": "New Sofacy Attacks Against US Government Agency",
+          "severity": "high",
+          "cosine_sim": 0.0296,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.551,
+          "score_with_mitre": 57.551,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "198",
+          "title": "Operation Ghost - White Paper",
+          "severity": "high",
+          "cosine_sim": 0.0287,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.439,
+          "score_with_mitre": 57.439,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "81",
+          "title": "Patchwork â€“ Targeted Attack (APT)",
+          "severity": "high",
+          "cosine_sim": 0.0206,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.47,
+          "score_with_mitre": 56.47,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "22",
+          "title": "LOWBOW - FireEye",
+          "severity": "high",
+          "cosine_sim": 0.0203,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.44,
+          "score_with_mitre": 56.44,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "200",
+          "title": "Dridex Malware - Alert (AA19-339A)",
+          "severity": "high",
+          "cosine_sim": 0.0163,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 19.959,
+          "score_with_mitre": 55.959,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0966,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.73,
+          "score_with_mitre": 55.73,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.0119,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 19.43,
+          "score_with_mitre": 55.43,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "191",
+          "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+          "severity": "medium",
+          "cosine_sim": 0.0715,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 7.151,
+          "score_with_mitre": 52.151,
+          "mitre_matches": [
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.1148,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 13.779,
+          "score_with_mitre": 49.779,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "170",
+          "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+          "severity": "high",
+          "cosine_sim": 0.1112,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 13.346,
+          "score_with_mitre": 49.346,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "96",
+          "title": "Spear Phishing Attack Hits Industrial Companies",
+          "severity": "medium",
+          "cosine_sim": 0.0395,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.951,
+          "score_with_mitre": 48.951,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "71",
+          "title": "Phishing mail impersonating KPN",
+          "severity": "medium",
+          "cosine_sim": 0.0288,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 17.877,
+          "score_with_mitre": 47.877,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-HC-002": {
+      "metrics": {
+        "industry": "Healthcare",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 16,
+          "medium": 3,
+          "low": 1
+        },
+        "score_lift": {
+          "mean_lift": 46.65,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 19
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 9.0,
+          "cpe_avg_pct": 0.0,
+          "mitre_avg_pct": 91.0
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1486",
+              14
+            ],
+            [
+              "T1566",
+              12
+            ],
+            [
+              "BLACK VINE",
+              1
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0292,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.5,
+          "score_with_mitre": 75.5,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0193,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.318,
+          "score_with_mitre": 74.318,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0181,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.176,
+          "score_with_mitre": 74.176,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0122,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.461,
+          "score_with_mitre": 73.461,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "6",
+          "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare",
+          "severity": "medium",
+          "cosine_sim": 0.2109,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 21.088,
+          "score_with_mitre": 66.088,
+          "mitre_matches": [
+            {
+              "org_technique": "BLACK VINE",
+              "cti_technique": "BLACK VINE",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0169,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.685,
+          "score_with_mitre": 61.685,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0155,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.547,
+          "score_with_mitre": 61.547,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0772,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 6.174,
+          "score_with_mitre": 54.174,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "97",
+          "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy",
+          "severity": "high",
+          "cosine_sim": 0.1011,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 12.131,
+          "score_with_mitre": 48.131,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "91",
+          "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+          "severity": "high",
+          "cosine_sim": 0.0968,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.615,
+          "score_with_mitre": 47.615,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "127",
+          "title": "Update on Pawn Storm: New Targets and Politically Motivated Campaigns",
+          "severity": "high",
+          "cosine_sim": 0.0487,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.849,
+          "score_with_mitre": 41.849,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "39",
+          "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+          "severity": "high",
+          "cosine_sim": 0.0329,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.945,
+          "score_with_mitre": 39.945,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0268,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.214,
+          "score_with_mitre": 39.214,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "135",
+          "title": "Free Ransomware Available on Dark Web",
+          "severity": "high",
+          "cosine_sim": 0.0228,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.741,
+          "score_with_mitre": 38.741,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "101",
+          "title": "Several polish banks hacked, information stolen by unknown attackers",
+          "severity": "high",
+          "cosine_sim": 0.02,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.398,
+          "score_with_mitre": 38.398,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "111",
+          "title": "WannaCry: Ransomware attacks show strong links to Lazarus group",
+          "severity": "high",
+          "cosine_sim": 0.019,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.279,
+          "score_with_mitre": 38.279,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "100",
+          "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+          "severity": "high",
+          "cosine_sim": 0.0182,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.182,
+          "score_with_mitre": 38.182,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "57",
+          "title": "PETYA Crypto-ransomware Overwrites MBR to Lock Users Out of Their Computers",
+          "severity": "high",
+          "cosine_sim": 0.016,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.919,
+          "score_with_mitre": 37.919,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "59",
+          "title": "SAMSAM: THE DOCTOR WILL SEE YOU, AFTER HE PAYS THE RANSOM",
+          "severity": "high",
+          "cosine_sim": 0.0129,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.543,
+          "score_with_mitre": 37.543,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "76",
+          "title": "The Kelihos & Severa; the \"All Out\" version",
+          "severity": "high",
+          "cosine_sim": 0.0119,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.425,
+          "score_with_mitre": 37.425,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-FB-002": {
+      "metrics": {
+        "industry": "Finance",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 14,
+          "low": 2,
+          "medium": 4
+        },
+        "score_lift": {
+          "mean_lift": 47.55,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 13.5,
+          "cpe_avg_pct": 0.0,
+          "mitre_avg_pct": 86.5
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              16
+            ],
+            [
+              "T1486",
+              8
+            ],
+            [
+              "FIN7",
+              2
+            ],
+            [
+              "T1110",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0952,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.421,
+          "score_with_mitre": 83.421,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.063,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.558,
+          "score_with_mitre": 79.558,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0591,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.094,
+          "score_with_mitre": 79.094,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0118,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.411,
+          "score_with_mitre": 73.411,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "107",
+          "title": "FIN7 Evolution and the Phishing LNK",
+          "severity": "low",
+          "cosine_sim": 0.0651,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 0.8,
+          "score_no_mitre": 5.207,
+          "score_with_mitre": 65.207,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0163,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.627,
+          "score_with_mitre": 61.627,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0149,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.493,
+          "score_with_mitre": 61.493,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "191",
+          "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+          "severity": "medium",
+          "cosine_sim": 0.1522,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 15.222,
+          "score_with_mitre": 60.222,
+          "mitre_matches": [
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0745,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 5.962,
+          "score_with_mitre": 53.962,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "101",
+          "title": "Several polish banks hacked, information stolen by unknown attackers",
+          "severity": "high",
+          "cosine_sim": 0.0924,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.087,
+          "score_with_mitre": 47.087,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "32",
+          "title": "Butterfly/WildNeutron - Symantec / Kaspersky",
+          "severity": "high",
+          "cosine_sim": 0.0726,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.709,
+          "score_with_mitre": 44.709,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "131",
+          "title": "Argenta phishing website",
+          "severity": "medium",
+          "cosine_sim": 0.1464,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 14.637,
+          "score_with_mitre": 44.637,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "77",
+          "title": "Neutrino EK and CryptXXX",
+          "severity": "high",
+          "cosine_sim": 0.0714,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.573,
+          "score_with_mitre": 44.573,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "121",
+          "title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
+          "severity": "high",
+          "cosine_sim": 0.0682,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.185,
+          "score_with_mitre": 44.185,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "170",
+          "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+          "severity": "high",
+          "cosine_sim": 0.0648,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.773,
+          "score_with_mitre": 43.773,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "94",
+          "title": "New wave of Mirai attacking home routers",
+          "severity": "high",
+          "cosine_sim": 0.0519,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.229,
+          "score_with_mitre": 42.229,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.0423,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.07,
+          "score_with_mitre": 41.07,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "36",
+          "title": "OSINT Dust Storm Campaign Targeting Japanese Critical Infrastructure",
+          "severity": "high",
+          "cosine_sim": 0.0375,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.498,
+          "score_with_mitre": 40.498,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "39",
+          "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+          "severity": "high",
+          "cosine_sim": 0.0317,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.81,
+          "score_with_mitre": 39.81,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "129",
+          "title": "Microsoft Office Vulnerabilities Used to Distribute Zyklon Malware in Recent Cam",
+          "severity": "high",
+          "cosine_sim": 0.0263,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.16,
+          "score_with_mitre": 39.16,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-HC-003": {
+      "metrics": {
+        "industry": "Healthcare",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 14,
+          "low": 1,
+          "medium": 5
+        },
+        "score_lift": {
+          "mean_lift": 49.5,
+          "max_lift": 90.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 11.1,
+          "cpe_avg_pct": 5.3,
+          "mitre_avg_pct": 83.6
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              16
+            ],
+            [
+              "T1486",
+              9
+            ],
+            [
+              "APT28",
+              2
+            ],
+            [
+              "BLACK VINE",
+              1
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.0292,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.5,
+          "score_with_mitre": 93.5,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "APT28",
+              "cti_technique": "APT28",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0399,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.784,
+          "score_with_mitre": 76.784,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0264,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.169,
+          "score_with_mitre": 75.169,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0248,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.974,
+          "score_with_mitre": 74.974,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0869,
+          "cpe_boost": 0.25,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 26.953,
+          "score_with_mitre": 74.953,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0166,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.997,
+          "score_with_mitre": 73.997,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0713,
+          "cpe_boost": 0.2,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 32.559,
+          "score_with_mitre": 68.559,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "6",
+          "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare",
+          "severity": "medium",
+          "cosine_sim": 0.2101,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 21.013,
+          "score_with_mitre": 66.013,
+          "mitre_matches": [
+            {
+              "org_technique": "BLACK VINE",
+              "cti_technique": "BLACK VINE",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.023,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.304,
+          "score_with_mitre": 62.304,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0211,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 2.114,
+          "score_with_mitre": 62.114,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "71",
+          "title": "Phishing mail impersonating KPN",
+          "severity": "medium",
+          "cosine_sim": 0.0152,
+          "cpe_boost": 0.25,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 26.521,
+          "score_with_mitre": 56.521,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "8",
+          "title": "APT28 Under the Scope - A Journey into Exfiltrating Intelligence and Government ",
+          "severity": "medium",
+          "cosine_sim": 0.0442,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 4.417,
+          "score_with_mitre": 49.417,
+          "mitre_matches": [
+            {
+              "org_technique": "APT28",
+              "cti_technique": "APT28",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "97",
+          "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy",
+          "severity": "high",
+          "cosine_sim": 0.1105,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 13.263,
+          "score_with_mitre": 49.263,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "91",
+          "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+          "severity": "high",
+          "cosine_sim": 0.0964,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.574,
+          "score_with_mitre": 47.574,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "127",
+          "title": "Update on Pawn Storm: New Targets and Politically Motivated Campaigns",
+          "severity": "high",
+          "cosine_sim": 0.0533,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.395,
+          "score_with_mitre": 42.395,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "162",
+          "title": "Hide and Script: Inserted Malicious URLs within Office Documentsâ€™ Embedded Vid",
+          "severity": "high",
+          "cosine_sim": 0.0532,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.382,
+          "score_with_mitre": 42.382,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "39",
+          "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+          "severity": "high",
+          "cosine_sim": 0.0449,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.393,
+          "score_with_mitre": 41.393,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "136",
+          "title": "Sofacy Attacks Multiple Government Entities",
+          "severity": "high",
+          "cosine_sim": 0.0432,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.187,
+          "score_with_mitre": 41.187,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "129",
+          "title": "Microsoft Office Vulnerabilities Used to Distribute Zyklon Malware in Recent Cam",
+          "severity": "high",
+          "cosine_sim": 0.0407,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.889,
+          "score_with_mitre": 40.889,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "100",
+          "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+          "severity": "high",
+          "cosine_sim": 0.0362,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.348,
+          "score_with_mitre": 40.348,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-EN-002": {
+      "metrics": {
+        "industry": "Energy",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 14,
+          "medium": 3,
+          "low": 3
+        },
+        "score_lift": {
+          "mean_lift": 50.55,
+          "max_lift": 90.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 9.1,
+          "cpe_avg_pct": 0.0,
+          "mitre_avg_pct": 90.9
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1486",
+              12
+            ],
+            [
+              "T1566",
+              11
+            ],
+            [
+              "TURLA",
+              3
+            ],
+            [
+              "APT28",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.0172,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.069,
+          "score_with_mitre": 92.069,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "APT28",
+              "cti_technique": "APT28",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0292,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.498,
+          "score_with_mitre": 75.498,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0193,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.317,
+          "score_with_mitre": 74.317,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0181,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.175,
+          "score_with_mitre": 74.175,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0122,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.46,
+          "score_with_mitre": 73.46,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "41",
+          "title": "OSINT - Turla - Harnessing SSL Certificates Using Infrastructure Chaining",
+          "severity": "high",
+          "cosine_sim": 0.0699,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.386,
+          "score_with_mitre": 62.386,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0168,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.685,
+          "score_with_mitre": 61.685,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0155,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 1.546,
+          "score_with_mitre": 61.546,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "158",
+          "title": "Turla: Mosquito Whitepaper",
+          "severity": "high",
+          "cosine_sim": 0.0259,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.108,
+          "score_with_mitre": 57.108,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0771,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 6.172,
+          "score_with_mitre": 54.172,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "8",
+          "title": "APT28 Under the Scope - A Journey into Exfiltrating Intelligence and Government ",
+          "severity": "medium",
+          "cosine_sim": 0.0443,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 4.431,
+          "score_with_mitre": 49.431,
+          "mitre_matches": [
+            {
+              "org_technique": "APT28",
+              "cti_technique": "APT28",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "91",
+          "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+          "severity": "high",
+          "cosine_sim": 0.0968,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.61,
+          "score_with_mitre": 47.61,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.0495,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 5.939,
+          "score_with_mitre": 41.939,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "39",
+          "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+          "severity": "high",
+          "cosine_sim": 0.0329,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.944,
+          "score_with_mitre": 39.944,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "11",
+          "title": "Phishtank online valid phishing feed",
+          "severity": "low",
+          "cosine_sim": 0.1926,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 0.8,
+          "score_no_mitre": 15.409,
+          "score_with_mitre": 39.409,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "180",
+          "title": "Turla PowerShell blogpost",
+          "severity": "low",
+          "cosine_sim": 0.0405,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 0.8,
+          "score_no_mitre": 3.24,
+          "score_with_mitre": 39.24,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0268,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.213,
+          "score_with_mitre": 39.213,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "135",
+          "title": "Free Ransomware Available on Dark Web",
+          "severity": "high",
+          "cosine_sim": 0.0228,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.739,
+          "score_with_mitre": 38.739,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "101",
+          "title": "Several polish banks hacked, information stolen by unknown attackers",
+          "severity": "high",
+          "cosine_sim": 0.02,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.397,
+          "score_with_mitre": 38.397,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "111",
+          "title": "WannaCry: Ransomware attacks show strong links to Lazarus group",
+          "severity": "high",
+          "cosine_sim": 0.019,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.278,
+          "score_with_mitre": 38.278,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-HC-001": {
+      "metrics": {
+        "industry": "Healthcare",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 13,
+          "medium": 6,
+          "low": 1
+        },
+        "score_lift": {
+          "mean_lift": 45.75,
+          "max_lift": 72.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 8.6,
+          "cpe_avg_pct": 19.9,
+          "mitre_avg_pct": 71.5
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              17
+            ],
+            [
+              "T1486",
+              9
+            ],
+            [
+              "BLACK VINE",
+              1
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0355,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.254,
+          "score_with_mitre": 94.254,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0309,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.093,
+          "score_with_mitre": 78.093,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0284,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 17.838,
+          "score_with_mitre": 77.838,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0388,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.653,
+          "score_with_mitre": 76.653,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0241,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.893,
+          "score_with_mitre": 74.893,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0162,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 1.943,
+          "score_with_mitre": 73.943,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "97",
+          "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy",
+          "severity": "high",
+          "cosine_sim": 0.1209,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 32.514,
+          "score_with_mitre": 68.514,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "6",
+          "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare",
+          "severity": "medium",
+          "cosine_sim": 0.2044,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 20.442,
+          "score_with_mitre": 65.442,
+          "mitre_matches": [
+            {
+              "org_technique": "BLACK VINE",
+              "cti_technique": "BLACK VINE",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0694,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 26.326,
+          "score_with_mitre": 62.326,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "81",
+          "title": "Patchwork â€“ Targeted Attack (APT)",
+          "severity": "high",
+          "cosine_sim": 0.0328,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.941,
+          "score_with_mitre": 57.941,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "79",
+          "title": "New Sofacy Attacks Against US Government Agency",
+          "severity": "high",
+          "cosine_sim": 0.0259,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.108,
+          "score_with_mitre": 57.108,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "198",
+          "title": "Operation Ghost - White Paper",
+          "severity": "high",
+          "cosine_sim": 0.0251,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.009,
+          "score_with_mitre": 57.009,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.019,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.28,
+          "score_with_mitre": 56.28,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "22",
+          "title": "LOWBOW - FireEye",
+          "severity": "high",
+          "cosine_sim": 0.0178,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.135,
+          "score_with_mitre": 56.135,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "200",
+          "title": "Dridex Malware - Alert (AA19-339A)",
+          "severity": "high",
+          "cosine_sim": 0.0143,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 19.714,
+          "score_with_mitre": 55.714,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0845,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 6.764,
+          "score_with_mitre": 54.764,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "96",
+          "title": "Spear Phishing Attack Hits Industrial Companies",
+          "severity": "medium",
+          "cosine_sim": 0.0346,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.457,
+          "score_with_mitre": 48.457,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "71",
+          "title": "Phishing mail impersonating KPN",
+          "severity": "medium",
+          "cosine_sim": 0.0252,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 17.517,
+          "score_with_mitre": 47.517,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "126",
+          "title": "Sneaky *.BAT File Leads to Spoofed Banking Page",
+          "severity": "medium",
+          "cosine_sim": 0.0251,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.0,
+          "score_no_mitre": 17.51,
+          "score_with_mitre": 47.51,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "91",
+          "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+          "severity": "high",
+          "cosine_sim": 0.0938,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.259,
+          "score_with_mitre": 47.259,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-SB-99": {
+      "metrics": {
+        "industry": "Finance",
+        "total_results": 20,
+        "severity_dist": {
+          "medium": 4,
+          "high": 12,
+          "low": 4
+        },
+        "score_lift": {
+          "mean_lift": 7.65,
+          "max_lift": 45.0,
+          "events_lifted": 4,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 80.6,
+          "cpe_avg_pct": 4.1,
+          "mitre_avg_pct": 15.3
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 4,
+          "coverage_pct": 20.0,
+          "top_techniques_hit": [
+            [
+              "FIN7",
+              2
+            ],
+            [
+              "T1110",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "191",
+          "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+          "severity": "medium",
+          "cosine_sim": 0.2265,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 22.65,
+          "score_with_mitre": 67.65,
+          "mitre_matches": [
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "170",
+          "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+          "severity": "high",
+          "cosine_sim": 0.0964,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.566,
+          "score_with_mitre": 47.566,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "94",
+          "title": "New wave of Mirai attacking home routers",
+          "severity": "high",
+          "cosine_sim": 0.0772,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 9.269,
+          "score_with_mitre": 45.269,
+          "mitre_matches": [
+            {
+              "org_technique": "T1110",
+              "cti_technique": "T1110",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "107",
+          "title": "FIN7 Evolution and the Phishing LNK",
+          "severity": "low",
+          "cosine_sim": 0.079,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 0.8,
+          "score_no_mitre": 6.323,
+          "score_with_mitre": 42.323,
+          "mitre_matches": [
+            {
+              "org_technique": "FIN7",
+              "cti_technique": "FIN7",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "83",
+          "title": "Oracle PoS hack",
+          "severity": "medium",
+          "cosine_sim": 0.0435,
+          "cpe_boost": 0.2,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.0,
+          "score_no_mitre": 24.35,
+          "score_with_mitre": 24.35,
+          "mitre_matches": [],
+          "rank": 5
+        },
+        {
+          "event_id": "131",
+          "title": "Argenta phishing website",
+          "severity": "medium",
+          "cosine_sim": 0.1881,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.806,
+          "score_with_mitre": 18.806,
+          "mitre_matches": [],
+          "rank": 6
+        },
+        {
+          "event_id": "164",
+          "title": "Beobank Phishing 20181203",
+          "severity": "low",
+          "cosine_sim": 0.1881,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 0.8,
+          "score_no_mitre": 15.045,
+          "score_with_mitre": 15.045,
+          "mitre_matches": [],
+          "rank": 7
+        },
+        {
+          "event_id": "101",
+          "title": "Several polish banks hacked, information stolen by unknown attackers",
+          "severity": "high",
+          "cosine_sim": 0.1086,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 13.031,
+          "score_with_mitre": 13.031,
+          "mitre_matches": [],
+          "rank": 8
+        },
+        {
+          "event_id": "122",
+          "title": "Silence â€“ a new Trojan attacking financial organizations",
+          "severity": "low",
+          "cosine_sim": 0.1552,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 0.8,
+          "score_no_mitre": 12.415,
+          "score_with_mitre": 12.415,
+          "mitre_matches": [],
+          "rank": 9
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0995,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 11.941,
+          "score_with_mitre": 11.941,
+          "mitre_matches": [],
+          "rank": 10
+        },
+        {
+          "event_id": "121",
+          "title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
+          "severity": "high",
+          "cosine_sim": 0.0877,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 10.528,
+          "score_with_mitre": 10.528,
+          "mitre_matches": [],
+          "rank": 11
+        },
+        {
+          "event_id": "114",
+          "title": "TrickBotâ€™s bag of tricks",
+          "severity": "low",
+          "cosine_sim": 0.1307,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 0.8,
+          "score_no_mitre": 10.452,
+          "score_with_mitre": 10.452,
+          "mitre_matches": [],
+          "rank": 12
+        },
+        {
+          "event_id": "32",
+          "title": "Butterfly/WildNeutron - Symantec / Kaspersky",
+          "severity": "high",
+          "cosine_sim": 0.0718,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.622,
+          "score_with_mitre": 8.622,
+          "mitre_matches": [],
+          "rank": 13
+        },
+        {
+          "event_id": "77",
+          "title": "Neutrino EK and CryptXXX",
+          "severity": "high",
+          "cosine_sim": 0.0707,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.488,
+          "score_with_mitre": 8.488,
+          "mitre_matches": [],
+          "rank": 14
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0659,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.908,
+          "score_with_mitre": 7.908,
+          "mitre_matches": [],
+          "rank": 15
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0619,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.423,
+          "score_with_mitre": 7.423,
+          "mitre_matches": [],
+          "rank": 16
+        },
+        {
+          "event_id": "176",
+          "title": "Technical Analysis and Solution of WebLogic Server (WLS) Component Vulnerability",
+          "severity": "high",
+          "cosine_sim": 0.0589,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 7.064,
+          "score_with_mitre": 7.064,
+          "mitre_matches": [],
+          "rank": 17
+        },
+        {
+          "event_id": "126",
+          "title": "Sneaky *.BAT File Leads to Spoofed Banking Page",
+          "severity": "medium",
+          "cosine_sim": 0.0699,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.0,
+          "score_no_mitre": 6.987,
+          "score_with_mitre": 6.987,
+          "mitre_matches": [],
+          "rank": 18
+        },
+        {
+          "event_id": "93",
+          "title": "COBALT Logical attacks on ATMs",
+          "severity": "high",
+          "cosine_sim": 0.0565,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.775,
+          "score_with_mitre": 6.775,
+          "mitre_matches": [],
+          "rank": 19
+        },
+        {
+          "event_id": "166",
+          "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+          "severity": "high",
+          "cosine_sim": 0.0544,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.0,
+          "severity_mult": 1.2,
+          "score_no_mitre": 6.522,
+          "score_with_mitre": 6.522,
+          "mitre_matches": [],
+          "rank": 20
+        }
+      ]
+    },
+    "ORG-EN-003": {
+      "metrics": {
+        "industry": "Energy",
+        "total_results": 20,
+        "severity_dist": {
+          "high": 16,
+          "medium": 3,
+          "low": 1
+        },
+        "score_lift": {
+          "mean_lift": 57.45,
+          "max_lift": 90.0,
+          "events_lifted": 20,
+          "rank_changes": 20
+        },
+        "component_contrib": {
+          "cosine_avg_pct": 6.8,
+          "cpe_avg_pct": 13.8,
+          "mitre_avg_pct": 79.4
+        },
+        "mitre_coverage": {
+          "total_results": 20,
+          "with_mitre_match": 20,
+          "coverage_pct": 100.0,
+          "top_techniques_hit": [
+            [
+              "T1566",
+              15
+            ],
+            [
+              "T1486",
+              8
+            ],
+            [
+              "SOFACY",
+              5
+            ],
+            [
+              "TURLA",
+              2
+            ]
+          ]
+        }
+      },
+      "top_results": [
+        {
+          "event_id": "79",
+          "title": "New Sofacy Attacks Against US Government Agency",
+          "severity": "high",
+          "cosine_sim": 0.055,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 24.598,
+          "score_with_mitre": 114.598,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "event_id": "51",
+          "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.031,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.725,
+          "score_with_mitre": 111.725,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "event_id": "136",
+          "title": "Sofacy Attacks Multiple Government Entities",
+          "severity": "high",
+          "cosine_sim": 0.0762,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.75,
+          "severity_mult": 1.2,
+          "score_no_mitre": 9.146,
+          "score_with_mitre": 99.146,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "event_id": "87",
+          "title": "Threat Spotlight: GozNym",
+          "severity": "high",
+          "cosine_sim": 0.0371,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.446,
+          "score_with_mitre": 94.446,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "event_id": "35",
+          "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+          "severity": "medium",
+          "cosine_sim": 0.0323,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 18.232,
+          "score_with_mitre": 78.232,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "event_id": "195",
+          "title": "C2 With It All: From Ransomware To Carding",
+          "severity": "medium",
+          "cosine_sim": 0.0297,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.0,
+          "score_no_mitre": 17.966,
+          "score_with_mitre": 77.966,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "event_id": "37",
+          "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts D",
+          "severity": "high",
+          "cosine_sim": 0.0405,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.864,
+          "score_with_mitre": 76.864,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 7
+        },
+        {
+          "event_id": "95",
+          "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+          "severity": "high",
+          "cosine_sim": 0.0252,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.024,
+          "score_with_mitre": 75.024,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "event_id": "171",
+          "title": "The Norsk Hydro ransomware attack: An in-depth look",
+          "severity": "high",
+          "cosine_sim": 0.0169,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 1.2,
+          "score_no_mitre": 2.031,
+          "score_with_mitre": 74.031,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 9
+        },
+        {
+          "event_id": "112",
+          "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+          "severity": "high",
+          "cosine_sim": 0.0725,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 26.702,
+          "score_with_mitre": 62.702,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "event_id": "41",
+          "title": "OSINT - Turla - Harnessing SSL Certificates Using Infrastructure Chaining",
+          "severity": "high",
+          "cosine_sim": 0.0708,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 8.5,
+          "score_with_mitre": 62.5,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 11
+        },
+        {
+          "event_id": "42",
+          "title": "A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+          "severity": "high",
+          "cosine_sim": 0.0387,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 4.643,
+          "score_with_mitre": 58.643,
+          "mitre_matches": [
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "event_id": "81",
+          "title": "Patchwork â€“ Targeted Attack (APT)",
+          "severity": "high",
+          "cosine_sim": 0.0343,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.119,
+          "score_with_mitre": 58.119,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 13
+        },
+        {
+          "event_id": "97",
+          "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy",
+          "severity": "high",
+          "cosine_sim": 0.0338,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 22.055,
+          "score_with_mitre": 58.055,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 14
+        },
+        {
+          "event_id": "158",
+          "title": "Turla: Mosquito Whitepaper",
+          "severity": "high",
+          "cosine_sim": 0.0263,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.2,
+          "score_no_mitre": 3.15,
+          "score_with_mitre": 57.15,
+          "mitre_matches": [
+            {
+              "org_technique": "TURLA",
+              "cti_technique": "TURLA",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 15
+        },
+        {
+          "event_id": "198",
+          "title": "Operation Ghost - White Paper",
+          "severity": "high",
+          "cosine_sim": 0.0262,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 21.145,
+          "score_with_mitre": 57.145,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 16
+        },
+        {
+          "event_id": "22",
+          "title": "LOWBOW - FireEye",
+          "severity": "high",
+          "cosine_sim": 0.0186,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 20.232,
+          "score_with_mitre": 56.232,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 17
+        },
+        {
+          "event_id": "200",
+          "title": "Dridex Malware - Alert (AA19-339A)",
+          "severity": "high",
+          "cosine_sim": 0.0149,
+          "cpe_boost": 0.15,
+          "mitre_bonus": 0.3,
+          "severity_mult": 1.2,
+          "score_no_mitre": 19.792,
+          "score_with_mitre": 55.792,
+          "mitre_matches": [
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 18
+        },
+        {
+          "event_id": "185",
+          "title": "TeslaCrypt (2016-03-08)",
+          "severity": "low",
+          "cosine_sim": 0.0884,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.6,
+          "severity_mult": 0.8,
+          "score_no_mitre": 7.069,
+          "score_with_mitre": 55.069,
+          "mitre_matches": [
+            {
+              "org_technique": "T1486",
+              "cti_technique": "T1486",
+              "match_type": "technique"
+            },
+            {
+              "org_technique": "T1566",
+              "cti_technique": "T1566",
+              "match_type": "technique"
+            }
+          ],
+          "rank": 19
+        },
+        {
+          "event_id": "601",
+          "title": "Indicator: Tsar Team | Context: osint new sofacy attacks against us government a",
+          "severity": "medium",
+          "cosine_sim": 0.054,
+          "cpe_boost": 0.0,
+          "mitre_bonus": 0.45,
+          "severity_mult": 1.0,
+          "score_no_mitre": 5.398,
+          "score_with_mitre": 50.398,
+          "mitre_matches": [
+            {
+              "org_technique": "SOFACY",
+              "cti_technique": "SOFACY",
+              "match_type": "actor"
+            }
+          ],
+          "rank": 20
+        }
+      ]
+    }
+  }
+}

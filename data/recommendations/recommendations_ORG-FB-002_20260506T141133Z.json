@@ -1,0 +1,737 @@
+{
+  "generated_at": "2026-05-06T14:11:33.373049+00:00",
+  "org_id": "ORG-FB-002",
+  "industry": "Finance",
+  "total_recommendations": 20,
+  "recommendations": [
+    {
+      "rank": 1,
+      "score": 83.421,
+      "cosine_sim": 0.0952,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The Xbot Android Trojan poses a significant threat to your financial organization due to its ability to steal credit card information and encrypt devices for ransom. Given your reliance on mobile users accessing sensitive financial data through Android devices, this threat directly targets one of your key attack surfaces—your employees and customers using mobile devices. The primary risk is the potential compromise of customer credit card data, coupled with device encryption that could disrupt operations and lead to costly ransom demands. To mitigate this, implement robust mobile device management (MDM) policies and enforce multi-factor authentication for Android users accessing critical systems like your Stripe Payment Gateway and PostgreSQL Database."
+    },
+    {
+      "rank": 2,
+      "score": 79.558,
+      "cosine_sim": 0.063,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "87",
+      "title": "Threat Spotlight: GozNym",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "GozNym"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "credential theft",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "GozNym is a banking Trojan linked to Eastern European cybercriminal groups targeting financial institutions globally."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The GozNym threat is highly relevant to the finance organization due to its history of targeting financial institutions through sophisticated phishing and credential theft techniques. The organization's reliance on financial technologies such as Stripe Payment Gateway and PostgreSQL Database, which are critical for operations, makes it a prime target. Additionally, while AWS and Node.js are secure platforms, any Windows-based infrastructure within the organization could be vulnerable to GozNym's attack methods. The key risk lies in potential unauthorized access leading to data breaches or ransomware deployment, which could disrupt services and compromise sensitive financial information. To mitigate this, the organization should implement robust email filtering and multi-factor authentication for critical systems, ensuring proactive defense against phishing and credential theft."
+    },
+    {
+      "rank": 3,
+      "score": 79.094,
+      "cosine_sim": 0.0591,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "95",
+      "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+      "entities": {
+        "technologies": [
+          "GitHub"
+        ],
+        "industries": [
+          "Banking",
+          "Finance",
+          "Stock Exchange"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "TeleBots are part of a disruptive attack campaign targeting financial institutions with ransomware through phishing."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The rise of TeleBots poses a significant threat to financial institutions like yours due to their use of ransomware and phishing techniques targeting critical assets such as payment gateways and databases. The key risk is disruption to operations and potential data loss or financial damage if the attack succeeds, given the sensitive nature of your Stripe Payment Gateway and PostgreSQL Database. To defend against this, implement multi-factor authentication for all GitHub accounts and regularly monitor for suspicious activity to mitigate phishing attempts and ransomware threats."
+    },
+    {
+      "rank": 4,
+      "score": 73.411,
+      "cosine_sim": 0.0118,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "171",
+      "title": "The Norsk Hydro ransomware attack: An in-depth look",
+      "entities": {
+        "technologies": [
+          "tgytutrc7290.exe",
+          "yxugwjud6698.exe",
+          "LockerGoga.exe"
+        ],
+        "industries": [
+          "aluminum"
+        ],
+        "threat_actors": [
+          "LockerGoga"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The Norsk Hydro ransomware attack involved LockerGoga targeting critical manufacturing infrastructure."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The Norsk Hydro ransomware attack using LockerGoga is relevant to the organization as financial institutions are often targets due to their critical infrastructure. The key risk lies in potential disruption of services like the Stripe Payment Gateway and PostgreSQL Database, mirroring the downtime faced by Norsk Hydro. Implementing multi-layered email filtering can mitigate phishing risks and protect against such threats."
+    },
+    {
+      "rank": 5,
+      "score": 65.207,
+      "cosine_sim": 0.0651,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.75,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "107",
+      "title": "FIN7 Evolution and the Phishing LNK",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "FIN7"
+        ],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "FIN7 threat group is evolving their phishing campaigns targeting industries using malicious LNK files."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": "This threat is relevant as FIN7's evolving phishing campaigns targeting industries with Windows-based systems pose a direct risk to the organization's AWS and PostgreSQL assets, which may rely on Windows infrastructure. The key risk lies in potential credential theft or malware deployment through malicious LNK files, which could compromise sensitive financial data or disrupt operations. To mitigate this, employees should be trained to recognize phishing attempts, and multi-factor authentication (MFA) should be implemented to enhance security for critical systems."
+    },
+    {
+      "rank": 6,
+      "score": 61.627,
+      "cosine_sim": 0.0163,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "35",
+      "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+      "entities": {
+        "technologies": [
+          "MS Word",
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Dridex"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malicious macro",
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "Dridex actors are using malicious MS Word macros to distribute Locky ransomware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 61.493,
+      "cosine_sim": 0.0149,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "195",
+      "title": "C2 With It All: From Ransomware To Carding",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Mimikatz"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "carding",
+          "phishing",
+          "credential dumping (mimikatz)"
+        ],
+        "severity": "medium",
+        "summary": "The threat intelligence text discusses a comprehensive cyber threat campaign involving ransomware, carding activities, and the use of various malicious tools including Mimikatz for credential dumping."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 60.222,
+      "cosine_sim": 0.1522,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.45,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "191",
+      "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "FIN7"
+        ],
+        "attack_techniques": [],
+        "severity": "medium",
+        "summary": "The FIN7 threat group is employing new tools and techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 53.962,
+      "cosine_sim": 0.0745,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "185",
+      "title": "TeslaCrypt (2016-03-08)",
+      "entities": {
+        "technologies": [
+          "JavaScript",
+          "exe"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "TeslaCrypt ransomware activity detected with associated phishing techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 10,
+      "score": 47.087,
+      "cosine_sim": 0.0924,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "101",
+      "title": "Several polish banks hacked, information stolen by unknown attackers",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "hacking",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "Several Polish banks were hacked by unknown attackers, resulting in stolen information."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 44.709,
+      "cosine_sim": 0.0726,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "32",
+      "title": "Butterfly/WildNeutron - Symantec / Kaspersky",
+      "entities": {
+        "technologies": [
+          "Symantec",
+          "Kaspersky"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "exploit kit"
+        ],
+        "severity": "high",
+        "summary": "Butterfly and WildNeutron are banking Trojans used for financial fraud by stealing banking credentials."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 12,
+      "score": 44.637,
+      "cosine_sim": 0.1464,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "131",
+      "title": "Argenta phishing website",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "medium",
+        "summary": "A phishing website targeting Argenta users was identified."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 13,
+      "score": 44.573,
+      "cosine_sim": 0.0714,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "77",
+      "title": "Neutrino EK and CryptXXX",
+      "entities": {
+        "technologies": [
+          "Neutrino Exploit Kit",
+          "CryptXXX"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Neutrino Exploit Kit is used to distribute CryptXXX ransomware through phishing campaigns targeting financial industries."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 14,
+      "score": 44.185,
+      "cosine_sim": 0.0682,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "121",
+      "title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
+      "entities": {
+        "technologies": [
+          "Google"
+        ],
+        "industries": [
+          "finance",
+          "banking"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "A banking Trojan targets Google search results to distribute malicious content via search engine poisoning."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 15,
+      "score": 43.773,
+      "cosine_sim": 0.0648,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "170",
+      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+      "entities": {
+        "technologies": [
+          "wireless presentation systems",
+          "display systems"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai botnet"
+        ],
+        "attack_techniques": [
+          "brute force attack"
+        ],
+        "severity": "high",
+        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1110",
+          "cti_technique": "T1110",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 42.229,
+      "cosine_sim": 0.0519,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "94",
+      "title": "New wave of Mirai attacking home routers",
+      "entities": {
+        "technologies": [
+          "home routers",
+          "DSL modems",
+          "SOAP",
+          "TR069",
+          "IoT devices"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai"
+        ],
+        "attack_techniques": [
+          "remote code execution",
+          "brute force attack",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "Mirai botnet is exploiting vulnerabilities in home routers and DSL modems via remote code execution attacks on specific ports and protocols."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1110",
+          "cti_technique": "T1110",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 17,
+      "score": 41.07,
+      "cosine_sim": 0.0423,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "166",
+      "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+      "entities": {
+        "technologies": [
+          "POS systems"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "Operation Comando",
+          "Roma225"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malware distribution"
+        ],
+        "severity": "high",
+        "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 40.498,
+      "cosine_sim": 0.0375,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "36",
+      "title": "OSINT Dust Storm Campaign Targeting Japanese Critical Infrastructure",
+      "entities": {
+        "technologies": [
+          "OSINT"
+        ],
+        "industries": [
+          "Japanese Critical Infrastructure"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "malware",
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "A multi-year OSINT campaign targeting Japanese critical infrastructure with potential malware activity and phishing attempts."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 39.81,
+      "cosine_sim": 0.0317,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "39",
+      "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+      "entities": {
+        "technologies": [
+          "Ransomware",
+          "Dridex"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Locky ransomware is distributed using a method similar to Dridex, posing as malicious emails or links."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 39.16,
+      "cosine_sim": 0.0263,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "129",
+      "title": "Microsoft Office Vulnerabilities Used to Distribute Zyklon Malware in Recent Campaign",
+      "entities": {
+        "technologies": [
+          "Microsoft Office"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Zyklon"
+        ],
+        "attack_techniques": [
+          "exploit",
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Microsoft Office vulnerabilities have been exploited to distribute Zyklon malware in recent campaigns."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    }
+  ]
+}

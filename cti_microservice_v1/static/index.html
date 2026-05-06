@@ -1,275 +1,878 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>CCTI — Threat Intelligence Dashboard</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Subtle scrollbar in WebKit; doesn't fight Tailwind. */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
-  ::-webkit-scrollbar-track { background: #1f2937; }
-  .sev-low      { background:#374151; color:#d1d5db; }
-  .sev-medium   { background:#854d0e; color:#fef3c7; }
-  .sev-high     { background:#9a3412; color:#fed7aa; }
-  .sev-critical { background:#7f1d1d; color:#fecaca; }
-  .ellipsis     { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:42ch; }
+/* =========================================================
+   RESET & TOKENS
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#040912;
+  --bg1:#080f1d;
+  --bg2:#0d1626;
+  --bg3:#111e32;
+  --bg4:#172540;
+  --border:#1c2d4a;
+  --border-hi:#243a5e;
+  --text-primary:#dce8f8;
+  --text-secondary:#6b87ad;
+  --text-muted:#2e4a6e;
+  --accent:#00b4d8;
+  --accent-dim:#003d4d;
+  --accent-glow:rgba(0,180,216,0.12);
+  --green:#22c55e;
+  --green-dim:rgba(34,197,94,0.12);
+  --amber:#f59e0b;
+  --amber-dim:rgba(245,158,11,0.12);
+  --red:#ef4444;
+  --red-dim:rgba(239,68,68,0.12);
+  --purple:#a78bfa;
+  --purple-dim:rgba(167,139,250,0.12);
+  --font-ui:'Space Grotesk',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --r:6px;
+  --r-lg:10px;
+}
+
+html,body{height:100%;background:var(--bg0);color:var(--text-primary);font-family:var(--font-ui);font-size:14px;line-height:1.5;overflow:hidden}
+
+/* Subtle dot-grid background */
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,var(--bg3) 1px,transparent 1px);background-size:28px 28px;opacity:.18;pointer-events:none;z-index:0}
+
+/* =========================================================
+   SCROLLBARS
+   ========================================================= */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border-hi);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* =========================================================
+   LAYOUT SHELL
+   ========================================================= */
+.app{position:relative;z-index:1;display:grid;grid-template-rows:56px 1fr 44px;height:100vh}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+.topbar{
+  display:flex;align-items:center;gap:16px;padding:0 20px;
+  background:var(--bg1);border-bottom:1px solid var(--border);
+  position:relative;z-index:10
+}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.logo-chip{
+  font-family:var(--font-mono);font-size:10px;font-weight:600;
+  background:var(--accent-dim);border:1px solid var(--accent);
+  color:var(--accent);border-radius:4px;padding:3px 8px;letter-spacing:1px
+}
+.logo-name{font-size:15px;font-weight:600;color:var(--text-primary);letter-spacing:-.2px}
+.logo-name span{color:var(--text-muted);font-weight:400;font-size:12px;margin-left:6px}
+.topbar-divider{width:1px;height:24px;background:var(--border);margin:0 4px}
+.topbar-meta{font-family:var(--font-mono);font-size:10px;color:var(--text-muted)}
+.topbar-spacer{flex:1}
+.topbar-status{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:10px;color:var(--text-secondary);
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:20px;padding:4px 12px
+}
+.pulse{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse 2s infinite
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.btn{
+  font-family:var(--font-ui);font-size:12px;font-weight:500;
+  background:var(--bg3);border:1px solid var(--border-hi);color:var(--text-secondary);
+  border-radius:var(--r);padding:6px 14px;cursor:pointer;transition:all .15s
+}
+.btn:hover{background:var(--bg4);color:var(--text-primary);border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* =========================================================
+   MAIN BODY (sidebar + content)
+   ========================================================= */
+.body-grid{
+  display:grid;grid-template-columns:256px 1fr;
+  overflow:hidden;position:relative
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+.sidebar{
+  background:var(--bg1);border-right:1px solid var(--border);
+  overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:16px
+}
+.panel{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden
+}
+.panel-head{
+  font-family:var(--font-mono);font-size:9px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);
+  padding:10px 14px 8px;border-bottom:1px solid var(--border)
+}
+.panel-body{padding:12px 14px}
+
+/* Stats rows */
+.stat-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+.stat-val{font-family:var(--font-mono);font-size:12px;color:var(--text-primary);font-weight:500}
+.sev-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-critical{background:var(--red)}.dot-high{background:var(--amber)}.dot-medium{background:#f59e0b}.dot-low{background:var(--green)}
+
+/* Category list */
+.cat-item{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.cat-item:last-child{border-bottom:none}
+.cat-name{font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.cat-count{font-family:var(--font-mono);font-size:10px;color:var(--text-muted)}
+
+/* Entity lists */
+details summary{
+  cursor:pointer;font-size:11px;color:var(--accent);padding:4px 0;list-style:none;
+  display:flex;align-items:center;gap:6px
+}
+details summary::before{content:'▸';font-size:8px;color:var(--text-muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.ent-list{padding:6px 0 4px 14px;list-style:none;display:flex;flex-direction:column;gap:2px}
+.ent-list li{font-size:11px;color:var(--text-secondary);padding:1px 0}
+
+/* Org profile sidebar */
+.org-name-large{font-size:18px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.org-ind{font-size:11px;color:var(--text-muted);margin-bottom:12px}
+.org-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px}
+.org-row:last-child{border-bottom:none}
+.org-key{color:var(--text-muted)}
+.org-val{font-family:var(--font-mono);color:var(--text-secondary)}
+.asset-chip{
+  display:inline-block;font-family:var(--font-mono);font-size:9px;
+  background:var(--bg3);border:1px solid var(--border-hi);color:var(--text-secondary);
+  border-radius:4px;padding:3px 8px;margin:2px
+}
+.mitre-chip{
+  display:inline-block;font-family:var(--font-mono);font-size:9px;font-weight:500;
+  background:var(--amber-dim);border:1px solid rgba(245,158,11,.25);
+  color:var(--amber);border-radius:4px;padding:3px 8px;margin:2px
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+.main{display:flex;flex-direction:column;overflow:hidden;background:var(--bg0)}
+
+/* Toolbar */
+.toolbar{
+  display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;
+  padding:14px 20px;background:var(--bg1);border-bottom:1px solid var(--border)
+}
+.field-wrap{display:flex;flex-direction:column;gap:4px}
+.field-label{font-family:var(--font-mono);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted)}
+select,input[type=text]{
+  font-family:var(--font-mono);font-size:12px;
+  background:var(--bg2);border:1px solid var(--border-hi);color:var(--text-primary);
+  border-radius:var(--r);padding:7px 12px;outline:none;
+  transition:border-color .15s
+}
+select:focus,input:focus{border-color:var(--accent)}
+select.org-select{
+  background:var(--accent-dim);border-color:rgba(0,180,216,.4);
+  color:var(--accent);font-weight:500;min-width:260px;cursor:pointer
+}
+input[type=text]{width:220px}
+
+/* Content scroll area */
+.content-scroll{flex:1;overflow-y:auto;padding:20px}
+
+/* =========================================================
+   THREATS TABLE
+   ========================================================= */
+.threats-wrap{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.threats-table{width:100%;border-collapse:collapse;font-size:12px}
+.threats-table thead tr{background:var(--bg2);border-bottom:1px solid var(--border)}
+.threats-table th{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text-muted);padding:10px 14px;text-align:left;font-weight:500
+}
+.threats-table tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+.threats-table tbody tr:last-child{border-bottom:none}
+.threats-table tbody tr:hover{background:var(--bg2)}
+.threats-table td{padding:9px 14px;vertical-align:middle}
+.cell-mono{font-family:var(--font-mono);color:var(--accent);font-size:11px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-muted{color:var(--text-secondary);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-dim{color:var(--text-muted);font-size:11px}
+
+/* Severity badges */
+.sev{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.sev-critical{background:var(--red-dim);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.sev-high{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(245,158,11,.25)}
+.sev-medium{background:rgba(234,179,8,.1);color:#eab308;border:1px solid rgba(234,179,8,.25)}
+.sev-low{background:var(--green-dim);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.sev-unknown{background:var(--bg3);color:var(--text-muted);border:1px solid var(--border)}
+
+/* Pagination */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--bg2);border-top:1px solid var(--border)}
+.page-label{font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}
+.page-btn{font-family:var(--font-mono);font-size:11px;background:var(--bg3);border:1px solid var(--border-hi);color:var(--text-secondary);border-radius:var(--r);padding:5px 14px;cursor:pointer;transition:all .15s}
+.page-btn:hover:not(:disabled){background:var(--bg4);color:var(--text-primary)}
+.page-btn:disabled{opacity:.3;cursor:not-allowed}
+
+/* =========================================================
+   RECOMMENDATIONS
+   ========================================================= */
+.rec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.rec-title{font-size:16px;font-weight:600;color:var(--text-primary)}
+.rec-title span{color:var(--text-muted);font-size:12px;font-weight:400;margin-left:8px}
+.overlap-pill{font-family:var(--font-mono);font-size:10px;background:var(--green-dim);border:1px solid rgba(34,197,94,.3);color:var(--green);border-radius:20px;padding:3px 12px}
+
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+
+.rec-card{
+  background:var(--bg1);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:18px 20px;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .15s
+}
+.rec-card:hover{border-color:var(--border-hi);transform:translateY(-1px)}
+.rec-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .2s
+}
+.rec-card:hover::before{opacity:.5}
+.rec-card-rank{
+  position:absolute;right:16px;top:12px;
+  font-family:var(--font-mono);font-size:52px;font-weight:700;
+  color:var(--bg3);line-height:1;user-select:none
+}
+.rec-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rec-rank-badge{
+  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:10px;font-weight:600;flex-shrink:0
+}
+.rank-critical{background:var(--red-dim);color:var(--red)}
+.rank-high{background:var(--amber-dim);color:var(--amber)}
+.rank-medium{background:rgba(234,179,8,.1);color:#eab308}
+.rank-low{background:var(--green-dim);color:var(--green)}
+.rec-event-id{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-left:auto}
+.rec-score{font-family:var(--font-mono);font-size:15px;font-weight:600;margin-left:10px}
+.score-critical{color:var(--red)}.score-high{color:var(--amber)}.score-medium{color:#eab308}.score-low{color:var(--green)}
+.rec-title-text{font-size:13px;font-weight:500;color:var(--text-primary);line-height:1.45;margin-bottom:6px;padding-right:40px}
+.rec-summary{font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;border-left:2px solid var(--border-hi);padding-left:10px}
+
+/* Score bar */
+.score-bar-bg{height:4px;background:var(--bg3);border-radius:2px;display:flex;overflow:hidden;margin-bottom:6px}
+.bar-cosine{background:#378ADD}.bar-cpe{background:#1D9E75}.bar-mitre{background:var(--amber)}
+.score-breakdown{display:flex;gap:12px}
+.bd-item{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);display:flex;align-items:center;gap:3px}
+.bd-dot{width:5px;height:5px;border-radius:1px;flex-shrink:0}
+
+/* Entity chips */
+.ent-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.ent-chip{font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:3px;border:1px solid}
+.ent-actor{background:var(--red-dim);border-color:rgba(239,68,68,.25);color:var(--red)}
+.ent-tech{background:rgba(88,166,255,.08);border-color:rgba(88,166,255,.2);color:#58a6ff}
+.ent-attack{background:var(--amber-dim);border-color:rgba(245,158,11,.25);color:var(--amber)}
+
+/* Loading state */
+.loading-state{padding:48px;text-align:center;color:var(--text-muted);font-family:var(--font-mono);font-size:12px;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.error-state{color:var(--red);padding:16px;font-family:var(--font-mono);font-size:11px;background:var(--red-dim);border:1px solid rgba(239,68,68,.25);border-radius:var(--r);margin:16px}
+
+/* =========================================================
+   STATUSBAR
+   ========================================================= */
+.statusbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;background:var(--bg1);border-top:1px solid var(--border);
+  font-family:var(--font-mono);font-size:10px;color:var(--text-muted)
+}
+.status-live{color:var(--green);display:flex;align-items:center;gap:5px}
+.pipeline{display:flex}
+.pipe-step{
+  padding:0 12px;height:44px;display:flex;align-items:center;border-left:1px solid var(--border);
+  font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted);transition:color .15s
+}
+.pipe-step.done{color:var(--green)}
+.pipe-step.active{color:var(--accent);font-weight:600}
+.pipe-step.queued{color:var(--purple)}
+
+/* =========================================================
+   RAG CHATBOT
+   ========================================================= */
+.chat-fab{
+  position:fixed;bottom:60px;right:20px;z-index:50;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg0);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(0,180,216,.35)
+}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,180,216,.5)}
+.chat-fab svg{width:20px;height:20px;color:#fff;stroke:currentColor}
+
+.chat-window{
+  position:fixed;bottom:116px;right:20px;z-index:50;
+  width:380px;height:520px;
+  background:var(--bg1);border:1px solid var(--accent);border-radius:var(--r-lg);
+  box-shadow:0 8px 40px rgba(0,0,0,.6);
+  display:none;flex-direction:column;overflow:hidden
+}
+.chat-window.open{display:flex}
+
+.chat-head{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between
+}
+.chat-head-left{display:flex;align-items:center;gap:10px}
+.chat-avatar-sm{
+  width:28px;height:28px;border-radius:6px;background:var(--accent-dim);
+  border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:9px;font-weight:600;color:var(--accent)
+}
+.chat-head-title{font-size:13px;font-weight:600;color:var(--text-primary)}
+.chat-head-sub{font-family:var(--font-mono);font-size:9px;color:var(--text-muted)}
+.chat-close{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;line-height:1;padding:2px;transition:color .15s}
+.chat-close:hover{color:var(--text-primary)}
+
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{display:flex;align-items:flex-start;gap:8px}
+.chat-msg-avatar{
+  width:24px;height:24px;border-radius:5px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:8px;font-weight:700
+}
+.ai-avatar{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent)}
+.user-avatar{background:var(--bg3);color:var(--text-secondary);border:1px solid var(--border)}
+.chat-bubble{
+  border-radius:var(--r);padding:9px 12px;font-size:12px;line-height:1.55;max-width:290px
+}
+.ai-bubble{background:var(--bg2);border:1px solid var(--border);color:var(--text-secondary)}
+.user-bubble{background:var(--accent-dim);border:1px solid rgba(0,180,216,.3);color:var(--text-primary)}
+.chat-sources{margin-top:6px;padding-top:6px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px}
+.src-chip{font-family:var(--font-mono);font-size:9px;background:var(--bg3);border:1px solid var(--border-hi);color:var(--accent);border-radius:3px;padding:2px 6px}
+.thinking{display:flex;align-items:center;gap:4px;padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r)}
+.thinking span{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:thinking .8s infinite}
+.thinking span:nth-child(2){animation-delay:.2s}
+.thinking span:nth-child(3){animation-delay:.4s}
+@keyframes thinking{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+.chat-input-wrap{padding:10px 12px;background:var(--bg2);border-top:1px solid var(--border)}
+.chat-form{display:flex;gap:8px}
+.chat-input{
+  flex:1;font-family:var(--font-mono);font-size:11px;
+  background:var(--bg3);border:1px solid var(--border-hi);color:var(--text-primary);
+  border-radius:var(--r);padding:8px 12px;outline:none;transition:border-color .15s
+}
+.chat-input:focus{border-color:var(--accent)}
+.chat-input::placeholder{color:var(--text-muted)}
+.chat-send{
+  background:var(--accent);border:none;color:#fff;border-radius:var(--r);
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .15s;flex-shrink:0
+}
+.chat-send:hover{background:#00c4ea}
+.chat-send svg{width:14px;height:14px;stroke:currentColor;fill:none}
+
+.hidden{display:none!important}
 </style>
 </head>
-<body class="bg-gray-900 text-gray-100 min-h-screen">
+<body>
 
-<header class="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
-  <div>
-    <h1 class="text-2xl font-semibold">CCTI Threat Dashboard</h1>
-    <p id="source-line" class="text-sm text-gray-400">Loading pipeline output…</p>
+<div class="app">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-chip">CCTI</div>
+      <div class="logo-name">Curated Threat Intelligence <span>University of Adelaide</span></div>
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-meta">supervisor: mamello.thinyane@adelaide.edu.au</div>
+    <div class="topbar-spacer"></div>
+    <div id="source-line" style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">Loading…</div>
+    <button class="btn" id="refresh-btn">↺ Reload cache</button>
+    <div class="topbar-status"><div class="pulse"></div><span id="status-text">Connecting…</span></div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body-grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Global sidebar -->
+      <div id="global-sidebar">
+        <div class="panel">
+          <div class="panel-head">Global Overview</div>
+          <div class="panel-body" style="padding:8px 14px">
+            <div class="stat-row"><span class="stat-label">Total IoCs</span><span class="stat-val" id="stat-total">–</span></div>
+            <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-critical"></div>Critical</span><span class="stat-val" id="sev-critical" style="color:var(--red)">–</span></div>
+            <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-high"></div>High</span><span class="stat-val" id="sev-high" style="color:var(--amber)">–</span></div>
+            <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-medium"></div>Medium</span><span class="stat-val" id="sev-medium" style="color:#eab308">–</span></div>
+            <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-low"></div>Low</span><span class="stat-val" id="sev-low" style="color:var(--green)">–</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">By Category</div>
+          <div class="panel-body" style="padding:8px 14px">
+            <ul id="by-category" style="list-style:none;display:flex;flex-direction:column;gap:0"></ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">Entities — NER</div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:8px">
+            <details open>
+              <summary>Threat actors</summary>
+              <ul class="ent-list" id="ent-threat-actors"></ul>
+            </details>
+            <details>
+              <summary>Malware</summary>
+              <ul class="ent-list" id="ent-malware"></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Org sidebar (hidden until org selected) -->
+      <div id="org-sidebar" class="hidden">
+        <div class="panel">
+          <div class="panel-head">Organisation Profile</div>
+          <div class="panel-body">
+            <div class="org-name-large" id="sidebar-org-name">Org Name</div>
+            <div class="org-ind" id="sidebar-org-industry">Industry</div>
+            <div class="org-row"><span class="org-key">Org ID</span><span class="org-val" id="sidebar-org-id"></span></div>
+            <div class="org-row"><span class="org-key">Risk Profile</span><span class="org-val" id="sidebar-org-risk"></span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">Technology Assets</div>
+          <div class="panel-body" id="sidebar-org-assets" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">MITRE Threat Landscape</div>
+          <div class="panel-body" id="sidebar-org-mitre" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="field-wrap">
+          <label class="field-label">View Mode</label>
+          <select class="org-select" id="filter-org">
+            <option value="">⬡ Global View — Raw Intelligence Feed</option>
+          </select>
+        </div>
+        <div id="generic-filters" style="display:flex;gap:10px;align-items:flex-end">
+          <div class="field-wrap">
+            <label class="field-label">Search</label>
+            <input type="text" id="q" placeholder="Value, comment…"/>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Severity</label>
+            <select id="filter-severity">
+              <option value="">All</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Category</label>
+            <select id="filter-category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll area -->
+      <div class="content-scroll">
+
+        <!-- Recommendations panel -->
+        <div id="recommendations-panel" class="hidden">
+          <div class="rec-header">
+            <div class="rec-title" id="rec-title">Curated Threats</div>
+            <div class="overlap-pill" id="overlap-pill">Overlap@10: –</div>
+          </div>
+          <div class="rec-grid" id="recommendation-container">
+            <div class="loading-state">Calculating relevance metrics…</div>
+          </div>
+        </div>
+
+        <!-- Raw threats table -->
+        <div id="threats-table-container">
+          <div class="threats-wrap">
+            <table class="threats-table">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Value</th>
+                  <th>Event Info</th>
+                </tr>
+              </thead>
+              <tbody id="threats-tbody">
+                <tr><td colspan="5" class="loading-state">Loading intelligence feed…</td></tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn" id="prev-btn">‹ Prev</button>
+              <span class="page-label" id="page-label">Page 1</span>
+              <button class="page-btn" id="next-btn">Next ›</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content-scroll -->
+    </div><!-- /main -->
+  </div><!-- /body-grid -->
+
+  <!-- STATUSBAR -->
+  <div class="statusbar">
+    <div class="status-live"><div class="pulse"></div><span id="live-label">Connecting to API…</span></div>
+    <div class="pipeline">
+      <div class="pipe-step done">① Ingest</div>
+      <div class="pipe-step done">② Filter</div>
+      <div class="pipe-step done">③ NER</div>
+      <div class="pipe-step active">④ Recommend</div>
+      <div class="pipe-step queued">⑤ RAG Query</div>
+    </div>
   </div>
-  <button id="refresh-btn"
-          class="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 text-sm font-medium">
-    Reload pipeline cache
-  </button>
-</header>
+</div><!-- /app -->
 
-<main class="grid grid-cols-12 gap-6 p-6">
-  <!-- Stats / sidebar (left) -->
-  <aside class="col-span-12 lg:col-span-3 space-y-6">
-    <section class="bg-gray-800 rounded-lg p-4">
-      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">Overview</h2>
-      <div id="stats-overview" class="space-y-2 text-sm">
-        <div class="flex justify-between"><span>Total IoCs</span><span id="stat-total">–</span></div>
-        <div class="flex justify-between"><span class="sev-critical px-2 rounded">Critical</span><span id="sev-critical">–</span></div>
-        <div class="flex justify-between"><span class="sev-high     px-2 rounded">High</span>    <span id="sev-high">–</span></div>
-        <div class="flex justify-between"><span class="sev-medium   px-2 rounded">Medium</span>  <span id="sev-medium">–</span></div>
-        <div class="flex justify-between"><span class="sev-low      px-2 rounded">Low</span>     <span id="sev-low">–</span></div>
+<!-- RAG CHATBOT -->
+<button class="chat-fab" id="chat-toggle-btn" title="Open SOC Assistant">
+  <svg viewBox="0 0 24 24" stroke-width="2" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+</button>
+
+<div class="chat-window" id="ai-chat-window">
+  <div class="chat-head">
+    <div class="chat-head-left">
+      <div class="chat-avatar-sm">RAG</div>
+      <div>
+        <div class="chat-head-title">SOC RAG Assistant</div>
+        <div class="chat-head-sub">Connected to ChromaDB vector store</div>
       </div>
-    </section>
-
-    <section class="bg-gray-800 rounded-lg p-4">
-      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">By category</h2>
-      <ul id="by-category" class="text-sm space-y-1"></ul>
-    </section>
-
-    <section class="bg-gray-800 rounded-lg p-4">
-      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">Drop reasons</h2>
-      <ul id="drop-reasons" class="text-sm space-y-1 text-gray-300"></ul>
-    </section>
-
-    <section class="bg-gray-800 rounded-lg p-4">
-      <h2 class="text-sm uppercase tracking-wide text-gray-400 mb-3">Entities (NER)</h2>
-      <div class="space-y-3 text-sm">
-        <details open>
-          <summary class="cursor-pointer text-gray-300">Threat actors</summary>
-          <ul id="ent-threat-actors" class="ml-3 mt-1 list-disc list-inside text-gray-400"></ul>
-        </details>
-        <details>
-          <summary class="cursor-pointer text-gray-300">Malware</summary>
-          <ul id="ent-malware" class="ml-3 mt-1 list-disc list-inside text-gray-400"></ul>
-        </details>
-        <details>
-          <summary class="cursor-pointer text-gray-300">Industries</summary>
-          <ul id="ent-industries" class="ml-3 mt-1 list-disc list-inside text-gray-400"></ul>
-        </details>
-      </div>
-    </section>
-  </aside>
-
-  <!-- Threat list (right) -->
-  <section class="col-span-12 lg:col-span-9 bg-gray-800 rounded-lg p-4">
-    <div class="flex flex-wrap items-end gap-3 mb-4">
-      <input id="q" type="text" placeholder="Search value, comment, event…"
-             class="bg-gray-900 rounded-md px-3 py-2 text-sm w-72 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      <select id="filter-severity"
-              class="bg-gray-900 rounded-md px-3 py-2 text-sm">
-        <option value="">All severities</option>
-        <option value="critical">Critical</option>
-        <option value="high">High</option>
-        <option value="medium">Medium</option>
-        <option value="low">Low</option>
-      </select>
-      <select id="filter-category" class="bg-gray-900 rounded-md px-3 py-2 text-sm">
-        <option value="">All categories</option>
-      </select>
-      <select id="filter-type" class="bg-gray-900 rounded-md px-3 py-2 text-sm">
-        <option value="">All types</option>
-      </select>
-      <span id="row-count" class="ml-auto text-sm text-gray-400">–</span>
     </div>
-
-    <div class="overflow-x-auto">
-      <table class="min-w-full text-sm">
-        <thead>
-          <tr class="text-left text-gray-400 border-b border-gray-700">
-            <th class="px-3 py-2">Severity</th>
-            <th class="px-3 py-2">Category</th>
-            <th class="px-3 py-2">Type</th>
-            <th class="px-3 py-2">Value</th>
-            <th class="px-3 py-2">Event</th>
-            <th class="px-3 py-2">Tags</th>
-          </tr>
-        </thead>
-        <tbody id="threats-tbody"></tbody>
-      </table>
+    <button class="chat-close" id="close-chat-btn">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg">
+      <div class="chat-msg-avatar ai-avatar">AI</div>
+      <div class="chat-bubble ai-bubble">I am connected to the ChromaDB Vector Store. Ask me questions about our ingested threat intel!</div>
     </div>
+  </div>
+  <div class="chat-input-wrap">
+    <form class="chat-form" id="chat-form">
+      <input class="chat-input" type="text" id="chat-input" placeholder="e.g. What threats target Windows?" autocomplete="off" required/>
+      <button class="chat-send" type="submit" id="chat-send-btn">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
 
-    <div class="flex items-center justify-between mt-4 text-sm">
-      <button id="prev-btn" class="px-3 py-1.5 rounded-md bg-gray-700 hover:bg-gray-600 disabled:opacity-40">‹ Prev</button>
-      <span id="page-label" class="text-gray-400">Page 1</span>
-      <button id="next-btn" class="px-3 py-1.5 rounded-md bg-gray-700 hover:bg-gray-600 disabled:opacity-40">Next ›</button>
-    </div>
-  </section>
-</main>
-
+<!-- =====================================================
+     JAVASCRIPT — identical logic, redesigned selectors
+     ===================================================== -->
 <script>
-// Runtime configuration. Defaults are used only as a last-resort fallback if
-// /api/v1/config is unreachable; in normal operation the server sends fresh
-// values from filtering/rules.json (or env-var overrides) on every page load.
-const DEFAULT_CONFIG = Object.freeze({
-  apiBase: "/api/v1",
-  pageSize: 50,
-  maxPageSize: 500,
-  categoriesShown: 12,
-  entitiesShown: 50,
-});
+// Remove the hardcoded ORG_PROFILES object
+let DYNAMIC_PROFILES = {}; // We will store API data here instead
+
+const DEFAULT_CONFIG = Object.freeze({ apiBase:"/api/v1", pageSize:50, categoriesShown:12, entitiesShown:50 });
 let CONFIG = { ...DEFAULT_CONFIG };
-function API() { return CONFIG.apiBase; }
+function API(){ return CONFIG.apiBase; }
+let state = { page:1, pageSize:DEFAULT_CONFIG.pageSize, q:"", severity:"", category:"", type:"" };
 
-let state = { page: 1, pageSize: DEFAULT_CONFIG.pageSize, q: "", severity: "", category: "", type: "" };
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-function el(id) { return document.getElementById(id); }
-function escape(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c =>
-    ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-}
-function severityBadge(sev) {
-  return `<span class="sev-${sev} px-2 py-0.5 rounded text-xs uppercase">${escape(sev)}</span>`;
-}
-function tagsCell(tags) {
-  if (!tags || !tags.length) return "";
-  return tags.map(t => `<span class="bg-gray-700 px-1.5 py-0.5 rounded mr-1 text-xs">${escape(t)}</span>`).join("");
+function sevBadge(sev){
+  const s = (sev||'unknown').toLowerCase();
+  return `<span class="sev sev-${s}">${esc(s)}</span>`;
 }
 
-async function getJSON(path) {
+function sevRankClass(sev){
+  const s=(sev||'').toLowerCase();
+  if(s==='critical') return 'rank-critical score-critical';
+  if(s==='high') return 'rank-high score-high';
+  if(s==='medium') return 'rank-medium score-medium';
+  return 'rank-low score-low';
+}
+
+async function getJSON(path){
   const r = await fetch(path);
-  if (!r.ok) throw new Error(`${path} -> HTTP ${r.status}`);
+  if(!r.ok) throw new Error(`${path} → HTTP ${r.status}`);
   return r.json();
 }
 
-async function loadConfig() {
-  // Best-effort fetch — keep DEFAULT_CONFIG if the server hasn't deployed
-  // /api/v1/config yet (older API build) or the request errors.
-  try {
-    const cfg = await getJSON(`${DEFAULT_CONFIG.apiBase}/config`);
-    CONFIG = { ...DEFAULT_CONFIG, ...cfg };
-    state.pageSize = CONFIG.pageSize;
-  } catch (e) {
-    console.warn("Config fetch failed; using defaults.", e);
-  }
+async function loadConfig(){
+  try{ const cfg = await getJSON(`${DEFAULT_CONFIG.apiBase}/config`); CONFIG={...DEFAULT_CONFIG,...cfg}; state.pageSize=CONFIG.pageSize; }
+  catch(e){ console.warn("Config fetch failed; using defaults."); }
 }
 
-async function loadStats() {
-  try {
+async function loadStats(){
+  try{
     const s = await getJSON(`${API()}/threats/stats`);
     el("stat-total").textContent = s.total.toLocaleString();
-    el("sev-critical").textContent = (s.by_severity.critical ?? 0).toLocaleString();
-    el("sev-high").textContent     = (s.by_severity.high     ?? 0).toLocaleString();
-    el("sev-medium").textContent   = (s.by_severity.medium   ?? 0).toLocaleString();
-    el("sev-low").textContent      = (s.by_severity.low      ?? 0).toLocaleString();
+    el("sev-critical").textContent = (s.by_severity.critical??0).toLocaleString();
+    el("sev-high").textContent     = (s.by_severity.high??0).toLocaleString();
+    el("sev-medium").textContent   = (s.by_severity.medium??0).toLocaleString();
+    el("sev-low").textContent      = (s.by_severity.low??0).toLocaleString();
+    el("stat-total").style.color   = 'var(--text-primary)';
+    el("source-line").textContent  = `${s.total.toLocaleString()} IoCs loaded from pipeline cache`;
+    el("live-label").textContent   = 'API connected — pipeline live';
 
-    el("source-line").textContent = s.source_file
-      ? `Source: ${s.source_file}` : "No cleaned dataset on disk yet.";
+    el("by-category").innerHTML = Object.entries(s.by_category).slice(0, CONFIG.categoriesShown)
+      .map(([k,v])=>`<li class="cat-item"><span class="cat-name">${esc(k)}</span><span class="cat-count">${v.toLocaleString()}</span></li>`).join("");
 
-    const catList = el("by-category");
-    catList.innerHTML = Object.entries(s.by_category).slice(0, CONFIG.categoriesShown).map(([k, v]) =>
-      `<li class="flex justify-between"><span class="ellipsis">${escape(k)}</span><span>${v.toLocaleString()}</span></li>`).join("");
+    el("filter-category").innerHTML = `<option value="">All categories</option>` +
+      Object.keys(s.by_category).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join("");
 
-    const catSelect = el("filter-category");
-    catSelect.innerHTML = `<option value="">All categories</option>` +
-      Object.keys(s.by_category).map(k => `<option value="${escape(k)}">${escape(k)}</option>`).join("");
-    catSelect.value = state.category;
-
-    const typeSelect = el("filter-type");
-    typeSelect.innerHTML = `<option value="">All types</option>` +
-      Object.keys(s.by_type).map(k => `<option value="${escape(k)}">${escape(k)}</option>`).join("");
-    typeSelect.value = state.type;
-
-    const drops = el("drop-reasons");
-    const entries = Object.entries(s.drop_reasons || {});
-    drops.innerHTML = entries.length
-      ? entries.map(([k, v]) => `<li class="flex justify-between"><span>${escape(k)}</span><span>${v.toLocaleString()}</span></li>`).join("")
-      : `<li class="text-gray-500 italic">No stats file found.</li>`;
-  } catch (e) {
-    console.error(e);
-    el("source-line").textContent = `Stats failed: ${e.message}`;
-  }
+    el("status-text").textContent = 'Live';
+  }catch(e){ console.error(e); el("live-label").textContent='API error — check backend'; el("live-label").style.color='var(--red)'; }
 }
 
-async function loadEntities() {
-  try {
+async function loadEntities(){
+  try{
     const e = await getJSON(`${API()}/entities`);
-    const fill = (id, list) => el(id).innerHTML = list.length
-      ? list.slice(0, CONFIG.entitiesShown).map(x => `<li>${escape(x)}</li>`).join("")
-      : `<li class="text-gray-500 italic">none</li>`;
+    const fill = (id,list) => el(id).innerHTML = list.length
+      ? list.slice(0,CONFIG.entitiesShown).map(x=>`<li>${esc(x)}</li>`).join("")
+      : `<li style="color:var(--text-muted);font-style:italic">none</li>`;
     fill("ent-threat-actors", e.threat_actors);
     fill("ent-malware", e.malware);
-    fill("ent-industries", e.industries);
-  } catch (err) {
-    console.warn("entities load failed:", err);
-  }
+  }catch(err){ console.warn("entities load failed:", err); }
 }
 
-async function loadThreats() {
-  const params = new URLSearchParams({
-    page: state.page, page_size: state.pageSize,
-  });
-  if (state.q)        params.set("q", state.q);
-  if (state.severity) params.set("severity", state.severity);
-  if (state.category) params.set("category", state.category);
-  if (state.type)     params.set("type", state.type);
-
-  try {
+async function loadThreats(){
+  const params = new URLSearchParams({ page:state.page, page_size:state.pageSize });
+  if(state.q) params.set("q",state.q);
+  if(state.severity) params.set("severity",state.severity);
+  if(state.category) params.set("category",state.category);
+  try{
     const data = await getJSON(`${API()}/threats?${params}`);
-    const tbody = el("threats-tbody");
-    if (!data.items.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-500 italic">No matches.</td></tr>`;
+    if(!data.items.length){
+      el("threats-tbody").innerHTML = `<tr><td colspan="5" style="text-align:center;padding:48px;color:var(--text-muted);font-family:var(--font-mono);font-size:12px">No matches found.</td></tr>`;
     } else {
-      tbody.innerHTML = data.items.map(a => `
-        <tr class="border-b border-gray-800 hover:bg-gray-700/40">
-          <td class="px-3 py-2">${severityBadge(a.severity)}</td>
-          <td class="px-3 py-2 text-gray-300">${escape(a.category)}</td>
-          <td class="px-3 py-2 text-gray-300">${escape(a.type)}</td>
-          <td class="px-3 py-2 ellipsis font-mono text-xs" title="${escape(a.value)}">${escape(a.value)}</td>
-          <td class="px-3 py-2 ellipsis text-gray-400" title="${escape(a.event_info)}">${escape(a.event_info)}</td>
-          <td class="px-3 py-2">${tagsCell(a.tags)}</td>
+      el("threats-tbody").innerHTML = data.items.map(a=>`
+        <tr>
+          <td>${sevBadge(a.severity)}</td>
+          <td class="cell-muted">${esc(a.category)}</td>
+          <td class="cell-dim">${esc(a.type)}</td>
+          <td class="cell-mono">${esc(a.value)}</td>
+          <td class="cell-muted" style="font-size:11px">${esc(a.event_info)}</td>
         </tr>`).join("");
     }
-    el("row-count").textContent = `${data.items.length} of ${data.total.toLocaleString()} matches`;
-    el("page-label").textContent = `Page ${data.page}`;
-    el("prev-btn").disabled = state.page <= 1;
-    el("next-btn").disabled = (state.page * state.pageSize) >= data.total;
-  } catch (e) {
-    el("threats-tbody").innerHTML =
-      `<tr><td colspan="6" class="text-center py-8 text-red-400">${escape(e.message)}</td></tr>`;
+    el("page-label").textContent = `Page ${data.page} of ${Math.ceil(data.total/state.pageSize)||1}`;
+    el("prev-btn").disabled = state.page<=1;
+    el("next-btn").disabled = (state.page*state.pageSize)>=data.total;
+  }catch(e){
+    el("threats-tbody").innerHTML = `<tr><td colspan="5"><div class="error-state">Failed: ${esc(e.message)}</div></td></tr>`;
   }
 }
 
-function bind() {
-  el("q").addEventListener("input", debounce(() => { state.q = el("q").value; state.page = 1; loadThreats(); }, 250));
-  el("filter-severity").addEventListener("change", () => { state.severity = el("filter-severity").value; state.page = 1; loadThreats(); });
-  el("filter-category").addEventListener("change", () => { state.category = el("filter-category").value; state.page = 1; loadThreats(); });
-  el("filter-type").addEventListener("change",     () => { state.type     = el("filter-type").value;     state.page = 1; loadThreats(); });
-  el("prev-btn").addEventListener("click", () => { if (state.page > 1) { state.page--; loadThreats(); } });
-  el("next-btn").addEventListener("click", () => { state.page++; loadThreats(); });
-  el("refresh-btn").addEventListener("click", async () => {
-    el("refresh-btn").disabled = true;
-    try { await fetch(`${API()}/admin/reload`, { method: "POST" }); await Promise.all([loadStats(), loadEntities(), loadThreats()]); }
-    finally { el("refresh-btn").disabled = false; }
+function updateOrgSidebar(orgId){
+  // Look up the org from the data we saved during the API call
+  const p = DYNAMIC_PROFILES[orgId]; 
+  
+  if(!p) {
+    console.warn("Profile not found in state:", orgId);
+    return; 
+  }
+  
+  el('sidebar-org-name').textContent = p.name;
+  el('sidebar-org-industry').textContent = p.industry;
+  el('sidebar-org-id').textContent = orgId;
+  el('sidebar-org-risk').textContent = p.risk;
+  el('sidebar-org-risk').style = p.riskColor+';font-family:var(--font-mono)';
+  el('sidebar-org-assets').innerHTML = p.assets.map(a=>`<span class="asset-chip">${esc(a)}</span>`).join('');
+  el('sidebar-org-mitre').innerHTML = p.mitre.map(m=>`<span class="mitre-chip">${esc(m)}</span>`).join('');
+}
+
+async function loadRecommendations(orgId){
+  el('recommendation-container').innerHTML = `<div class="loading-state">Calculating relevance metrics…</div>`;
+  try{
+    const data = await getJSON(`${API()}/recommendations/${orgId}`);
+    renderRecommendations(data);
+  }catch(e){
+    el('recommendation-container').innerHTML = `<div class="error-state">Engine Offline: ${esc(e.message)}</div>`;
+  }
+}
+
+function renderRecommendations(data){
+  el('rec-title').innerHTML = `Curated Threats <span>Sector: ${esc(data.industry)}</span>`;
+  if(data.overlap_score != null) el('overlap-pill').textContent = `Overlap@10: ${(data.overlap_score*100).toFixed(0)}%`;
+  if(!data.recommendations?.length){ el('recommendation-container').innerHTML=`<div class="loading-state">No recommendations returned.</div>`; return; }
+
+  el('recommendation-container').innerHTML = data.recommendations.map(rec => {
+    const totalRaw = rec.cosine_sim + rec.cpe_boost + rec.mitre_bonus;
+    const cPct = totalRaw>0 ? (rec.cosine_sim/totalRaw)*100 : 0;
+    const pPct = totalRaw>0 ? (rec.cpe_boost/totalRaw)*100 : 0;
+    const mPct = totalRaw>0 ? (rec.mitre_bonus/totalRaw)*100 : 0;
+    const cls = sevRankClass(rec.severity);
+    const s = (rec.severity||'low').toLowerCase();
+
+    const actors = (rec.entities?.threat_actors||[]).map(a=>`<span class="ent-chip ent-actor">${esc(a)}</span>`).join('');
+    const techs  = (rec.entities?.technologies||[]).map(t=>`<span class="ent-chip ent-tech">${esc(t)}</span>`).join('');
+    const atks   = (rec.entities?.attack_techniques||[]).slice(0,4).map(a=>`<span class="ent-chip ent-attack">${esc(a)}</span>`).join('');
+
+    return `
+    <div class="rec-card">
+      <div class="rec-card-rank">#${rec.rank}</div>
+      <div class="rec-top">
+        <div class="rec-rank-badge rank-${s}">#${rec.rank}</div>
+        ${sevBadge(rec.severity)}
+        <span class="rec-event-id">${esc(rec.event_id||'')}</span>
+        <span class="rec-score score-${s}">${rec.score.toFixed(1)}<span style="font-size:9px;color:var(--text-muted);font-weight:400"> pts</span></span>
+      </div>
+      <div class="rec-title-text">${esc(rec.title)}</div>
+      <div class="rec-summary">${esc(rec.entities?.summary||'')}</div>
+      <div class="score-bar-bg">
+        <div class="bar-cosine" style="width:${cPct.toFixed(1)}%"></div>
+        <div class="bar-cpe" style="width:${pPct.toFixed(1)}%"></div>
+        <div class="bar-mitre" style="width:${mPct.toFixed(1)}%"></div>
+      </div>
+      <div class="score-breakdown">
+        <div class="bd-item"><div class="bd-dot" style="background:#378ADD"></div>cosine ${rec.cosine_sim.toFixed(3)}</div>
+        <div class="bd-item"><div class="bd-dot" style="background:#1D9E75"></div>CPE +${rec.cpe_boost.toFixed(3)}</div>
+        <div class="bd-item"><div class="bd-dot" style="background:var(--amber)"></div>MITRE +${rec.mitre_bonus.toFixed(3)}</div>
+        <div class="bd-item" style="margin-left:auto">×${rec.severity_multiplier||1} sev</div>
+      </div>
+      ${(actors||techs||atks)?`<div class="ent-row">${actors}${techs}${atks}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+async function loadOrgDropdown(){
+  try{
+    const profiles = await getJSON(`${API()}/profiles`);
+    const select = el("filter-org");
+    let html = '<option value="">⬡ Global View — Raw Intelligence Feed</option>';
+    
+    profiles.forEach(p=>{ 
+      // NEW: Save the backend data to our dictionary
+      DYNAMIC_PROFILES[p.org_id] = {
+        name: p.org_name || p.org_id, // Adjust these keys based on your actual backend JSON
+        industry: p.industry_sector || 'Unknown Industry',
+        risk: p.risk_profile || 'Unknown',
+        riskColor: p.risk_profile === 'Critical' ? 'color:var(--red)' : 'color:var(--amber)',
+        assets: p.tech_stack || [],
+        mitre: p.mitre_landscape || []
+      };
+      
+      html+=`<option value="${p.org_id}">${p.org_id} — ${p.industry_sector}</option>`; 
+    });
+    select.innerHTML = html;
+  }catch(e){ console.error("Failed to load profiles:", e); }
+}
+
+/* ---- RAG Chatbot ---- */
+const chatWin  = el('ai-chat-window');
+const chatMsgs = el('chat-messages');
+
+el('chat-toggle-btn').addEventListener('click',()=>{ chatWin.classList.toggle('open'); if(chatWin.classList.contains('open')) el('chat-input').focus(); });
+el('close-chat-btn').addEventListener('click',()=>{ chatWin.classList.remove('open'); });
+
+function appendMsg(sender, text, isError=false, sources=[]){
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+  const isAI = sender==='AI';
+  const avClass = isAI ? 'ai-avatar' : 'user-avatar';
+  const bubClass = isAI ? (isError?'ai-bubble' :'ai-bubble') : 'user-bubble';
+  let srcHtml = '';
+  if(sources && sources.length>0){
+    srcHtml = `<div class="chat-sources">`+sources.map(s=>`<span class="src-chip" title="${esc(s.content?.slice(0,80))}">${esc(s.metadata?.type||'DOC')}</span>`).join('')+`</div>`;
+  }
+  div.innerHTML = `
+    ${isAI?`<div class="chat-msg-avatar ${avClass}">AI</div>`:''}
+    <div class="chat-bubble ${bubClass}"><span style="white-space:pre-wrap">${esc(text)}</span>${srcHtml}</div>
+    ${!isAI?`<div class="chat-msg-avatar ${avClass}">YOU</div>`:''}
+  `;
+  chatMsgs.appendChild(div);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+
+el('chat-form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const query = el('chat-input').value.trim(); if(!query) return;
+  appendMsg('User', query);
+  el('chat-input').value=''; el('chat-input').disabled=true;
+
+  const loadId = 'load-'+Date.now();
+  const loadDiv = document.createElement('div');
+  loadDiv.id=loadId; loadDiv.className='chat-msg';
+  loadDiv.innerHTML=`<div class="chat-msg-avatar ai-avatar">AI</div><div class="thinking"><span></span><span></span><span></span></div>`;
+  chatMsgs.appendChild(loadDiv); chatMsgs.scrollTop=chatMsgs.scrollHeight;
+
+  try{
+    const res = await fetch('/api/v1/threats/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query})});
+    el(loadId).remove();
+    if(!res.ok){ const err=await res.json(); throw new Error(err.detail||`HTTP ${res.status}`); }
+    const data = await res.json();
+    appendMsg('AI', data.answer, false, data.sources);
+  }catch(err){
+    el(loadId)?.remove();
+    appendMsg('AI', err.message, true);
+  }finally{
+    el('chat-input').disabled=false; el('chat-input').focus();
+  }
+});
+
+/* ---- Event binding ---- */
+function debounce(fn,ms){ let t; return(...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
+
+function bind(){
+  el("q").addEventListener("input", debounce(()=>{ state.q=el("q").value; state.page=1; loadThreats(); },250));
+  el("filter-severity").addEventListener("change",()=>{ state.severity=el("filter-severity").value; state.page=1; loadThreats(); });
+  el("filter-category").addEventListener("change",()=>{ state.category=el("filter-category").value; state.page=1; loadThreats(); });
+
+  el("filter-org").addEventListener("change",()=>{
+    const orgId = el("filter-org").value;
+    if(orgId){
+      el("generic-filters").classList.add("hidden");
+      el("threats-table-container").classList.add("hidden");
+      el("global-sidebar").classList.add("hidden");
+      el("recommendations-panel").classList.remove("hidden");
+      el("org-sidebar").classList.remove("hidden");
+      updateOrgSidebar(orgId); loadRecommendations(orgId);
+    }else{
+      el("generic-filters").classList.remove("hidden");
+      el("threats-table-container").classList.remove("hidden");
+      el("global-sidebar").classList.remove("hidden");
+      el("recommendations-panel").classList.add("hidden");
+      el("org-sidebar").classList.add("hidden");
+      loadThreats();
+    }
+  });
+
+  el("prev-btn").addEventListener("click",()=>{ if(state.page>1){ state.page--; loadThreats(); } });
+  el("next-btn").addEventListener("click",()=>{ state.page++; loadThreats(); });
+
+  el("refresh-btn").addEventListener("click", async()=>{
+    el("refresh-btn").disabled=true;
+    try{
+      await fetch(`${API()}/admin/reload`,{method:"POST"});
+      await Promise.all([loadStats(),loadEntities()]);
+      const orgId=el("filter-org").value;
+      if(orgId){ await loadRecommendations(orgId); }else{ await loadThreats(); }
+    }finally{ el("refresh-btn").disabled=false; }
   });
 }
-function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 
-(async function init() {
+(async function init(){
   bind();
-  await loadConfig();                 // CONFIG must land before the others use it.
+  await loadConfig();
+  await loadOrgDropdown();
   await Promise.all([loadStats(), loadEntities(), loadThreats()]);
 })();
 </script>

@@ -1,0 +1,767 @@
+{
+  "generated_at": "2026-05-06T15:51:37.590042+00:00",
+  "org_id": "ORG-CL-001",
+  "industry": "Other",
+  "total_recommendations": 20,
+  "recommendations": [
+    {
+      "rank": 1,
+      "score": 94.862,
+      "cosine_sim": 0.0405,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "87",
+      "title": "Threat Spotlight: GozNym",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "GozNym"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "credential theft",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "GozNym is a banking Trojan linked to Eastern European cybercriminal groups targeting financial institutions globally."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "GozNym poses a significant threat to your organization due to its focus on financial systems and Windows-based infrastructure, aligning with your use of Toast POS, Oracle MICROS POS, and Windows 10. The primary risk is unauthorized access through phishing, credential theft, or ransomware attacks, which could lead to financial fraud, data breaches, or operational disruption. To mitigate this, implement multi-factor authentication (MFA) for enhanced security against such threats."
+    },
+    {
+      "rank": 2,
+      "score": 80.613,
+      "cosine_sim": 0.1077,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.75,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "107",
+      "title": "FIN7 Evolution and the Phishing LNK",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "FIN7"
+        ],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "FIN7 threat group is evolving their phishing campaigns targeting industries using malicious LNK files."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": "The FIN7 threat group’s evolving phishing campaigns using malicious LNK files pose a relevant risk to the organization due to its reliance on Windows 10 Workstation and other critical systems. The primary risk is that employees could inadvertently open these malicious links, leading to potential unauthorized access or data breaches, particularly affecting key assets like POS systems and inventory management software. To mitigate this, implementing employee training on recognizing phishing attempts and enhancing email filtering mechanisms can help reduce exposure to such threats."
+    },
+    {
+      "rank": 3,
+      "score": 78.534,
+      "cosine_sim": 0.0353,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "35",
+      "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+      "entities": {
+        "technologies": [
+          "MS Word",
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Dridex"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malicious macro",
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "Dridex actors are using malicious MS Word macros to distribute Locky ransomware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The threat posed by the Dridex actors leveraging Locky ransomware through malicious Word macros is relevant to the organization due to its reliance on Windows 10 Workstations and POS systems, which are directly targeted by this attack vector. The key risk lies in the potential for phishing emails containing infected documents to compromise these systems, leading to data encryption and disruption of critical operations like point-of-sale transactions and inventory management. To mitigate this threat, implementing user training on identifying suspicious emails and enhancing email filtering to block malicious attachments can significantly reduce the risk of infection."
+    },
+    {
+      "rank": 4,
+      "score": 78.243,
+      "cosine_sim": 0.0324,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "195",
+      "title": "C2 With It All: From Ransomware To Carding",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Mimikatz"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "carding",
+          "phishing",
+          "credential dumping (mimikatz)"
+        ],
+        "severity": "medium",
+        "summary": "The threat intelligence text discusses a comprehensive cyber threat campaign involving ransomware, carding activities, and the use of various malicious tools including Mimikatz for credential dumping."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The organization's reliance on Windows-based POS systems and workstations makes it a target for the C2 campaign, which leverages Mimikatz for credential theft, risking data breaches and ransomware disruptions. The key risk is unauthorized access to sensitive financial data, leading to potential financial loss and reputational damage. Implementing multi-factor authentication (MFA) on Windows systems can mitigate credential compromise, safeguarding against such threats."
+    },
+    {
+      "rank": 5,
+      "score": 77.318,
+      "cosine_sim": 0.0443,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The threat posed by the Xbot Android Trojan is relevant to your organization because many of its key assets, such as Toast POS System and Lightspeed Inventory, likely rely on Android-based devices or systems that could be targeted through phishing campaigns. The primary risk is the potential theft of sensitive financial data, including credit card information, and ransomware attacks that could encrypt critical business operations, leading to significant downtime and revenue loss. To mitigate this threat, implementing robust endpoint detection and response (EDR) solutions for Android devices, coupled with employee training on phishing prevention, would help safeguard against such threats."
+    },
+    {
+      "rank": 6,
+      "score": 75.306,
+      "cosine_sim": 0.0276,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "95",
+      "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+      "entities": {
+        "technologies": [
+          "GitHub"
+        ],
+        "industries": [
+          "Banking",
+          "Finance",
+          "Stock Exchange"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "TeleBots are part of a disruptive attack campaign targeting financial institutions with ransomware through phishing."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 74.22,
+      "cosine_sim": 0.0185,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "171",
+      "title": "The Norsk Hydro ransomware attack: An in-depth look",
+      "entities": {
+        "technologies": [
+          "tgytutrc7290.exe",
+          "yxugwjud6698.exe",
+          "LockerGoga.exe"
+        ],
+        "industries": [
+          "aluminum"
+        ],
+        "threat_actors": [
+          "LockerGoga"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The Norsk Hydro ransomware attack involved LockerGoga targeting critical manufacturing infrastructure."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 58.434,
+      "cosine_sim": 0.0369,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "97",
+      "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy by storm",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "government",
+          "healthcare"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "A cyberespionage operation using malware targeted high-profile entities in Italy."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 57.551,
+      "cosine_sim": 0.0296,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "79",
+      "title": "New Sofacy Attacks Against US Government Agency",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "SolarWinds"
+        ],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [
+          "Sofacy"
+        ],
+        "attack_techniques": [
+          "spear phishing"
+        ],
+        "severity": "high",
+        "summary": "Sofacy group targeted a US government agency with spear phishing attacks exploiting SolarWinds."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 10,
+      "score": 57.439,
+      "cosine_sim": 0.0287,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "198",
+      "title": "Operation Ghost - White Paper",
+      "entities": {
+        "technologies": [
+          "Windows",
+          ".NET"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Dukes Group"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "Operation Ghost details an APT campaign by the Dukes group targeting various industries with malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 56.47,
+      "cosine_sim": 0.0206,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "81",
+      "title": "Patchwork â€“ Targeted Attack (APT)",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Microsoft Defender"
+        ],
+        "industries": [
+          "Technology",
+          "Government/Military"
+        ],
+        "threat_actors": [
+          "Patchwork Group"
+        ],
+        "attack_techniques": [
+          "spear-phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "Patchwork is an APT campaign targeting specific industries with advanced techniques, including spear-phishing and data deletion."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 12,
+      "score": 56.44,
+      "cosine_sim": 0.0203,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "22",
+      "title": "LOWBOW - FireEye",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Adobe Flash"
+        ],
+        "industries": [
+          "defense/military"
+        ],
+        "threat_actors": [
+          "APT29 (Kimsuky)"
+        ],
+        "attack_techniques": [
+          "spear-phishing",
+          "credential dumping"
+        ],
+        "severity": "high",
+        "summary": "China-based threat actors targeting defense sector via spear-phishing and malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 13,
+      "score": 55.959,
+      "cosine_sim": 0.0163,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "200",
+      "title": "Dridex Malware - Alert (AA19-339A)",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "Business/Enterprise"
+        ],
+        "threat_actors": [
+          "Dridex malware group",
+          "APT38",
+          "Evil_ghosts"
+        ],
+        "attack_techniques": [
+          "Spear-phishing email campaigns",
+          "Credential dumping (T1003)"
+        ],
+        "severity": "high",
+        "summary": "The Dridex malware targets Windows systems through spear-phishing emails and credential dumping activities, primarily affecting small office and retail environments."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 14,
+      "score": 55.73,
+      "cosine_sim": 0.0966,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "185",
+      "title": "TeslaCrypt (2016-03-08)",
+      "entities": {
+        "technologies": [
+          "JavaScript",
+          "exe"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "TeslaCrypt ransomware activity detected with associated phishing techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 15,
+      "score": 55.43,
+      "cosine_sim": 0.0119,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "51",
+      "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+      "entities": {
+        "technologies": [
+          "Java",
+          "Microsoft Office",
+          "Windows",
+          "OSX",
+          "Linux",
+          "mobile iOS"
+        ],
+        "industries": [
+          "government",
+          "defense organizations",
+          "Eastern European governments"
+        ],
+        "threat_actors": [
+          "Sofacy",
+          "APT28",
+          "Sednit"
+        ],
+        "attack_techniques": [
+          "zero-day exploits",
+          "spear-phishing attacks",
+          "watering-hole attacks",
+          "malware"
+        ],
+        "severity": "high",
+        "summary": "Sofacy, also known as APT28 and Sednit, uses Fysbis Linux backdoor malware to target government and defense sectors with various cyber espionage tactics."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 52.151,
+      "cosine_sim": 0.0715,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.45,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "191",
+      "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "FIN7"
+        ],
+        "attack_techniques": [],
+        "severity": "medium",
+        "summary": "The FIN7 threat group is employing new tools and techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 17,
+      "score": 49.779,
+      "cosine_sim": 0.1148,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "166",
+      "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+      "entities": {
+        "technologies": [
+          "POS systems"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "Operation Comando",
+          "Roma225"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malware distribution"
+        ],
+        "severity": "high",
+        "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 49.346,
+      "cosine_sim": 0.1112,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "170",
+      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+      "entities": {
+        "technologies": [
+          "wireless presentation systems",
+          "display systems"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai botnet"
+        ],
+        "attack_techniques": [
+          "brute force attack"
+        ],
+        "severity": "high",
+        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1110",
+          "cti_technique": "T1110",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 48.951,
+      "cosine_sim": 0.0395,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "96",
+      "title": "Spear Phishing Attack Hits Industrial Companies",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "Industrial"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "spear phishing"
+        ],
+        "severity": "medium",
+        "summary": "Spear phishing campaign targeting industrial companies with malicious files in specific Windows paths."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 47.877,
+      "cosine_sim": 0.0288,
+      "cpe_boost": 0.15,
+      "mitre_bonus": 0.3,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "71",
+      "title": "Phishing mail impersonating KPN",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "PDF",
+          "EXE"
+        ],
+        "industries": [
+          "Telecommunications"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "medium",
+        "summary": "Phishing email impersonating KPN distributing a malicious exe file."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    }
+  ]
+}

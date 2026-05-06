@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-04T08:35:37.189211+00:00",
+  "generated_at": "2026-05-06T14:35:21.460169+00:00",
   "org_id": "ORG-SB-99",
   "industry": "Finance",
   "total_recommendations": 20,
@@ -28,14 +28,88 @@
       },
       "mitre_matches": [
         {
-          "type": "actor",
-          "cti_technique": "FIN7"
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
         }
       ],
-      "llm_explanation": ""
+      "llm_explanation": "The FIN7 threat group's adoption of new tools and techniques poses a significant risk to your organization due to their historical targeting of financial institutions and critical assets like SWIFT Gateways and Oracle Databases. The key risk lies in potential unauthorized access or disruption of these systems, which could lead to financial loss, data breaches, or reputational damage. To mitigate this threat, enhance network monitoring and implement stricter authentication protocols for SWIFT and database access points to detect and block suspicious activities promptly."
     },
     {
       "rank": 2,
+      "score": 47.566,
+      "cosine_sim": 0.0964,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "170",
+      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+      "entities": {
+        "technologies": [
+          "wireless presentation systems",
+          "display systems"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai botnet"
+        ],
+        "attack_techniques": [
+          "brute force attack"
+        ],
+        "severity": "high",
+        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1110",
+          "cti_technique": "T1110",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "This threat is relevant to the organization because its finance industry focus relies heavily on secure network infrastructure, particularly with critical assets like SWIFT Gateway and Oracle Database. The new Mirai variant targeting wireless presentation and display systems poses a direct risk as these devices often lack robust security measures, potentially creating vulnerabilities that could be exploited to compromise broader network access or data integrity. The key risk is unauthorized access or lateral movement within the network, which could lead to disruptions in financial operations or breaches of sensitive data. A recommended defensive action is implementing network segmentation to isolate wireless systems from critical financial infrastructure, reducing the attack surface and limiting potential damage if a breach occurs."
+    },
+    {
+      "rank": 3,
+      "score": 45.269,
+      "cosine_sim": 0.0772,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "94",
+      "title": "New wave of Mirai attacking home routers",
+      "entities": {
+        "technologies": [
+          "home routers",
+          "DSL modems",
+          "SOAP",
+          "TR069",
+          "IoT devices"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai"
+        ],
+        "attack_techniques": [
+          "remote code execution",
+          "brute force attack",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "Mirai botnet is exploiting vulnerabilities in home routers and DSL modems via remote code execution attacks on specific ports and protocols."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1110",
+          "cti_technique": "T1110",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": "The Mirai botnet targeting home routers poses a significant risk to the organization due to its potential to disrupt network infrastructure, particularly through DDoS attacks. Given the organization's reliance on critical financial systems like SWIFT Gateway and Oracle Database, a Mirai infection could enable attackers to leverage compromised devices to launch large-scale attacks, potentially overwhelming these key assets. The primary risk is the disruption of services and reputational damage resulting from such an attack. To mitigate this threat, the organization should enhance network perimeter security by deploying advanced intrusion detection systems and enforcing strong authentication protocols on IoT devices to prevent Mirai botnet infections."
+    },
+    {
+      "rank": 4,
       "score": 42.323,
       "cosine_sim": 0.079,
       "cpe_boost": 0.0,
@@ -60,14 +134,15 @@
       },
       "mitre_matches": [
         {
-          "type": "actor",
-          "cti_technique": "FIN7"
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
         }
       ],
-      "llm_explanation": ""
+      "llm_explanation": "The FIN7 threat group's evolving phishing campaigns using malicious LNK files pose a significant risk to financial organizations leveraging SWIFT Gateways and Oracle Databases. Given that these assets are critical for financial transactions and data storage, an attack could lead to unauthorized access or data breaches, resulting in financial loss and reputational damage. A recommended defensive action is implementing enhanced email filtering and endpoint detection to identify and block malicious LNK files, coupled with employee training on phishing awareness to mitigate this threat effectively."
     },
     {
-      "rank": 3,
+      "rank": 5,
       "score": 24.35,
       "cosine_sim": 0.0435,
       "cpe_boost": 0.2,
@@ -93,10 +168,10 @@
         "summary": "Attackers compromised Oracle's PoS systems using malware to steal financial data."
       },
       "mitre_matches": [],
-      "llm_explanation": ""
+      "llm_explanation": "The Oracle PoS hack is relevant to the finance organization because it exploits a known vulnerability in Oracle's technology, which they rely on for critical operations such as their SWIFT Gateway. The key risk here is that attackers could potentially gain unauthorized access to their Point of Sale systems, leading to financial data theft and operational disruptions. To mitigate this risk, the organization should implement regular updates and patches for all Oracle systems, particularly those connected to sensitive assets like the SWIFT Gateway."
     },
     {
-      "rank": 4,
+      "rank": 6,
       "score": 18.806,
       "cosine_sim": 0.1881,
       "cpe_boost": 0.0,
@@ -121,7 +196,7 @@
       "llm_explanation": ""
     },
     {
-      "rank": 5,
+      "rank": 7,
       "score": 15.045,
       "cosine_sim": 0.1881,
       "cpe_boost": 0.0,
@@ -146,7 +221,7 @@
       "llm_explanation": ""
     },
     {
-      "rank": 6,
+      "rank": 8,
       "score": 13.031,
       "cosine_sim": 0.1086,
       "cpe_boost": 0.0,
@@ -172,7 +247,7 @@
       "llm_explanation": ""
     },
     {
-      "rank": 7,
+      "rank": 9,
       "score": 12.415,
       "cosine_sim": 0.1552,
       "cpe_boost": 0.0,
@@ -195,7 +270,7 @@
       "llm_explanation": ""
     },
     {
-      "rank": 8,
+      "rank": 10,
       "score": 11.941,
       "cosine_sim": 0.0995,
       "cpe_boost": 0.0,
@@ -223,35 +298,7 @@
       "llm_explanation": ""
     },
     {
-      "rank": 9,
-      "score": 11.566,
-      "cosine_sim": 0.0964,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.0,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "170",
-      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
-      "entities": {
-        "technologies": [
-          "wireless presentation systems",
-          "display systems"
-        ],
-        "industries": [],
-        "threat_actors": [
-          "Mirai botnet"
-        ],
-        "attack_techniques": [
-          "brute force attack"
-        ],
-        "severity": "high",
-        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
-      },
-      "mitre_matches": [],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 10,
+      "rank": 11,
       "score": 10.528,
       "cosine_sim": 0.0877,
       "cpe_boost": 0.0,
@@ -279,7 +326,7 @@
       "llm_explanation": ""
     },
     {
-      "rank": 11,
+      "rank": 12,
       "score": 10.452,
       "cosine_sim": 0.1307,
       "cpe_boost": 0.0,
@@ -299,39 +346,6 @@
         "attack_techniques": [],
         "severity": "low",
         "summary": "The TrickBot malware is a modular banking Trojan known for its ability to steal financial credentials and distribute other malware, often used in cyberattacks targeting financial institutions."
-      },
-      "mitre_matches": [],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 12,
-      "score": 9.269,
-      "cosine_sim": 0.0772,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.0,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "94",
-      "title": "New wave of Mirai attacking home routers",
-      "entities": {
-        "technologies": [
-          "home routers",
-          "DSL modems",
-          "SOAP",
-          "TR069",
-          "IoT devices"
-        ],
-        "industries": [],
-        "threat_actors": [
-          "Mirai"
-        ],
-        "attack_techniques": [
-          "remote code execution",
-          "brute force attack",
-          "T1059"
-        ],
-        "severity": "high",
-        "summary": "Mirai botnet is exploiting vulnerabilities in home routers and DSL modems via remote code execution attacks on specific ports and protocols."
       },
       "mitre_matches": [],
       "llm_explanation": ""

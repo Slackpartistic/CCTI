@@ -892,30 +892,51 @@ def _print_summary(profile: Dict[str, Any], recommendations: List[Dict[str, Any]
 
 if __name__ == "__main__":
     import argparse
-
     parser = argparse.ArgumentParser(
         prog="recommendation_engine",
-        description="DEV-48: Generate CTI recommendations for a specific organisation.",
+        description="DEV-48: Generate CTI recommendations for specific or all organisations.",
     )
-    parser.add_argument("--org-id",         default=None,          help="Organisation ID from Profiling/Instances.")
-    parser.add_argument("--no-llm",         action="store_true",   help="Skip LLM explanation step.")
-    parser.add_argument("--top-n",          type=int,   default=_TOP_N,     help="Max recommendations to return.")
-    parser.add_argument("--top-n-explain",  type=int,   default=5,          help="Top N results to explain via LLM.")
-    parser.add_argument("--min-score",      type=float, default=_MIN_SCORE, help="Minimum relevance score (0-100).")
-    parser.add_argument("--no-save",        action="store_true",   help="Do not write output JSON.")
+    
+    parser.add_argument("--org-id", default=None, help="Organisation ID from Profiling/Instances.")
+    parser.add_argument("--all", action="store_true", help="Process all available organisation profiles.")
+    parser.add_argument("--no-llm", action="store_true", help="Skip LLM explanation step.")
+    parser.add_argument("--top-n", type=int, default=_TOP_N, help="Max recommendations to return.")
+    parser.add_argument("--top-n-explain", type=int, default=5, help="Top N results to explain via LLM.")
+    parser.add_argument("--min-score", type=float, default=_MIN_SCORE, help="Minimum relevance score (0-100).")
+    parser.add_argument("--no-save", action="store_true", help="Do not write output JSON.")
+    
     args = parser.parse_args()
 
-    if args.org_id is None:
-        print("\nAvailable organisation profiles:")
-        for p in list_available_profiles():
-            print(f"  {p['org_id']:15s}  {p['industry_sector']:20s}  ({p['filename']})")
-        print("\nRun with --org-id <ORG_ID> to generate recommendations.\n")
+    # Determine which organisations to process
+    available_profiles = list_available_profiles()
+    target_ids = []
+
+    if args.all:
+        target_ids = [p['org_id'] for p in available_profiles]
+        print(f"\n[BATCH MODE] Processing {len(target_ids)} profiles...")
+    elif args.org_id:
+        target_ids = [args.org_id]
     else:
-        run_recommendation_engine(
-            org_id        = args.org_id,
-            use_llm       = not args.no_llm,
-            top_n         = args.top_n,
-            top_n_explain = args.top_n_explain,
-            min_score     = args.min_score,
-            save_output   = not args.no_save,
-        )
+        # If no flags, show the help menu
+        print("\nAvailable organisation profiles:")
+        for p in available_profiles:
+            print(f"  {p['org_id']:15s} {p['industry_sector']:20s} ({p['file_name']})")
+        print("\nRun with --org-id <ORG_ID> or --all to generate recommendations.\n")
+        exit(0)
+
+    # Main Execution Loop
+    for org_id in target_ids:
+        print(f"\n>>> Executing CTI Curation for: {org_id}")
+        try:
+            run_recommendation_engine(
+                org_id        = org_id,
+                use_llm       = not args.no_llm,
+                top_n         = args.page_size if hasattr(args, 'page_size') else args.top_n,
+                top_n_explain = args.top_n_explain,
+                min_score     = args.min_score,
+                save_output   = not args.no_save,
+            )
+        except Exception as e:
+            print(f"!!! Error processing {org_id}: {e}")
+
+    print("\n[+] All tasks completed.")

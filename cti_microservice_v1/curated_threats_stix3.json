@@ -1,0 +1,2431 @@
+{
+    "type": "bundle",
+    "id": "bundle--dc0ee5eb-0ce3-4261-9bc3-47172b766988",
+    "objects": [
+        {
+            "type": "identity",
+            "spec_version": "2.1",
+            "id": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832128Z",
+            "modified": "2026-05-06T15:14:49.832278Z",
+            "name": "CCTI AI-Pipeline",
+            "description": "Automated CTI Curation using DeepSeek-R1 and spaCy NER.",
+            "identity_class": "system"
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--985bc74e-3370-427d-a578-ee5c197cece7",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832281Z",
+            "modified": "2026-05-06T15:14:49.832281Z",
+            "name": "Indicator: Black Vine | Context: osint black vine: formidable cyberespionage group targeted aerospace, healthcare since 2012 by symantec",
+            "description": "Threat actors: Black Vine, black vine; Industries: aerospace, healthcare",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832281Z",
+            "labels": [
+                "aerospace",
+                "healthcare"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d9289c6c-333d-40d2-bc9f-2af9c8a2fef8",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832306Z",
+            "modified": "2026-05-06T15:14:49.832306Z",
+            "name": "Indicator: Dust Storm | Context: osint dust storm campaign targeting japanese critical infrastructure",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832306Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--118a2800-d915-420a-93f3-a9d0e9f08252",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832317Z",
+            "modified": "2026-05-06T15:14:49.832317Z",
+            "name": "Indicator: Turla | Context: osint - turla - harnessing ssl certificates using infrastructure chaining",
+            "description": "Threat actors: Turla, turla",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832317Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d03b59f5-7758-4194-8f7f-cc0907147510",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832327Z",
+            "modified": "2026-05-06T15:14:49.832327Z",
+            "name": "Indicator: enripintos123@outlook.es | Description: whois record (registrant) | Context: osint - packrat: seven years of a south american threat actor",
+            "description": "Threat actors: packrat",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832327Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f513b8eb-bfa3-4258-b6fa-d0def22ecf8b",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832336Z",
+            "modified": "2026-05-06T15:14:49.832336Z",
+            "name": "Indicator: CoralRaider | Description: threat actor for rotbot and xclient stealer | Context: coralraider targets victims\u2019 data and social media accounts",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832336Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--eedb9acb-2957-48d7-882c-722423176cae",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832345Z",
+            "modified": "2026-05-06T15:14:49.832345Z",
+            "name": "Indicator: Sofacy | Context: osint new sofacy attacks against us government agency by palo alto unit 42",
+            "description": "Threat actors: Sofacy, sofacy; Industries: government",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832345Z",
+            "labels": [
+                "government"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--fee0732c-9fcb-4185-8b6b-1e4c1bca402a",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832353Z",
+            "modified": "2026-05-06T15:14:49.832353Z",
+            "name": "Indicator: APT28 | Context: osint new sofacy attacks against us government agency by palo alto unit 42",
+            "description": "Threat actors: APT28, sofacy; Industries: government",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832353Z",
+            "labels": [
+                "government"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--42f8addb-31f3-4b89-a35b-ad0e2c32408f",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832361Z",
+            "modified": "2026-05-06T15:14:49.832361Z",
+            "name": "Indicator: Tsar Team | Context: osint new sofacy attacks against us government agency by palo alto unit 42",
+            "description": "Threat actors: sofacy; Industries: government",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832361Z",
+            "labels": [
+                "government"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--b3a3db20-e646-413d-9513-22f9a9f1de1c",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832369Z",
+            "modified": "2026-05-06T15:14:49.832369Z",
+            "name": "Indicator: Threat Group 4127 | Context: osint threat group-4127 targets google accounts by secureworks",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832369Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a01aa81b-b97d-4f00-a944-27dd994639f8",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832377Z",
+            "modified": "2026-05-06T15:14:49.832377Z",
+            "name": "Indicator: Rajasthan483@rediffmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832377Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4ddd88bd-8ca7-482b-a47d-ae1d05b89745",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832385Z",
+            "modified": "2026-05-06T15:14:49.832385Z",
+            "name": "Indicator: alfredo.melendres@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832385Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--bf13a7b4-0b69-4c6b-9e2e-5a657951c2ae",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832394Z",
+            "modified": "2026-05-06T15:14:49.832394Z",
+            "name": "Indicator: allfornewlife@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832394Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c505d225-86e7-489a-9a48-7ba992c4cc1c",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832402Z",
+            "modified": "2026-05-06T15:14:49.832402Z",
+            "name": "Indicator: amoroso.antonino@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832402Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--965f5845-c0e3-4940-ac01-1dacc163ac77",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832410Z",
+            "modified": "2026-05-06T15:14:49.832410Z",
+            "name": "Indicator: bayern_arsenal@hotmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832410Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e5d51fbe-ed6b-4ad7-9971-b8dd19124de3",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832418Z",
+            "modified": "2026-05-06T15:14:49.832418Z",
+            "name": "Indicator: edcf15@yahoo.com.tw | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832418Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--62902d59-f8a1-4bde-a637-1e28fd5085a5",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832426Z",
+            "modified": "2026-05-06T15:14:49.832426Z",
+            "name": "Indicator: hellokitty0532@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832426Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--52c0f52b-a368-4f81-970d-448b9236ab1d",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832434Z",
+            "modified": "2026-05-06T15:14:49.832434Z",
+            "name": "Indicator: hellokitty19700@hotmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832434Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9bcdb824-d4fb-4400-a019-1e8b9dca6324",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832442Z",
+            "modified": "2026-05-06T15:14:49.832442Z",
+            "name": "Indicator: hi31736290@aliyun.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832442Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--241e43f3-6ba8-4916-9db4-cbdd34a92982",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832450Z",
+            "modified": "2026-05-06T15:14:49.832450Z",
+            "name": "Indicator: hlemonk@163.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832450Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--3de2a5cd-9254-48de-901b-a8e44f4d4bc7",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832460Z",
+            "modified": "2026-05-06T15:14:49.832460Z",
+            "name": "Indicator: imadakatsu@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832460Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e9a6d1d2-a94f-44f9-ba14-e8f09c1d2a86",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832469Z",
+            "modified": "2026-05-06T15:14:49.832469Z",
+            "name": "Indicator: jenny_humphary@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832469Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2b515f68-ce3e-4954-9b13-da1eb9f667a3",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832478Z",
+            "modified": "2026-05-06T15:14:49.832478Z",
+            "name": "Indicator: lanagreen2000@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832478Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--842037bc-df81-4392-a8e0-a099fbe19272",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832486Z",
+            "modified": "2026-05-06T15:14:49.832486Z",
+            "name": "Indicator: madconnon@126.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832486Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ca77d1cb-2903-4303-ba15-437fe5593808",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832494Z",
+            "modified": "2026-05-06T15:14:49.832494Z",
+            "name": "Indicator: mongolianews@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832494Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5fdab6f8-4020-4278-a155-c8cafd90bc2c",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832502Z",
+            "modified": "2026-05-06T15:14:49.832502Z",
+            "name": "Indicator: mrskaren49@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832502Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4a249b76-786d-4d68-b89b-e0746ddbc3cb",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832513Z",
+            "modified": "2026-05-06T15:14:49.832513Z",
+            "name": "Indicator: oubjun@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832513Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--836c8952-43d5-4967-9779-94fdbe7a2c73",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832529Z",
+            "modified": "2026-05-06T15:14:49.832529Z",
+            "name": "Indicator: pl.kosacki@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832529Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e62c6736-6097-4e67-afe2-7a23359e6bb9",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832538Z",
+            "modified": "2026-05-06T15:14:49.832538Z",
+            "name": "Indicator: qiang_zhang@rocketmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832538Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9ade42ba-ea5e-48be-8868-56bf954abcd7",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832546Z",
+            "modified": "2026-05-06T15:14:49.832546Z",
+            "name": "Indicator: rosa@loncis.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832546Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--6c78fe5c-7870-4a0b-a107-984bae1754ed",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832553Z",
+            "modified": "2026-05-06T15:14:49.832553Z",
+            "name": "Indicator: sangcheolwoo@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832553Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c57fa044-4d2a-4e7f-b263-5c61cce6d3ea",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832561Z",
+            "modified": "2026-05-06T15:14:49.832561Z",
+            "name": "Indicator: sayajames@hotmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832561Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a0ad5f3d-2080-4346-95b7-e4f482d341a2",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832568Z",
+            "modified": "2026-05-06T15:14:49.832568Z",
+            "name": "Indicator: shilii_naran@yahoo.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832568Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--0db843c1-be29-47c5-a343-51fc4ae030f1",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832576Z",
+            "modified": "2026-05-06T15:14:49.832576Z",
+            "name": "Indicator: stephenjerry68@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832576Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f085b3f9-63f4-4476-a79e-e2247dc5af2d",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832586Z",
+            "modified": "2026-05-06T15:14:49.832586Z",
+            "name": "Indicator: tuuter@yahoo.cn | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832586Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--fb9570fb-60b7-4f50-a8b0-44a9291884b9",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832595Z",
+            "modified": "2026-05-06T15:14:49.832595Z",
+            "name": "Indicator: wedgsdva@hotmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832595Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--b2380302-ac11-4ff8-a1c6-5df78384e0c4",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832603Z",
+            "modified": "2026-05-06T15:14:49.832603Z",
+            "name": "Indicator: wininglobal@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832603Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--3378e13f-900c-4ab4-b08e-5f94fe750712",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832611Z",
+            "modified": "2026-05-06T15:14:49.832611Z",
+            "name": "Indicator: zhengyanbin8@gmail.com | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832611Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5b3ac7d5-3161-4d51-a935-2d005d1a37db",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832619Z",
+            "modified": "2026-05-06T15:14:49.832619Z",
+            "name": "Indicator: zsgyjy001@gtdd.gg | Context: osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation",
+            "description": "Technologies/Malware: plugx",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832619Z",
+            "labels": [
+                "plugx"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--760c403e-c093-488e-91db-6543cddb313c",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832627Z",
+            "modified": "2026-05-06T15:14:49.832627Z",
+            "name": "Indicator: khalid.samraa@gmail.com | Description: registrant | Context: osint arid viper: gaza vs israel cyber conflict by trend micro",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832627Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--348cbbf6-50d3-4835-a269-56244ab108a1",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832634Z",
+            "modified": "2026-05-06T15:14:49.832634Z",
+            "name": "Indicator: ahmed.jmal1989@gmail.com | Description: registrant | Context: osint arid viper: gaza vs israel cyber conflict by trend micro",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832634Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2956ac63-92b7-403e-ba4c-e4992115118f",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832642Z",
+            "modified": "2026-05-06T15:14:49.832642Z",
+            "name": "Indicator: moh.s009@gmail.com | Description: email in dns soa or in whois | Context: osint arid viper: gaza vs israel cyber conflict by trend micro",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832642Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--76a148c3-a332-4645-8e27-39b503ed22ba",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832650Z",
+            "modified": "2026-05-06T15:14:49.832650Z",
+            "name": "Indicator: mahmoud.hashem12@gmail.com | Description: email in dns soa or in whois | Context: osint arid viper: gaza vs israel cyber conflict by trend micro",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "extracted_pattern",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832650Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c7880fd7-d82d-4b05-9e3c-bc8f4d3e40d5",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832658Z",
+            "modified": "2026-05-06T15:14:49.832658Z",
+            "name": "Indicator: renold.dave@advtravel.info | Description: registrant | Context: osint arid viper: gaza vs israel cyber conflict by trend micro",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832658Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--85c9b036-ae2e-4be2-b811-bf8ebfc94831",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832665Z",
+            "modified": "2026-05-06T15:14:49.832665Z",
+            "name": "Indicator: 596552@qq.com | Description: registrant | Context: osint musical chairs: multi-year campaign involving new variant of gh0st malware by palo alto networks unit 42",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832665Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--bb4ab1ea-18a7-4734-b13d-6127cf63d29b",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832675Z",
+            "modified": "2026-05-06T15:14:49.832675Z",
+            "name": "Indicator: james_boodle@yahoo.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832675Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--309e7927-6022-46f7-baf1-5cb95c177013",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832683Z",
+            "modified": "2026-05-06T15:14:49.832683Z",
+            "name": "Indicator: li2384826402@yahoo.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832683Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--816b06e7-75e9-49fd-aee8-37a754b6fc61",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832691Z",
+            "modified": "2026-05-06T15:14:49.832691Z",
+            "name": "Indicator: networkedu@hotmail.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832691Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e699beed-4429-47e9-8b4d-d94153f40dca",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832698Z",
+            "modified": "2026-05-06T15:14:49.832698Z",
+            "name": "Indicator: qinyz001@163.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832698Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d590049d-284a-45a8-aea1-b094d6580783",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832706Z",
+            "modified": "2026-05-06T15:14:49.832706Z",
+            "name": "Indicator: some.trouble@yahoo.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832706Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9d2d4122-edb6-401c-be9e-c863a742480f",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832713Z",
+            "modified": "2026-05-06T15:14:49.832713Z",
+            "name": "Indicator: wangsongxu@gmail.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832713Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--89ae1029-9dc3-4950-82c0-78c891bf07ab",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832721Z",
+            "modified": "2026-05-06T15:14:49.832721Z",
+            "name": "Indicator: xingyadi2008@gmail.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832721Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--3ee2af8a-48f3-4a2a-8ab9-6d4c37a9b390",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832728Z",
+            "modified": "2026-05-06T15:14:49.832728Z",
+            "name": "Indicator: yuming@yinsibaohu.aliyun.com | Context: osint scanbox framework \u00e2\u20ac\u201c who\u00e2\u20ac\u2122s affected, and who\u00e2\u20ac\u2122s using it? by pwc",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832728Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7cb5ce9a-db0c-4dbc-a43c-54f7ea6607e0",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832736Z",
+            "modified": "2026-05-06T15:14:49.832736Z",
+            "name": "Indicator: WANGMINGHUA6@GMAIL.COM | Description: registrant | Context: osint cmstar downloader: lurid and enfal\u00e2\u20ac\u2122s new cousin by palo alto unit 42",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832736Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--c59b576a-851f-46bc-806f-3a5ce1326e48",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832743Z",
+            "modified": "2026-05-06T15:14:49.832743Z",
+            "name": "Indicator: e:\\programs\\LuridDownLoader\\LuridDownloader for Falcon\\DllServiceTrojan\\Release\\DllServiceTrojan.pdb | Context: osint trend micro exposes lurid apt",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832743Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ed73a8b2-18a9-4cc4-982b-3282728a58a6",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832751Z",
+            "modified": "2026-05-06T15:14:49.832751Z",
+            "name": "Indicator: e:\\programs\\LuridDownLoader\\LuridDownloader for Falcon\\ServiceDll\\Release\\ServiceDll.pdb | Context: osint trend micro exposes lurid apt",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832751Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d954d420-9b81-4194-8769-80bcd2c47b4e",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832758Z",
+            "modified": "2026-05-06T15:14:49.832758Z",
+            "name": "Indicator: bruce_tuner@yahoo.com | Description: registrants | Context: osint trend micro exposes lurid apt",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832758Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f0847546-aff3-4204-829c-1eace517e371",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832766Z",
+            "modified": "2026-05-06T15:14:49.832766Z",
+            "name": "Indicator: icqmaster@163.com | Description: registrants | Context: osint trend micro exposes lurid apt",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832766Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8178d030-96b7-4845-bd43-e1b92fb92543",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832773Z",
+            "modified": "2026-05-06T15:14:49.832773Z",
+            "name": "Indicator: qianxxxx1@gmail.com | Context: osint a fast and furious drive-by: uncovering ptdark attack sites by fortinet",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832773Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2001aabd-c85a-4a57-96df-4c4c4bfd754f",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832780Z",
+            "modified": "2026-05-06T15:14:49.832780Z",
+            "name": "Indicator: qianxxxx2@gmail.com | Context: osint a fast and furious drive-by: uncovering ptdark attack sites by fortinet",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832780Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--44550c10-6cbe-487b-a46d-ebfae6b99c6d",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832787Z",
+            "modified": "2026-05-06T15:14:49.832787Z",
+            "name": "Indicator: qianxxxx3@gmail.com | Context: osint a fast and furious drive-by: uncovering ptdark attack sites by fortinet",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832787Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--bf33b69f-bb8c-49d5-aa34-dc193c1dd437",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832795Z",
+            "modified": "2026-05-06T15:14:49.832795Z",
+            "name": "Indicator: 6443rFtget22 | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832795Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--35d95ebe-c275-483d-82d7-a03efc2138e2",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832802Z",
+            "modified": "2026-05-06T15:14:49.832802Z",
+            "name": "Indicator: 7Gthfy67Tge | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832802Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8181e95b-f451-4e73-b299-42a7ca52bd33",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832810Z",
+            "modified": "2026-05-06T15:14:49.832810Z",
+            "name": "Indicator: 7Qr4r3fgTr5e4 | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832810Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7ef94a3b-6196-4f7d-a3c7-423c4f6edbb1",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832818Z",
+            "modified": "2026-05-06T15:14:49.832818Z",
+            "name": "Indicator: Hygtrfegt564tgrhjfy | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832818Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5177040e-534b-4dc5-93fe-2aa1594f84c5",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832825Z",
+            "modified": "2026-05-06T15:14:49.832825Z",
+            "name": "Indicator: IjhT6tGhrg | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832825Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7c7caa0d-cbf7-4628-b719-c94f44630790",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832833Z",
+            "modified": "2026-05-06T15:14:49.832833Z",
+            "name": "Indicator: Ijhy6tGtyrh3 | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832833Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d07a8f2c-3868-4215-acf3-94aadddd29b3",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832840Z",
+            "modified": "2026-05-06T15:14:49.832840Z",
+            "name": "Indicator: j9888UjfjuthjJ | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832840Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a9dea5cf-e8f9-4f40-aff7-bf59c6159bc6",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832848Z",
+            "modified": "2026-05-06T15:14:49.832848Z",
+            "name": "Indicator: u6673764Yhgr | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832848Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f58a8941-fc7d-48f2-888f-13cdca980359",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832856Z",
+            "modified": "2026-05-06T15:14:49.832856Z",
+            "name": "Indicator: u6673764Yhgrt7 | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832856Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--34c3ac99-536a-40fb-b6ac-f3168544e32a",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832866Z",
+            "modified": "2026-05-06T15:14:49.832866Z",
+            "name": "Indicator: u76yHytg65rtgeqd | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832866Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--cca919ce-09aa-45f2-981d-47b51e074cfc",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832874Z",
+            "modified": "2026-05-06T15:14:49.832874Z",
+            "name": "Indicator: Ujht6yTgrt63 | Description: password for rar file | Context: osint analysis of kriptovor: infostealer+ransomware by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832874Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--0fa17762-fcd7-41d2-826e-4c9bf16aebc4",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832882Z",
+            "modified": "2026-05-06T15:14:49.832882Z",
+            "name": "Indicator: topsec_2014@163.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832882Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e249501b-9a5a-407c-bb1a-ae735ebb1b6a",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832890Z",
+            "modified": "2026-05-06T15:14:49.832890Z",
+            "name": "Indicator: qw20140723@sina.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832890Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2a179f0f-4fac-4ad1-97cb-0be55ba62dba",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832897Z",
+            "modified": "2026-05-06T15:14:49.832897Z",
+            "name": "Indicator: involveeptrk@gmail.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832897Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ff07d958-5fc8-4ec7-a074-705eec4a674e",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832905Z",
+            "modified": "2026-05-06T15:14:49.832905Z",
+            "name": "Indicator: jonesjack477@yahoo.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832905Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--1d8a1e48-2998-47a7-b9b5-a426bb78b62b",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832914Z",
+            "modified": "2026-05-06T15:14:49.832914Z",
+            "name": "Indicator: globo_o@yahoo.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832914Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e7b652e8-1a51-4575-b7a9-0ac34eb4934a",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832923Z",
+            "modified": "2026-05-06T15:14:49.832923Z",
+            "name": "Indicator: galatomic@yahoo.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832923Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e4c24d28-7dbb-4c86-9163-189f182d8aed",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832931Z",
+            "modified": "2026-05-06T15:14:49.832931Z",
+            "name": "Indicator: evaaliaf@yahoo.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832931Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a5437b8c-5cd3-45d1-8b3b-8be41f109bb6",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832939Z",
+            "modified": "2026-05-06T15:14:49.832939Z",
+            "name": "Indicator: EwibAFNxEe@gmx.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832939Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--dc80a6d6-aaf9-4adf-8157-f019bfeb7daa",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832946Z",
+            "modified": "2026-05-06T15:14:49.832946Z",
+            "name": "Indicator: ctoeszahwhtcef@sina.cn | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832946Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9f62e1aa-4a49-441b-9daa-5cc979df9396",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832954Z",
+            "modified": "2026-05-06T15:14:49.832954Z",
+            "name": "Indicator: aarwcsyhfb@gmx.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832954Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--658d8d65-d29f-4ff6-a5a4-50b3d900ed29",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832962Z",
+            "modified": "2026-05-06T15:14:49.832962Z",
+            "name": "Indicator: allunking@outlook.com | Description: cluster 2. registrant. | Context: a deeper look into scanbox tlp:green report from pwc uk",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832962Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--e06ba455-27fb-43b6-96e5-b0e413e7da9b",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832969Z",
+            "modified": "2026-05-06T15:14:49.832969Z",
+            "name": "Indicator: 3utrino@kaddafi.me | Description: contact information for neutrino | Context: osint fidelis threat advisory #1014 \"bots, machines, and the matrix\"",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832969Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--fabdfe7e-7625-4574-b382-b3bbfa5d69ef",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832977Z",
+            "modified": "2026-05-06T15:14:49.832977Z",
+            "name": "Indicator: n3utrino@xmpp.jp | Description: contact information for neutrino | Context: osint fidelis threat advisory #1014 \"bots, machines, and the matrix\"",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832977Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--0262c0fb-e6de-453d-84fa-908545e19d21",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832984Z",
+            "modified": "2026-05-06T15:14:49.832984Z",
+            "name": "Indicator: domains.globality87234@yopmail.com | Description: registrant | Context: osint analysis of malcious chm file by opendns",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832984Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--25b56c76-8384-40c9-b098-552ecd76523c",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832991Z",
+            "modified": "2026-05-06T15:14:49.832991Z",
+            "name": "Indicator: yuminga1@126.com | Description: registrant | Context: osint the rotten tomato campaign",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832991Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--2489b151-170b-4fd6-a786-6ff12b82502c",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.832999Z",
+            "modified": "2026-05-06T15:14:49.832999Z",
+            "name": "Indicator: bitumberls@163.com | Description: registrant | Context: osint the rotten tomato campaign",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.832999Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--aaa279e0-8b51-4437-bb01-c564a0f177ba",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833007Z",
+            "modified": "2026-05-06T15:14:49.833007Z",
+            "name": "Indicator: joiupnhs@163.com | Description: registrant | Context: osint the rotten tomato campaign",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833007Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--704d5fdf-c928-4ba4-aa13-9637f8d83b7b",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833014Z",
+            "modified": "2026-05-06T15:14:49.833014Z",
+            "name": "Indicator: stanlee@gmail.com | Description: registrant | Context: osint the rotten tomato campaign",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833014Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5d279b03-69a0-4810-919e-5a47add86fce",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833022Z",
+            "modified": "2026-05-06T15:14:49.833022Z",
+            "name": "Indicator: BB2FA36AAA9541F0 | Description: xor encryption key | Context: osint digging for groundhogs: holes in your linux server by checkpoint",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833022Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--46ee5d24-d2d3-4c20-a745-b16d10632503",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833029Z",
+            "modified": "2026-05-06T15:14:49.833029Z",
+            "name": "Indicator: 123@123.com | Description: registrant | Context: osint korplug military targeted attacks: afghanistan & tajikistan blog post from eset",
+            "description": "Industries: military",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833029Z",
+            "labels": [
+                "military"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7cb49604-a372-4c48-86cf-316cff1769a3",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833037Z",
+            "modified": "2026-05-06T15:14:49.833037Z",
+            "name": "Indicator: woffg89@yahoo.com | Description: registrant | Context: osint korplug military targeted attacks: afghanistan & tajikistan blog post from eset",
+            "description": "Industries: military",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833037Z",
+            "labels": [
+                "military"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--cfb6a999-7616-4d42-9773-548f654ac060",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833045Z",
+            "modified": "2026-05-06T15:14:49.833045Z",
+            "name": "Indicator: 8861 | Description: password for password-protected documents sent as emails | Context: osint the path to mass-producing cyber attacks by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833045Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--00d4ffd1-389d-4dc6-a376-61237974deb5",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833053Z",
+            "modified": "2026-05-06T15:14:49.833053Z",
+            "name": "Indicator: 888888 | Description: password for password-protected documents sent as emails | Context: osint the path to mass-producing cyber attacks by fireeye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833053Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--69353b80-5ae1-4419-a0ae-2fedf1317996",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833063Z",
+            "modified": "2026-05-06T15:14:49.833063Z",
+            "name": "Indicator: C:\\Codes\\Eoehttp\\Release\\Eoehttp.pdb | Context: osint cylance spear team: a threat actor resurfaces from cylance",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833063Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ae790959-2b67-449b-8051-b680f725ce58",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833071Z",
+            "modified": "2026-05-06T15:14:49.833071Z",
+            "name": "Indicator: %USERPROFILE%\\Desktop\\msacm32\\Release\\msacm32.pdb | Context: osint cylance spear team: a threat actor resurfaces from cylance",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833071Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--be3f3c50-706f-4c80-83aa-410d83b203f7",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833079Z",
+            "modified": "2026-05-06T15:14:49.833079Z",
+            "name": "Indicator: Tiger324{ | Description: poison ivy shellcode encryption key | Context: osint cylance spear team: a threat actor resurfaces from cylance",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833079Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--65de9ade-ecc2-4497-aabd-4eefa75e20a6",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833087Z",
+            "modified": "2026-05-06T15:14:49.833087Z",
+            "name": "Indicator: f:\\Workshop\\Projects\\cobra\\carbon_system\\x64\\Release\\carbon_system.pdb | Context: osint analysis of project cobra another extensible framework used by the uroburos\u00e2\u20ac\u2122 actors from gdata",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833087Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d92d3cd3-5f80-4b50-ad9e-9611f82b8226",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833098Z",
+            "modified": "2026-05-06T15:14:49.833098Z",
+            "name": "Indicator: !@#GooD#@! | Description: password used | Context: osint operation molerats: middle east cyber attacks using poison ivy by fire eye",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833098Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9220ed0b-ac55-4043-afa2-cedfb18b06eb",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833106Z",
+            "modified": "2026-05-06T15:14:49.833106Z",
+            "name": "Indicator: mike.fly@email.com | Description: registrant of semamail.info | Context: osint tibetan uprising day malware attacks by citizen labs",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833106Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--63bd50eb-e25e-4457-b0ce-b84df770b246",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833114Z",
+            "modified": "2026-05-06T15:14:49.833114Z",
+            "name": "Indicator: lim.kiu@hotmail.com | Description: registrant | Context: osint dtl-12012015-01: hong kong swc attack from dragon threat labs",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833114Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--02a0b353-9cc4-4680-b14f-51b0e1f04c63",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833121Z",
+            "modified": "2026-05-06T15:14:49.833121Z",
+            "name": "Indicator: @client$321$ | Description: password | Context: osint password hygiene: hiding your identity is difficult for attackers and adulterers by threat geek",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833121Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7ae6f7f3-d5ba-4e14-aa49-6877866ab37e",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833129Z",
+            "modified": "2026-05-06T15:14:49.833129Z",
+            "name": "Indicator: %USERPROFILE%\\Desktop\\bunny 2.3.2\\Release\\Transporter2.pdb | Context: osint babar: espionage software finally found and put under the microscope by gdata",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833129Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--792105bd-c3a5-4fa2-8f33-86daa821921a",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833137Z",
+            "modified": "2026-05-06T15:14:49.833137Z",
+            "name": "Indicator: %USERPROFILE%\\Desktop\\Babar64\\Babar64\\obj\\DllWrapper Release\\Release.pdb | Context: osint babar: espionage software finally found and put under the microscope by gdata",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833137Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--aa19938f-70fa-4bf2-94a6-580ab852803f",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833145Z",
+            "modified": "2026-05-06T15:14:49.833145Z",
+            "name": "Indicator: D:\\Work\\1021WinInetGEnc1\\Release\\WinInetG.pdb | Description: debug symbols sysget/hellobridge | Context: osint unit 42 identifies new dragonok backdoor malware deployed against japanese targets by palo alto unit42",
+            "description": "Techniques: backdoor",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833145Z",
+            "labels": [
+                "T1505"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--71f7d2f7-de6d-4c6b-b707-e163e3df1f0a",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833153Z",
+            "modified": "2026-05-06T15:14:49.833153Z",
+            "name": "Indicator: Goga Gastoyan | Context: osint shellshock exploitation from red sky weekly blog post",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833153Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--7147da23-19ab-489c-9d3b-d8efbd2de898",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833160Z",
+            "modified": "2026-05-06T15:14:49.833160Z",
+            "name": "Indicator: bash@blogbuddy.ru | Context: osint shellshock exploitation from red sky weekly blog post",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833160Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--1603f386-938f-451d-94aa-dcd4dd974620",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833167Z",
+            "modified": "2026-05-06T15:14:49.833167Z",
+            "name": "Indicator: +7.4957452002 | Context: osint shellshock exploitation from red sky weekly blog post",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833167Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4da30326-bd81-4986-b046-9a8d535c4f51",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833175Z",
+            "modified": "2026-05-06T15:14:49.833175Z",
+            "name": "Indicator: meicunge@gmail.com | Description: code signing certificate subject email | Context: osint hacking team reloaded? us-based ethiopian journalists again targeted with spyware by citizen lab",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833175Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--82e225a4-96d0-4c7e-bc98-749d274ada45",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833183Z",
+            "modified": "2026-05-06T15:14:49.833183Z",
+            "name": "Indicator: 4fc13d6220c629043a26f81b1cad72d8 | Description: code signing certificate serial number | Context: osint hacking team reloaded? us-based ethiopian journalists again targeted with spyware by citizen lab",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833183Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a56635f0-e43b-4d9e-bcc7-36c220b972de",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833190Z",
+            "modified": "2026-05-06T15:14:49.833190Z",
+            "name": "Indicator: rawixidawax@hotmail.com | Description: registrant | Context: osint assorted iocs associated to andromeda restlesz.su domain",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833190Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ccf3f960-721e-4dfc-970c-fda7f820a90e",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833197Z",
+            "modified": "2026-05-06T15:14:49.833197Z",
+            "name": "Indicator: gooleWarning@gmail.com | Description: registrant | Context: osint evilgrab delivered by watering hole attack on president of myanmar\u00e2\u20ac\u2122s website by palo alto unit 42",
+            "description": "Techniques: watering hole",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833197Z",
+            "labels": [
+                "T1566"
+            ]
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--cd196e56-7958-4fe2-be00-70d0a1719aae",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833205Z",
+            "modified": "2026-05-06T15:14:49.833205Z",
+            "name": "Indicator: andrey.kiselyov72@gmail.com | Description: registrant | Context: expansion on mwi by security researcher",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833205Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--27cd8731-21a3-4f9f-bc30-eb3c83d23c65",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833212Z",
+            "modified": "2026-05-06T15:14:49.833212Z",
+            "name": "Indicator: valeryy.mostovenko@gmail.com | Description: registrant | Context: expansion on mwi by security researcher",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833212Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a92d18cd-3a23-4188-ae17-f7e2754f422e",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833220Z",
+            "modified": "2026-05-06T15:14:49.833220Z",
+            "name": "Indicator: fessleak@qip.ru | Description: registrant | Context: fessleak before it was cool by opendns",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833220Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--944fee15-cfe9-4aa2-ba6c-5a2821656ba6",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833228Z",
+            "modified": "2026-05-06T15:14:49.833228Z",
+            "name": "Indicator: tiantian774@yeah.net | Description: registrant | Context: expansion based on pdns + whois from osint roaming tiger by anton cherepanov from eset",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833228Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--8f63ddd8-0494-4032-9fef-54cd909b2d2e",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833236Z",
+            "modified": "2026-05-06T15:14:49.833236Z",
+            "name": "Indicator: ciboryn | Description: ciboryn (skype account) | Context: osint - german speakers targeted by spam leading to ozone rat",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833236Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--ad6b2188-994b-4a22-9030-218cbe80292b",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833243Z",
+            "modified": "2026-05-06T15:14:49.833243Z",
+            "name": "Indicator: cibor@jabbim.com | Description: xmpp account of the rat seller | Context: osint - german speakers targeted by spam leading to ozone rat",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833243Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--eb411d66-c15e-4702-9fd9-0844037eebbc",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833251Z",
+            "modified": "2026-05-06T15:14:49.833251Z",
+            "name": "Indicator: cibosales@gmail.com | Description: email of the rat seller | Context: osint - german speakers targeted by spam leading to ozone rat",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833251Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--49102880-f391-4d11-992a-f611dcc98e35",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833261Z",
+            "modified": "2026-05-06T15:14:49.833261Z",
+            "name": "Indicator: wowamen41@gmail.com | Description: bitcoin miner sent to this address | Context: bitcoinminer installed by malware",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833261Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--200b2289-08d1-4414-b5f1-4fc4578e4c85",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833269Z",
+            "modified": "2026-05-06T15:14:49.833269Z",
+            "name": "Indicator: Pawn Storm | Context: osint - sofacy\u00e2\u20ac\u2122s \u00e2\u20ac\u02dckomplex\u00e2\u20ac\u2122 os x trojan by palo alto networks",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833269Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4a6d23ec-e84b-4baf-9e6b-5afca5014310",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833279Z",
+            "modified": "2026-05-06T15:14:49.833279Z",
+            "name": "Indicator: Fancy Bear | Context: osint - sofacy\u00e2\u20ac\u2122s \u00e2\u20ac\u02dckomplex\u00e2\u20ac\u2122 os x trojan by palo alto networks",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833279Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4feddf19-b8bd-4d5b-8bef-2a0eea44cf6f",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833287Z",
+            "modified": "2026-05-06T15:14:49.833287Z",
+            "name": "Indicator: Sednit | Context: osint - sofacy\u00e2\u20ac\u2122s \u00e2\u20ac\u02dckomplex\u00e2\u20ac\u2122 os x trojan by palo alto networks",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833287Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--5647f65a-1e86-44b6-bedb-1c722dd0cab6",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833295Z",
+            "modified": "2026-05-06T15:14:49.833295Z",
+            "name": "Indicator: Mirai | Context: osint - now mirai has dga feature built in",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833295Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--9e8253ea-fde5-4763-bc58-3eb99d78a461",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833303Z",
+            "modified": "2026-05-06T15:14:49.833303Z",
+            "name": "Indicator: MN600-D8102F401003102110C5114F1F18-0E8C | Description: both the 2010 and 2012 versions share the infamous mn600-d8102f401003102110c5114f1f18-0e8c mailbee license key, which was either purchased by giulio occhionero, or purchased using his name. | Context: osint - uncovering the inner workings of eyepyramid",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833303Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--4fd89c93-801d-4bf5-bb3f-3d5da27faaba",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833311Z",
+            "modified": "2026-05-06T15:14:49.833311Z",
+            "name": "Indicator: Xerx3s | Description: the administrator of abusewith[dot]us is a hacker who uses the nickname \u00e2\u20ac\u0153xerx3s.\u00e2\u20ac\u009d | Context: osint - who ran leakedsource.com? | Tags: admiralty-scale:information-credibility=\"3\"",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833311Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--b735c76b-65af-47e2-8233-a6243eaf8736",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833345Z",
+            "modified": "2026-05-06T15:14:49.833345Z",
+            "name": "Indicator: leakedsourceonline@gmail.com | Description: i sought an interview by reaching out to the email listed on the site (leakedsourceonline@gmail.com). | Context: osint - who ran leakedsource.com?",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833345Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f07eb801-379f-4d93-8f10-49b04ca03f15",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833353Z",
+            "modified": "2026-05-06T15:14:49.833353Z",
+            "name": "Indicator: Jeremy Wade | Description: this is in reference to a pseudonym xerx3s frequently used, \u00e2\u20ac\u0153jeremy wade.\u00e2\u20ac\u009d | Context: osint - who ran leakedsource.com? | Tags: admiralty-scale:information-credibility=\"3\"",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833353Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--a7233b81-087d-44fa-824c-f4ab93af9ff2",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833362Z",
+            "modified": "2026-05-06T15:14:49.833362Z",
+            "name": "Indicator: imjeremywade@gmail.com | Context: osint - who ran leakedsource.com?",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833362Z",
+            "labels": []
+        },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--f82452b6-840c-47f4-8b7d-e671c4e1a8cd",
+            "created_by_ref": "identity--0a3e1ead-a9b1-4450-9580-5a341a22725b",
+            "created": "2026-05-06T15:14:49.833370Z",
+            "modified": "2026-05-06T15:14:49.833370Z",
+            "name": "Indicator: +12313430295 | Description: the gmail account xdavros@gmail.com was used to register at least four domain names almost six years ago in 2011. two of those domains \u00e2\u20ac\u201d daily-streaming.com and tiny-chats.com \u00e2\u20ac\u201d were originally registered to a \u00e2\u20ac\u0153nick davros\u00e2\u20ac\u009d at 3757 dunes parkway, muskegon, mich. the other two were registered to a nick or alex davros at 868 w. hile rd., muskegon, mich. all four domain registration records included the phone number +12313430295. | Context: osint - who ran leakedsource.com?",
+            "description": "",
+            "indicator_types": [
+                "malicious-activity"
+            ],
+            "pattern": "[file:hashes.'MD5' = 'PLACEHOLDER']",
+            "pattern_type": "stix",
+            "pattern_version": "2.1",
+            "valid_from": "2026-05-06T15:14:49.833370Z",
+            "labels": []
+        }
+    ]
+}

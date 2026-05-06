@@ -1,0 +1,131 @@
+attr_id,type,indicator,UUID,To IDs,description,Timestamp,event_id,event_info,tags
+5182,campaign-name,Black Vine,56cdd193-bcbc-4d4d-9331-ff01950d210f,False,not available,1456329107,6,"osint black vine: formidable cyberespionage group targeted aerospace, healthcare since 2012 by symantec",none
+7095,campaign-name,Dust Storm,56cdcc5a-6afc-490c-a4c4-4698950d210f,False,not available,1456327770,36,osint dust storm campaign targeting japanese critical infrastructure,none
+8975,threat-actor,Turla,56c1930e-8fc8-4167-950b-4989950d210f,False,not available,1455526670,41,osint - turla - harnessing ssl certificates using infrastructure chaining,none
+9925,text,enripintos123@outlook.es,5667e4c9-549c-4a4f-8db4-e992950d210b,False,whois record (registrant),1449649353,55,osint - packrat: seven years of a south american threat actor,none
+111449,threat-actor,CoralRaider,5124eb5f-ef41-43b2-9b5d-ad1618429afa,False,threat actor for rotbot and xclient stealer,1712227500,484,coralraider targets victims’ data and social media accounts,none
+238895,threat-actor,Sofacy,576137e1-1850-47ba-8c94-4ad3950d210f,False,not available,1465989089,601,osint new sofacy attacks against us government agency by palo alto unit 42,none
+238897,threat-actor,APT28,576137e2-9ce8-488e-b9f3-4e7d950d210f,False,not available,1465989090,601,osint new sofacy attacks against us government agency by palo alto unit 42,none
+238898,threat-actor,Tsar Team,576137e2-c98c-4792-8435-4a85950d210f,False,not available,1465989090,601,osint new sofacy attacks against us government agency by palo alto unit 42,none
+285070,threat-actor,Threat Group 4127,577242df-6ccc-444e-95c2-6cfd950d210f,False,not available,1467106015,662,osint threat group-4127 targets google accounts by secureworks,none
+441081,text,Rajasthan483@rediffmail.com,54c76b4d-2d44-477a-a1d7-4ec1950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441084,text,alfredo.melendres@gmail.com,54c76b4d-8444-4771-96fb-4828950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441086,text,allfornewlife@gmail.com,54c76b4d-3e98-4303-9c76-4111950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441091,text,amoroso.antonino@yahoo.com,54c76b4d-3388-4d92-9873-4806950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441095,text,bayern_arsenal@hotmail.com,54c76b4d-ea8c-4bb5-b922-4538950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441097,text,edcf15@yahoo.com.tw,54c76b4e-da54-4f54-b6c2-41a2950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441100,text,hellokitty0532@yahoo.com,54c76b4e-9e00-49fb-8dea-4edd950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441103,text,hellokitty19700@hotmail.com,54c76b4e-1c50-4744-8799-42da950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441106,text,hi31736290@aliyun.com,54c76b4e-2604-4c55-8fad-48d5950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441110,text,hlemonk@163.com,54c76b4e-0584-45a2-86b9-49e6950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441111,text,imadakatsu@yahoo.com,54c76b4e-c3cc-4b4e-bcbe-43ce950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441114,text,jenny_humphary@yahoo.com,54c76b4e-ade4-439e-afdc-40fe950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441116,text,lanagreen2000@gmail.com,54c76b4e-1d9c-4785-b782-4ad0950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441119,text,madconnon@126.com,54c76b4e-17bc-4b80-bf6e-4af6950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441123,text,mongolianews@yahoo.com,54c76b4e-9b7c-426b-ab11-40b5950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441126,text,mrskaren49@yahoo.com,54c76b4e-ea0c-40f9-9c5e-4c61950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441129,text,oubjun@yahoo.com,54c76b4e-f254-46eb-bcb1-437a950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441131,text,pl.kosacki@gmail.com,54c76b4f-214c-4e90-b5fc-46f9950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441133,text,qiang_zhang@rocketmail.com,54c76b4f-6c10-4f73-820b-4118950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441135,text,rosa@loncis.com,54c76b4f-69c4-4a67-af29-4169950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441139,text,sangcheolwoo@gmail.com,54c76b4f-4218-4b6c-bce3-4167950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441142,text,sayajames@hotmail.com,54c76b4f-5f1c-4c57-9519-4e7a950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441145,text,shilii_naran@yahoo.com,54c76b4f-3990-4d53-a149-4b74950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441147,text,stephenjerry68@gmail.com,54c76b4f-8c38-4acf-8b06-4cdc950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441150,text,tuuter@yahoo.cn,54c76b4f-d338-4b52-a763-4815950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441152,text,wedgsdva@hotmail.com,54c76b4f-651c-4f8b-af18-4343950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441156,text,wininglobal@gmail.com,54c76b4f-1768-4220-9f48-4336950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441159,text,zhengyanbin8@gmail.com,54c76b4f-a524-4a80-9e3e-411a950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+441162,text,zsgyjy001@gtdd.gg,54c76b4f-cf08-4626-bcec-47ea950d210b,False,not available,1422355613,690,osint i know you want me - unplugging plugx from takahiro haruyama & hiroshi suzuki black hat asia 2014 presentation,none
+459782,text,khalid.samraa@gmail.com,54e1aff8-6a54-45f5-899d-4e2c950d210b,False,registrant,1424076792,703,osint arid viper: gaza vs israel cyber conflict by trend micro,none
+459784,text,ahmed.jmal1989@gmail.com,54e1aff8-fc88-4dcf-aa9e-47fb950d210b,False,registrant,1424076792,703,osint arid viper: gaza vs israel cyber conflict by trend micro,none
+459790,text,moh.s009@gmail.com,54e1b096-6840-4865-a330-9107950d210b,False,email in dns soa or in whois,1424076950,703,osint arid viper: gaza vs israel cyber conflict by trend micro,none
+459792,text,mahmoud.hashem12@gmail.com,54e1b096-f9ec-43f5-965e-9107950d210b,False,email in dns soa or in whois,1424076950,703,osint arid viper: gaza vs israel cyber conflict by trend micro,none
+459818,text,renold.dave@advtravel.info,54e1b2c5-c000-49c9-899b-4fa0950d210b,False,registrant,1424077509,703,osint arid viper: gaza vs israel cyber conflict by trend micro,none
+463236,text,596552@qq.com,55f2c304-3a54-4d01-9599-42a7950d210b,False,registrant,1441972996,709,osint musical chairs: multi-year campaign involving new variant of gh0st malware by palo alto networks unit 42,none
+476781,text,james_boodle@yahoo.com,546bbd4e-8f78-4624-94a5-4549950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476784,text,li2384826402@yahoo.com,546bbd4e-a0c8-4f0f-8907-4b0e950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476785,text,networkedu@hotmail.com,546bbd4e-acc4-48dd-9b77-4d9a950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476787,text,qinyz001@163.com,546bbd4e-8ab4-4cd7-bf2f-4bb9950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476788,text,some.trouble@yahoo.com,546bbd4e-ccb0-4125-934c-4d79950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476790,text,wangsongxu@gmail.com,546bbd4e-f8f8-4b00-9d87-4fb6950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476791,text,xingyadi2008@gmail.com,546bbd4e-1e74-4c4e-9270-438a950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+476793,text,yuming@yinsibaohu.aliyun.com,546bbd4e-11f0-4f71-8e09-484c950d210b,False,not available,1416346958,725,"osint scanbox framework â€“ whoâ€™s affected, and whoâ€™s using it? by pwc",none
+478048,text,WANGMINGHUA6@GMAIL.COM,555dc77a-a7cc-474b-878b-4453950d210b,False,registrant,1432209274,728,osint cmstar downloader: lurid and enfalâ€™s new cousin by palo alto unit 42,none
+479313,text,e:\programs\LuridDownLoader\LuridDownloader for Falcon\DllServiceTrojan\Release\DllServiceTrojan.pdb,555dd29e-c8cc-4e13-a28c-177c950d210b,False,not available,1432212126,732,osint trend micro exposes lurid apt,none
+479315,text,e:\programs\LuridDownLoader\LuridDownloader for Falcon\ServiceDll\Release\ServiceDll.pdb,555dd29e-22c4-4e2f-8b16-177c950d210b,False,not available,1432212126,732,osint trend micro exposes lurid apt,none
+479340,text,bruce_tuner@yahoo.com,555dd318-a14c-441c-b42d-ab11950d210b,False,registrants,1432212248,732,osint trend micro exposes lurid apt,none
+479342,text,icqmaster@163.com,555dd318-7b4c-4d64-9dd7-ab11950d210b,False,registrants,1432212248,732,osint trend micro exposes lurid apt,none
+479627,text,qianxxxx1@gmail.com,5614b3cb-d90c-4cd7-9af0-4c52950d210b,False,not available,1444197323,733,osint a fast and furious drive-by: uncovering ptdark attack sites by fortinet,none
+479629,text,qianxxxx2@gmail.com,5614b3cb-ddcc-4d97-a750-4442950d210b,False,not available,1444197323,733,osint a fast and furious drive-by: uncovering ptdark attack sites by fortinet,none
+479630,text,qianxxxx3@gmail.com,5614b3cc-efdc-4e98-b144-4851950d210b,False,not available,1444197324,733,osint a fast and furious drive-by: uncovering ptdark attack sites by fortinet,none
+483671,text,6443rFtget22,5526b34b-04a4-439f-8c49-60dc950d210b,False,password for rar file,1428599627,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483673,text,7Gthfy67Tge,5526b34c-da70-47dd-b2ab-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483674,text,7Qr4r3fgTr5e4,5526b34c-7108-4689-b265-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483676,text,Hygtrfegt564tgrhjfy,5526b34c-2d68-49f9-99ac-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483677,text,IjhT6tGhrg,5526b34c-290c-438e-9427-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483679,text,Ijhy6tGtyrh3,5526b34c-1514-4da2-ae0e-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483681,text,j9888UjfjuthjJ,5526b34c-4b20-4f04-b8ee-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483684,text,u6673764Yhgr,5526b34c-e5c4-446d-b71a-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483686,text,u6673764Yhgrt7,5526b34c-e348-4824-8219-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483688,text,u76yHytg65rtgeqd,5526b34c-cc68-4de7-9a14-60dc950d210b,False,password for rar file,1428599628,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+483689,text,Ujht6yTgrt63,5526b34d-fc40-452a-826a-60dc950d210b,False,password for rar file,1428599629,737,osint analysis of kriptovor: infostealer+ransomware by fireeye,none
+487506,text,topsec_2014@163.com,54eed0b2-e270-4773-8d42-4b67950d210b,False,cluster 2. registrant.,1424937138,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487508,text,qw20140723@sina.com,54eed0b2-012c-4f06-810c-4eff950d210b,False,cluster 2. registrant.,1424937138,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487510,text,involveeptrk@gmail.com,54eed0b3-5ca8-4342-bf7c-4262950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487513,text,jonesjack477@yahoo.com,54eed0b3-19a4-4bae-b2e6-4af7950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487515,text,globo_o@yahoo.com,54eed0b3-08b4-4f72-b926-4bb3950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487516,text,galatomic@yahoo.com,54eed0b3-cf3c-4751-bc45-4a48950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487518,text,evaaliaf@yahoo.com,54eed0b3-0000-4b3b-ac41-45fc950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487520,text,EwibAFNxEe@gmx.com,54eed0b3-94d4-4549-b7d3-42b8950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487521,text,ctoeszahwhtcef@sina.cn,54eed0b3-e694-4887-aa2e-43bd950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487523,text,aarwcsyhfb@gmx.com,54eed0b3-1e9c-439e-b82b-481c950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487525,text,allunking@outlook.com,54eed0b3-c054-4cc7-86f2-49c3950d210b,False,cluster 2. registrant.,1424937139,742,a deeper look into scanbox tlp:green report from pwc uk,none
+487860,text,3utrino@kaddafi.me,548e97c2-e054-445c-9ea6-455f950d210b,False,contact information for neutrino,1418631106,744,"osint fidelis threat advisory #1014 ""bots, machines, and the matrix""",none
+487862,text,n3utrino@xmpp.jp,548e97c2-6444-44e6-806a-4bdf950d210b,False,contact information for neutrino,1418631106,744,"osint fidelis threat advisory #1014 ""bots, machines, and the matrix""",none
+488919,text,domains.globality87234@yopmail.com,54f867b7-c3b8-4e0b-8055-947e950d210b,False,registrant,1425565623,748,osint analysis of malcious chm file by opendns,none
+489572,text,yuminga1@126.com,5464bf56-9edc-45db-8bf7-51e4950d210b,False,registrant,1415888726,751,osint the rotten tomato campaign,none
+489574,text,bitumberls@163.com,5464bf56-330c-4ec0-b962-51e4950d210b,False,registrant,1415888726,751,osint the rotten tomato campaign,none
+489575,text,joiupnhs@163.com,5464bf56-74fc-4eef-a489-51e4950d210b,False,registrant,1415888726,751,osint the rotten tomato campaign,none
+489577,text,stanlee@gmail.com,5464bf57-385c-4932-ac40-51e4950d210b,False,registrant,1415888726,751,osint the rotten tomato campaign,none
+490175,text,BB2FA36AAA9541F0,5637d395-ce80-4ad0-b0eb-7d4b950d210b,False,xor encryption key,1446499221,754,osint digging for groundhogs: holes in your linux server by checkpoint,none
+490429,text,123@123.com,54652117-f490-4062-9d03-9a39950d210b,False,registrant,1415913751,755,osint korplug military targeted attacks: afghanistan & tajikistan blog post from eset,none
+490431,text,woffg89@yahoo.com,54652117-4e70-4163-a7bd-9a39950d210b,False,registrant,1415913751,755,osint korplug military targeted attacks: afghanistan & tajikistan blog post from eset,none
+490627,text,8861,552e7eeb-8194-435b-b481-2d36950d210b,False,password for password-protected documents sent as emails,1429110507,756,osint the path to mass-producing cyber attacks by fireeye,none
+490629,text,888888,552e7eec-cba8-45cd-9ed0-2d36950d210b,False,password for password-protected documents sent as emails,1429110508,756,osint the path to mass-producing cyber attacks by fireeye,none
+492002,text,C:\Codes\Eoehttp\Release\Eoehttp.pdb,5566c86a-0b0c-4233-b704-48c8950d210b,False,not available,1432799338,763,osint cylance spear team: a threat actor resurfaces from cylance,none
+492017,text,%USERPROFILE%\Desktop\msacm32\Release\msacm32.pdb,5566c90c-abf4-4a58-8d7f-48e2950d210b,False,not available,1432799500,763,osint cylance spear team: a threat actor resurfaces from cylance,none
+492019,text,Tiger324{,5566c9e8-0a40-4a39-8331-4dc4950d210b,False,poison ivy shellcode encryption key,1432799720,763,osint cylance spear team: a threat actor resurfaces from cylance,none
+492742,text,f:\Workshop\Projects\cobra\carbon_system\x64\Release\carbon_system.pdb,54bf5b19-b504-45c0-8440-4553950d210b,False,not available,1421826841,767,osint analysis of project cobra another extensible framework used by the uroburosâ€™ actors from gdata,none
+494504,text,!@#GooD#@!,55d2ebe7-30a8-486a-83f9-9675950d210b,False,password used,1439886311,776,osint operation molerats: middle east cyber attacks using poison ivy by fire eye,none
+496014,text,mike.fly@email.com,55014660-9d28-4cca-98bc-4cb7950d210b,False,registrant of semamail.info,1426146912,784,osint tibetan uprising day malware attacks by citizen labs,none
+496741,text,lim.kiu@hotmail.com,54b4ef0d-5fbc-4f21-941c-4c5d950d210b,False,registrant,1421143821,788,osint dtl-12012015-01: hong kong swc attack from dragon threat labs,none
+497067,text,@client$321$,55fff37a-a8cc-4f16-911e-41c3950d210b,False,password,1442837370,790,osint password hygiene: hiding your identity is difficult for attackers and adulterers by threat geek,none
+497609,text,%USERPROFILE%\Desktop\bunny 2.3.2\Release\Transporter2.pdb,54e59216-83a8-42c5-9b4c-3d1f950d210b,False,not available,1424331286,794,osint babar: espionage software finally found and put under the microscope by gdata,none
+497611,text,%USERPROFILE%\Desktop\Babar64\Babar64\obj\DllWrapper Release\Release.pdb,54e59216-86b8-457d-a0c5-3d1f950d210b,False,not available,1424331286,794,osint babar: espionage software finally found and put under the microscope by gdata,none
+499771,text,D:\Work\1021WinInetGEnc1\Release\WinInetG.pdb,552e7b51-39a0-48d3-ad1f-4a62950d210b,False,debug symbols sysget/hellobridge,1429109628,811,osint unit 42 identifies new dragonok backdoor malware deployed against japanese targets by palo alto unit42,none
+500103,text,Goga Gastoyan,543cf211-4a54-4093-8a47-4de7950d210b,False,not available,1413280273,814,osint shellshock exploitation from red sky weekly blog post,none
+500105,text,bash@blogbuddy.ru,543cf211-65bc-49c8-8e04-4de7950d210b,False,not available,1413280273,814,osint shellshock exploitation from red sky weekly blog post,none
+500106,text,+7.4957452002,543cf211-fb30-4c8c-ba0f-4de7950d210b,False,not available,1413280273,814,osint shellshock exploitation from red sky weekly blog post,none
+500174,text,meicunge@gmail.com,55014b8b-151c-42a3-a79f-0ff5950d210b,False,code signing certificate subject email,1426148235,815,osint hacking team reloaded? us-based ethiopian journalists again targeted with spyware by citizen lab,none
+500176,text,4fc13d6220c629043a26f81b1cad72d8,55014b8b-d5dc-499f-9195-0ff5950d210b,False,code signing certificate serial number,1426148253,815,osint hacking team reloaded? us-based ethiopian journalists again targeted with spyware by citizen lab,none
+500349,text,rawixidawax@hotmail.com,548561be-b478-4529-82e6-d673950d210b,False,registrant,1418027454,817,osint assorted iocs associated to andromeda restlesz.su domain,none
+500726,text,gooleWarning@gmail.com,557e7dc8-9fe4-4923-b96d-40be950d210b,False,registrant,1434353096,820,osint evilgrab delivered by watering hole attack on president of myanmarâ€™s website by palo alto unit 42,none
+506066,text,andrey.kiselyov72@gmail.com,56095724-1f24-4788-bebf-400f950d210b,True,registrant,1443452708,824,expansion on mwi by security researcher,none
+506068,text,valeryy.mostovenko@gmail.com,56095725-73a4-4c3b-9fc1-4579950d210b,True,registrant,1443452709,824,expansion on mwi by security researcher,none
+507551,text,fessleak@qip.ru,54eee12f-aaa4-4f61-8038-2b95950d210b,False,registrant,1424941965,829,fessleak before it was cool by opendns,none
+511399,text,tiantian774@yeah.net,54783103-73a8-45c4-96df-e005950d210b,False,registrant,1417163011,832,expansion based on pdns + whois from osint roaming tiger by anton cherepanov from eset,none
+519508,threat-actor,ciboryn,57c52dca-2844-4603-828f-4905950d210f,False,ciboryn (skype account),1472540106,881,osint - german speakers targeted by spam leading to ozone rat,none
+519509,threat-actor,cibor@jabbim.com,57c52df9-af58-4f21-917b-4379950d210f,False,xmpp account of the rat seller,1472540153,881,osint - german speakers targeted by spam leading to ozone rat,none
+519512,threat-actor,cibosales@gmail.com,57c52e13-6bd8-4b73-96f2-46c7950d210f,False,email of the rat seller,1472540179,881,osint - german speakers targeted by spam leading to ozone rat,none
+519631,threat-actor,wowamen41@gmail.com,57c44374-c6e8-489b-8533-461e950d210f,True,bitcoin miner sent to this address,1472543501,883,bitcoinminer installed by malware,none
+535586,threat-actor,Pawn Storm,57f1f444-6d24-48ee-9246-6a21bce2ab96,False,not available,1475474500,929,osint - sofacyâ€™s â€˜komplexâ€™ os x trojan by palo alto networks,none
+535589,threat-actor,Fancy Bear,57f1f444-9f18-4465-a66f-6a21bce2ab96,False,not available,1475474500,929,osint - sofacyâ€™s â€˜komplexâ€™ os x trojan by palo alto networks,none
+535591,threat-actor,Sednit,57f1f444-7e9c-49ad-bed1-6a21bce2ab96,False,not available,1475474500,929,osint - sofacyâ€™s â€˜komplexâ€™ os x trojan by palo alto networks,none
+581645,threat-actor,Mirai,58622d2f-25f8-426e-9c5a-3566bce2ab96,False,not available,1482829103,992,osint - now mirai has dga feature built in,none
+594576,text,MN600-D8102F401003102110C5114F1F18-0E8C,58806c57-ddb0-4a50-851d-454c950d210f,False,"both the 2010 and 2012 versions share the infamous mn600-d8102f401003102110c5114f1f18-0e8c mailbee license key, which was either purchased by giulio occhionero, or purchased using his name.",1484811351,1021,osint - uncovering the inner workings of eyepyramid,none
+601536,threat-actor,Xerx3s,58a4ab47-c86c-44e3-bdf2-46ac02de0b81,False,the administrator of abusewith[dot]us is a hacker who uses the nickname â€œxerx3s.â€,1487188262,1051,osint - who ran leakedsource.com?,"admiralty-scale:information-credibility=""3"""
+601538,text,leakedsourceonline@gmail.com,58a4ab85-f5b0-4630-b821-4e8202de0b81,False,i sought an interview by reaching out to the email listed on the site (leakedsourceonline@gmail.com).,1487187734,1051,osint - who ran leakedsource.com?,none
+601546,threat-actor,Jeremy Wade,58a4ac13-8644-42ea-af6a-4ccb02de0b81,False,"this is in reference to a pseudonym xerx3s frequently used, â€œjeremy wade.â€",1487188278,1051,osint - who ran leakedsource.com?,"admiralty-scale:information-credibility=""3"""
+601549,text,imjeremywade@gmail.com,58a4ac28-523c-4d4e-bc45-47c402de0b81,False,not available,1487187734,1051,osint - who ran leakedsource.com?,none
+601564,text,+12313430295,58a4ae60-4610-45b8-b00c-403c02de0b81,False,"the gmail account xdavros@gmail.com was used to register at least four domain names almost six years ago in 2011. two of those domains â€” daily-streaming.com and tiny-chats.com â€” were originally registered to a â€œnick davrosâ€ at 3757 dunes parkway, muskegon, mich. the other two were registered to a nick or alex davros at 868 w. hile rd., muskegon, mich. all four domain registration records included the phone number +12313430295.",1487187734,1051,osint - who ran leakedsource.com?,none

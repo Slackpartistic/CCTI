@@ -1652,7 +1652,7 @@
       "industries": [],
       "threat_actors": [],
       "attack_techniques": [
-        "T1189"
+        "T1566"
       ],
       "severity": "low",
       "summary": "Techniques: watering hole"
