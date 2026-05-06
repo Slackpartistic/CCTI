@@ -16,6 +16,6 @@
   },
   "risk_profile": {
     "critical_assets": ["SCADA Systems", "Transmission Grid Data"],
-    "threat_landscape": ["T1078 - Valid Accounts", "APT33"]
+    "threat_landscape": ["T1078 - Valid Accounts", "APT33", "Turla", "APT28", "Sofacy", "ransomware", "phishing"]
   }
 }
