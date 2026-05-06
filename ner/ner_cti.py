@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import spacy
@@ -28,10 +29,12 @@ attack_terms = [
 ]
 
 matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
+term_lookup = {}
 
 def add_patterns(label, terms):
     patterns = [nlp.make_doc(term) for term in terms]
     matcher.add(label, patterns)
+    term_lookup[label] = {term.lower(): term for term in terms}
 
 add_patterns("THREAT_ACTOR", threat_actor_terms)
 add_patterns("MALWARE", malware_terms)
@@ -40,28 +43,227 @@ add_patterns("INDUSTRY", industry_terms)
 add_patterns("ATTACK_TECHNIQUE", attack_terms)
 
 cve_pattern = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
+mitre_pattern = re.compile(r"\bT\d{4}(?:\.\d{3})?\b", re.IGNORECASE)
+url_pattern = re.compile(r"\bhttps?://[^\s|,;\"']+", re.IGNORECASE)
+domain_pattern = re.compile(
+    r"\b(?![\w.-]*@)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}\b",
+    re.IGNORECASE,
+)
+ip_pattern = re.compile(
+    r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b"
+)
+email_pattern = re.compile(r"\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b", re.IGNORECASE)
+md5_pattern = re.compile(r"\b[a-f0-9]{32}\b", re.IGNORECASE)
+sha1_pattern = re.compile(r"\b[a-f0-9]{40}\b", re.IGNORECASE)
+sha256_pattern = re.compile(r"\b[a-f0-9]{64}\b", re.IGNORECASE)
 
-with open("ner/cti_ner_input.json", "r", encoding="utf-8") as f:
+LLM_PROMPT = """You are a cybersecurity threat intelligence NER assistant.
+Extract only entities that are explicitly present in the text. Return JSON only.
+
+Schema:
+{{
+  "technologies": [],
+  "industries": [],
+  "threat_actors": [],
+  "malware": [],
+  "tools": [],
+  "attack_techniques": [],
+  "mitre_techniques": [],
+  "vulnerabilities": [],
+  "severity": "unknown",
+  "summary": ""
+}}
+
+Text:
+{text}
+"""
+
+
+parser = argparse.ArgumentParser(description="Run CTI NER with optional LLM enrichment.")
+parser.add_argument("--input", default="ner/cti_ner_input.json", help="NER input JSON path.")
+parser.add_argument("--output", default="ner/ner_results_v3.json", help="NER output JSON path.")
+parser.add_argument("--use-llm", action="store_true", help="Enable Ollama/DeepSeek enrichment.")
+parser.add_argument("--llm-model", default="deepseek-r1:14b", help="Ollama model name.")
+parser.add_argument("--llm-limit", type=int, default=25, help="Maximum records to enrich with LLM.")
+parser.add_argument("--llm-all", action="store_true", help="Send every record to the LLM until --llm-limit.")
+args = parser.parse_args()
+
+
+def add_unique(items, value):
+    value = value.strip()
+    if not value:
+        return False
+    existing = {item.lower() for item in items}
+    if value.lower() not in existing:
+        items.append(value)
+        return True
+    return False
+
+
+def add_many_unique(items, values):
+    for value in values:
+        add_unique(items, value)
+
+
+def add_detail(details, bucket, text, source, confidence):
+    text = text.strip()
+    if not text:
+        return
+    existing = {(d["text"].lower(), d["bucket"]) for d in details}
+    key = (text.lower(), bucket)
+    if key in existing:
+        return
+    details.append({
+        "text": text,
+        "bucket": bucket,
+        "source": source,
+        "confidence": confidence
+    })
+
+
+def add_entity(entities, bucket, text, source, confidence):
+    if add_unique(entities[bucket], text):
+        add_detail(entities["entity_details"], bucket, text, source, confidence)
+
+
+def add_ioc(entities, ioc_bucket, text, source="regex_ioc", confidence=0.95):
+    if add_unique(entities["iocs"][ioc_bucket], text):
+        add_detail(entities["entity_details"], f"iocs.{ioc_bucket}", text, source, confidence)
+
+
+def add_hash(entities, hash_type, text):
+    if add_unique(entities["iocs"]["hashes"][hash_type], text):
+        add_detail(entities["entity_details"], f"iocs.hashes.{hash_type}", text, "regex_hash", 0.98)
+
+
+def strip_llm_json(raw):
+    raw = raw.strip()
+    if "<think>" in raw and "</think>" in raw:
+        raw = raw.split("</think>", 1)[-1].strip()
+    if "```" in raw:
+        for part in raw.split("```"):
+            part = part.strip().removeprefix("json").strip()
+            if part.startswith("{"):
+                raw = part
+                break
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        raw = raw[start:end + 1]
+    return raw
+
+
+def run_llm_ner(text, model):
+    try:
+        import ollama
+        response = ollama.chat(
+            model=model,
+            messages=[{"role": "user", "content": LLM_PROMPT.format(text=text)}],
+        )
+        raw = response["message"]["content"]
+        return json.loads(strip_llm_json(raw))
+    except Exception as exc:
+        return {"_llm_error": str(exc)}
+
+
+def should_enrich_with_llm(entities, attr_type):
+    if args.llm_all:
+        return True
+    semantic_signal = any([
+        entities["threat_actors"],
+        entities["malware"],
+        entities["tools"],
+        entities["industries"],
+        entities["attack_techniques"],
+        entities["vulnerabilities"],
+    ])
+    # LLM is most useful on descriptive text. It is usually wasteful for pure hashes.
+    descriptive_types = {
+        "text", "comment", "campaign-id", "campaign-name", "malware-sample",
+        "snort", "sigma", "stix2-pattern", "target-external", "target-location",
+        "target-machine", "target-org", "target-user", "vulnerability", "yara",
+    }
+    return attr_type in descriptive_types and not semantic_signal
+
+
+def merge_llm_entities(entities, llm_result):
+    if not isinstance(llm_result, dict) or llm_result.get("_llm_error"):
+        if isinstance(llm_result, dict) and llm_result.get("_llm_error"):
+            entities.setdefault("llm_errors", []).append(llm_result["_llm_error"])
+        return
+
+    for bucket in [
+        "technologies", "industries", "threat_actors", "malware", "tools",
+        "attack_techniques", "mitre_techniques", "vulnerabilities",
+    ]:
+        values = llm_result.get(bucket, [])
+        if not isinstance(values, list):
+            continue
+        for value in values:
+            text = str(value).strip()
+            if len(text) < 2:
+                continue
+            add_entity(entities, bucket, text, "llm", 0.70)
+            if bucket in {"malware", "tools"}:
+                add_entity(entities, "technologies", text, "llm", 0.65)
+            if bucket == "mitre_techniques":
+                add_entity(entities, "attack_techniques", text, "llm", 0.70)
+
+    severity = str(llm_result.get("severity", "")).lower()
+    if severity in {"low", "medium", "high", "critical"}:
+        entities["llm_severity"] = severity
+
+    summary = str(llm_result.get("summary", "")).strip()
+    if summary:
+        entities["llm_summary"] = summary
+
+
+with open(args.input, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 results = []
+llm_used = 0
 
 allowed_spacy_labels = {"ORG", "PRODUCT"}
 
 for item in data:
     text = item["raw_text"]
+    attr_type = item.get("type", "").strip().lower()
+    indicator = item.get("indicator", "").strip()
+    category = item.get("category", "").strip()
     doc = nlp(text)
 
     seen = set()
 
     structured_entities = {
         "technologies": [],
+        "malware": [],
+        "tools": [],
         "industries": [],
         "threat_actors": [],
         "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+            "ips": [],
+            "domains": [],
+            "urls": [],
+            "emails": [],
+            "hashes": {
+                "md5": [],
+                "sha1": [],
+                "sha256": []
+            }
+        },
+        "entity_details": [],
         "severity": "unknown",
         "summary": ""
     }
+
+    if attr_type == "threat-actor":
+        add_entity(structured_entities, "threat_actors", indicator, "misp_type", 0.95)
+    elif attr_type == "vulnerability":
+        add_entity(structured_entities, "vulnerabilities", indicator, "misp_type", 0.95)
 
     # 1. spaCy generic entities
     for ent in doc.ents:
@@ -85,14 +287,14 @@ for item in data:
         seen.add(key)
 
         if ent.label_ == "ORG":
-            if text_clean in threat_actor_terms and text_clean not in structured_entities["threat_actors"]:
-                structured_entities["threat_actors"].append(text_clean)
+            if text_clean in threat_actor_terms:
+                add_entity(structured_entities, "threat_actors", text_clean, "spacy_org_dictionary", 0.75)
 
     # 2. custom CTI patterns
     for match_id, start, end in matcher(doc):
         label = nlp.vocab.strings[match_id]
         span = doc[start:end]
-        text_clean = span.text.strip()
+        text_clean = term_lookup.get(label, {}).get(span.text.strip().lower(), span.text.strip())
 
         key = (text_clean, label)
         if key in seen:
@@ -100,25 +302,79 @@ for item in data:
         seen.add(key)
 
         if label == "THREAT_ACTOR":
-            structured_entities["threat_actors"].append(text_clean)
-        elif label in {"MALWARE", "TOOL"}:
-            structured_entities["technologies"].append(text_clean)
+            add_entity(structured_entities, "threat_actors", text_clean, "dictionary", 0.90)
+        elif label == "MALWARE":
+            add_entity(structured_entities, "malware", text_clean, "dictionary", 0.90)
+            add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.85)
+        elif label == "TOOL":
+            add_entity(structured_entities, "tools", text_clean, "dictionary", 0.90)
+            add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.85)
         elif label == "INDUSTRY":
-            structured_entities["industries"].append(text_clean)
+            add_entity(structured_entities, "industries", text_clean, "dictionary", 0.90)
         elif label == "ATTACK_TECHNIQUE":
-            structured_entities["attack_techniques"].append(text_clean)
+            add_entity(structured_entities, "attack_techniques", text_clean, "dictionary", 0.85)
 
-    # 3. CVE extraction
+    # 3. Regex extraction for structured CTI entities
     for cve in cve_pattern.findall(text):
-        if cve not in structured_entities["attack_techniques"]:
-            structured_entities["attack_techniques"].append(cve)
+        cve = cve.upper()
+        add_entity(structured_entities, "vulnerabilities", cve, "regex_cve", 0.98)
+
+    for technique in mitre_pattern.findall(text):
+        technique = technique.upper()
+        add_entity(structured_entities, "mitre_techniques", technique, "regex_mitre", 0.98)
+        add_entity(structured_entities, "attack_techniques", technique, "regex_mitre", 0.98)
+
+    urls = url_pattern.findall(text)
+    emails = email_pattern.findall(text)
+    for url in urls:
+        add_ioc(structured_entities, "urls", url)
+    for email in emails:
+        add_ioc(structured_entities, "emails", email)
+    for ip in ip_pattern.findall(text):
+        add_ioc(structured_entities, "ips", ip)
+
+    hash_text = text
+    for noisy_token in urls + emails:
+        hash_text = hash_text.replace(noisy_token, " ")
+    for value in md5_pattern.findall(hash_text):
+        add_hash(structured_entities, "md5", value)
+    for value in sha1_pattern.findall(hash_text):
+        add_hash(structured_entities, "sha1", value)
+    for value in sha256_pattern.findall(hash_text):
+        add_hash(structured_entities, "sha256", value)
+
+    # Domains are useful, but avoid duplicating domains already inside URLs/emails.
+    url_domains = set()
+    for url in structured_entities["iocs"]["urls"]:
+        url_domains.update(domain_pattern.findall(url))
+    email_domains = {email.rsplit("@", 1)[-1].lower() for email in structured_entities["iocs"]["emails"]}
+    for domain in domain_pattern.findall(text):
+        if domain.lower() in url_domains or domain.lower() in email_domains:
+            continue
+        add_ioc(structured_entities, "domains", domain, "regex_domain", 0.85)
+
+    if args.use_llm and llm_used < args.llm_limit and should_enrich_with_llm(structured_entities, attr_type):
+        llm_used += 1
+        llm_result = run_llm_ner(text, args.llm_model)
+        merge_llm_entities(structured_entities, llm_result)
 
     # 4. deduplicate
-    for k in ["technologies", "industries", "threat_actors", "attack_techniques"]:
+    for k in [
+        "technologies",
+        "malware",
+        "tools",
+        "industries",
+        "threat_actors",
+        "attack_techniques",
+        "mitre_techniques",
+        "vulnerabilities"
+    ]:
         structured_entities[k] = list(dict.fromkeys(structured_entities[k]))
 
     # 5. rule-based severity
-    if structured_entities["threat_actors"] and structured_entities["attack_techniques"]:
+    if structured_entities.get("llm_severity") in {"critical", "high"}:
+        structured_entities["severity"] = structured_entities["llm_severity"]
+    elif structured_entities["threat_actors"] and structured_entities["attack_techniques"]:
         structured_entities["severity"] = "high"
     elif structured_entities["threat_actors"] or structured_entities["technologies"]:
         structured_entities["severity"] = "medium"
@@ -129,10 +385,16 @@ for item in data:
     summary_parts = []
     if structured_entities["threat_actors"]:
         summary_parts.append(f"Threat actors: {', '.join(structured_entities['threat_actors'])}")
+    if structured_entities["malware"]:
+        summary_parts.append(f"Malware: {', '.join(structured_entities['malware'])}")
+    if structured_entities["tools"]:
+        summary_parts.append(f"Tools: {', '.join(structured_entities['tools'])}")
     if structured_entities["technologies"]:
-        summary_parts.append(f"Technologies/Malware: {', '.join(structured_entities['technologies'])}")
+        summary_parts.append(f"Technologies: {', '.join(structured_entities['technologies'])}")
     if structured_entities["attack_techniques"]:
         summary_parts.append(f"Techniques: {', '.join(structured_entities['attack_techniques'])}")
+    if structured_entities["vulnerabilities"]:
+        summary_parts.append(f"Vulnerabilities: {', '.join(structured_entities['vulnerabilities'])}")
     if structured_entities["industries"]:
         summary_parts.append(f"Industries: {', '.join(structured_entities['industries'])}")
 
@@ -141,13 +403,18 @@ for item in data:
     results.append({
         "event_id": item["event_id"],
         "attr_id": item.get("attr_id", ""),
+        "category": category,
+        "type": attr_type,
+        "indicator": indicator,
         "title": text,
         "raw_text": text,
         "entities": structured_entities
     })
 
-with open("ner/ner_results_v3.json", "w", encoding="utf-8") as f:
+with open(args.output, "w", encoding="utf-8") as f:
     json.dump(results, f, indent=2, ensure_ascii=False)
 
 print("NER finished!")
-print("Saved to ner/ner_results_v3.json")
+print(f"Saved to {args.output}")
+if args.use_llm:
+    print(f"LLM enrichment used on {llm_used} record(s).")

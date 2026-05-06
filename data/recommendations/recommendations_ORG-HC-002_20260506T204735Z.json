@@ -1,0 +1,720 @@
+{
+  "generated_at": "2026-05-06T20:47:35.053494+00:00",
+  "org_id": "ORG-HC-002",
+  "industry": "Healthcare",
+  "total_recommendations": 20,
+  "recommendations": [
+    {
+      "rank": 1,
+      "score": 75.5,
+      "cosine_sim": 0.0292,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 2,
+      "score": 74.318,
+      "cosine_sim": 0.0193,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "87",
+      "title": "Threat Spotlight: GozNym",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "GozNym"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "credential theft",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "GozNym is a banking Trojan linked to Eastern European cybercriminal groups targeting financial institutions globally."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 3,
+      "score": 74.176,
+      "cosine_sim": 0.0181,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "95",
+      "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+      "entities": {
+        "technologies": [
+          "GitHub"
+        ],
+        "industries": [
+          "Banking",
+          "Finance",
+          "Stock Exchange"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "TeleBots are part of a disruptive attack campaign targeting financial institutions with ransomware through phishing."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 4,
+      "score": 73.461,
+      "cosine_sim": 0.0122,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "171",
+      "title": "The Norsk Hydro ransomware attack: An in-depth look",
+      "entities": {
+        "technologies": [
+          "tgytutrc7290.exe",
+          "yxugwjud6698.exe",
+          "LockerGoga.exe"
+        ],
+        "industries": [
+          "aluminum"
+        ],
+        "threat_actors": [
+          "LockerGoga"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The Norsk Hydro ransomware attack involved LockerGoga targeting critical manufacturing infrastructure."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 5,
+      "score": 66.088,
+      "cosine_sim": 0.2109,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.45,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "6",
+      "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare since 2012 by Symantec",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "aerospace",
+          "healthcare"
+        ],
+        "threat_actors": [
+          "Black Vine"
+        ],
+        "attack_techniques": [],
+        "severity": "medium",
+        "summary": "The Black Vine cyberespionage group has targeted aerospace and healthcare industries since 2012 using OSINT methods."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "BLACK VINE",
+          "cti_technique": "BLACK VINE",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 6,
+      "score": 61.685,
+      "cosine_sim": 0.0169,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "35",
+      "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+      "entities": {
+        "technologies": [
+          "MS Word",
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Dridex"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malicious macro",
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "Dridex actors are using malicious MS Word macros to distribute Locky ransomware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 61.547,
+      "cosine_sim": 0.0155,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "195",
+      "title": "C2 With It All: From Ransomware To Carding",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Mimikatz"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "carding",
+          "phishing",
+          "credential dumping (mimikatz)"
+        ],
+        "severity": "medium",
+        "summary": "The threat intelligence text discusses a comprehensive cyber threat campaign involving ransomware, carding activities, and the use of various malicious tools including Mimikatz for credential dumping."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 54.174,
+      "cosine_sim": 0.0772,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "185",
+      "title": "TeslaCrypt (2016-03-08)",
+      "entities": {
+        "technologies": [
+          "JavaScript",
+          "exe"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "TeslaCrypt ransomware activity detected with associated phishing techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 48.131,
+      "cosine_sim": 0.1011,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "97",
+      "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy by storm",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "government",
+          "healthcare"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "A cyberespionage operation using malware targeted high-profile entities in Italy."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 10,
+      "score": 47.615,
+      "cosine_sim": 0.0968,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "91",
+      "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+      "entities": {
+        "technologies": [],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "T1486"
+        ],
+        "severity": "high",
+        "summary": "Ransoc Desktop Locking Ransomware targets local files and social media profiles, encrypting them for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 41.849,
+      "cosine_sim": 0.0487,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "127",
+      "title": "Update on Pawn Storm: New Targets and Politically Motivated Campaigns",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "healthcare",
+          "government",
+          "defense",
+          "education"
+        ],
+        "threat_actors": [
+          "Pawn Storm",
+          "APT29"
+        ],
+        "attack_techniques": [
+          "spear-phishing emails",
+          "credential theft",
+          "persistence"
+        ],
+        "severity": "high",
+        "summary": " politically motivated cyber campaign by APT29 targeting healthcare, government, defense, and education sectors with spear-phishing and credential theft techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 12,
+      "score": 39.945,
+      "cosine_sim": 0.0329,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "39",
+      "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+      "entities": {
+        "technologies": [
+          "Ransomware",
+          "Dridex"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Locky ransomware is distributed using a method similar to Dridex, posing as malicious emails or links."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 13,
+      "score": 39.214,
+      "cosine_sim": 0.0268,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "112",
+      "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+      "entities": {
+        "technologies": [
+          "Microsoft"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "Multiple groups have been exploiting the ETERNALBLUE vulnerability in Windows weeks before the WannaCry attack, highlighting potential widespread risks."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 14,
+      "score": 38.741,
+      "cosine_sim": 0.0228,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "135",
+      "title": "Free Ransomware Available on Dark Web",
+      "entities": {
+        "technologies": [
+          "ransomware",
+          "Dark Web",
+          "VirusTotal",
+          "Mcafee"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "Free ransomware is available on the dark web, potentially increasing attack activity."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 15,
+      "score": 38.398,
+      "cosine_sim": 0.02,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "101",
+      "title": "Several polish banks hacked, information stolen by unknown attackers",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "hacking",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "Several Polish banks were hacked by unknown attackers, resulting in stolen information."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 38.279,
+      "cosine_sim": 0.019,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "111",
+      "title": "WannaCry: Ransomware attacks show strong links to Lazarus group",
+      "entities": {
+        "technologies": [],
+        "industries": [],
+        "threat_actors": [
+          "Lazarus Group"
+        ],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "WannaCry ransomware attacks are strongly linked to the Lazarus group."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 17,
+      "score": 38.182,
+      "cosine_sim": 0.0182,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "100",
+      "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Large-scale phishing campaign targeting Egyptian civil society organizations."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 37.919,
+      "cosine_sim": 0.016,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "57",
+      "title": "PETYA Crypto-ransomware Overwrites MBR to Lock Users Out of Their Computers",
+      "entities": {
+        "technologies": [
+          "master boot record"
+        ],
+        "industries": [
+          "general users"
+        ],
+        "threat_actors": [
+          "Petya crypto-ransomware"
+        ],
+        "attack_techniques": [
+          "mbr overwrite",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The Petya crypto-ransomware attack involves overwriting the master boot record to lock users out of their computers and demands payment for decryption."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 37.543,
+      "cosine_sim": 0.0129,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "59",
+      "title": "SAMSAM: THE DOCTOR WILL SEE YOU, AFTER HE PAYS THE RANSOM",
+      "entities": {
+        "technologies": [
+          "samsam.exe"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "SAMSAM"
+        ],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The SAMSAM ransomware targets individuals, demanding payment for decryption."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 37.425,
+      "cosine_sim": 0.0119,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "76",
+      "title": "The Kelihos & Severa; the \"All Out\" version",
+      "entities": {
+        "technologies": [],
+        "industries": [],
+        "threat_actors": [
+          "Kelihos"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malware"
+        ],
+        "severity": "high",
+        "summary": "The Kelihos botnet is used in large-scale phishing and malware distribution campaigns."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    }
+  ]
+}

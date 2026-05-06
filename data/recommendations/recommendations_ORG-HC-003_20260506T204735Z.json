@@ -1,0 +1,746 @@
+{
+  "generated_at": "2026-05-06T20:47:35.102992+00:00",
+  "org_id": "ORG-HC-003",
+  "industry": "Healthcare",
+  "total_recommendations": 20,
+  "recommendations": [
+    {
+      "rank": 1,
+      "score": 93.496,
+      "cosine_sim": 0.0291,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.75,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "51",
+      "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+      "entities": {
+        "technologies": [
+          "Java",
+          "Microsoft Office",
+          "Windows",
+          "OSX",
+          "Linux",
+          "mobile iOS"
+        ],
+        "industries": [
+          "government",
+          "defense organizations",
+          "Eastern European governments"
+        ],
+        "threat_actors": [
+          "Sofacy",
+          "APT28",
+          "Sednit"
+        ],
+        "attack_techniques": [
+          "zero-day exploits",
+          "spear-phishing attacks",
+          "watering-hole attacks",
+          "malware"
+        ],
+        "severity": "high",
+        "summary": "Sofacy, also known as APT28 and Sednit, uses Fysbis Linux backdoor malware to target government and defense sectors with various cyber espionage tactics."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "APT28",
+          "cti_technique": "APT28",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 2,
+      "score": 76.779,
+      "cosine_sim": 0.0398,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 3,
+      "score": 75.165,
+      "cosine_sim": 0.0264,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "87",
+      "title": "Threat Spotlight: GozNym",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "GozNym"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "credential theft",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "GozNym is a banking Trojan linked to Eastern European cybercriminal groups targeting financial institutions globally."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 4,
+      "score": 74.971,
+      "cosine_sim": 0.0248,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "95",
+      "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+      "entities": {
+        "technologies": [
+          "GitHub"
+        ],
+        "industries": [
+          "Banking",
+          "Finance",
+          "Stock Exchange"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "TeleBots are part of a disruptive attack campaign targeting financial institutions with ransomware through phishing."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 5,
+      "score": 74.946,
+      "cosine_sim": 0.0868,
+      "cpe_boost": 0.25,
+      "mitre_bonus": 0.6,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "185",
+      "title": "TeslaCrypt (2016-03-08)",
+      "entities": {
+        "technologies": [
+          "JavaScript",
+          "exe"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "TeslaCrypt ransomware activity detected with associated phishing techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 6,
+      "score": 73.995,
+      "cosine_sim": 0.0166,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "171",
+      "title": "The Norsk Hydro ransomware attack: An in-depth look",
+      "entities": {
+        "technologies": [
+          "tgytutrc7290.exe",
+          "yxugwjud6698.exe",
+          "LockerGoga.exe"
+        ],
+        "industries": [
+          "aluminum"
+        ],
+        "threat_actors": [
+          "LockerGoga"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The Norsk Hydro ransomware attack involved LockerGoga targeting critical manufacturing infrastructure."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 68.55,
+      "cosine_sim": 0.0713,
+      "cpe_boost": 0.2,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "112",
+      "title": "Multiple Groups Have Been Exploiting ETERNALBLUE Weeks Before WannaCry",
+      "entities": {
+        "technologies": [
+          "Microsoft"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "Multiple groups have been exploiting the ETERNALBLUE vulnerability in Windows weeks before the WannaCry attack, highlighting potential widespread risks."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 65.991,
+      "cosine_sim": 0.2099,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.45,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "6",
+      "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare since 2012 by Symantec",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "aerospace",
+          "healthcare"
+        ],
+        "threat_actors": [
+          "Black Vine"
+        ],
+        "attack_techniques": [],
+        "severity": "medium",
+        "summary": "The Black Vine cyberespionage group has targeted aerospace and healthcare industries since 2012 using OSINT methods."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "BLACK VINE",
+          "cti_technique": "BLACK VINE",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 62.301,
+      "cosine_sim": 0.023,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "35",
+      "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+      "entities": {
+        "technologies": [
+          "MS Word",
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Dridex"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malicious macro",
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "Dridex actors are using malicious MS Word macros to distribute Locky ransomware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 10,
+      "score": 62.112,
+      "cosine_sim": 0.0211,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.6,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "195",
+      "title": "C2 With It All: From Ransomware To Carding",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Mimikatz"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "carding",
+          "phishing",
+          "credential dumping (mimikatz)"
+        ],
+        "severity": "medium",
+        "summary": "The threat intelligence text discusses a comprehensive cyber threat campaign involving ransomware, carding activities, and the use of various malicious tools including Mimikatz for credential dumping."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 56.52,
+      "cosine_sim": 0.0152,
+      "cpe_boost": 0.25,
+      "mitre_bonus": 0.3,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "71",
+      "title": "Phishing mail impersonating KPN",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "PDF",
+          "EXE"
+        ],
+        "industries": [
+          "Telecommunications"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "medium",
+        "summary": "Phishing email impersonating KPN distributing a malicious exe file."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 12,
+      "score": 49.412,
+      "cosine_sim": 0.0441,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.45,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "8",
+      "title": "APT28 Under the Scope - A Journey into Exfiltrating Intelligence and Government Information",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [
+          "APT28"
+        ],
+        "attack_techniques": [
+          "T1059"
+        ],
+        "severity": "medium",
+        "summary": "APT28 is targeting government information through sophisticated attack techniques involving Windows registry keys."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "APT28",
+          "cti_technique": "APT28",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 13,
+      "score": 49.249,
+      "cosine_sim": 0.1104,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "97",
+      "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy by storm",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "government",
+          "healthcare"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "A cyberespionage operation using malware targeted high-profile entities in Italy."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 14,
+      "score": 47.562,
+      "cosine_sim": 0.0963,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "91",
+      "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
+      "entities": {
+        "technologies": [],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "T1486"
+        ],
+        "severity": "high",
+        "summary": "Ransoc Desktop Locking Ransomware targets local files and social media profiles, encrypting them for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 15,
+      "score": 42.388,
+      "cosine_sim": 0.0532,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "127",
+      "title": "Update on Pawn Storm: New Targets and Politically Motivated Campaigns",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "healthcare",
+          "government",
+          "defense",
+          "education"
+        ],
+        "threat_actors": [
+          "Pawn Storm",
+          "APT29"
+        ],
+        "attack_techniques": [
+          "spear-phishing emails",
+          "credential theft",
+          "persistence"
+        ],
+        "severity": "high",
+        "summary": " politically motivated cyber campaign by APT29 targeting healthcare, government, defense, and education sectors with spear-phishing and credential theft techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 42.376,
+      "cosine_sim": 0.0531,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "162",
+      "title": "Hide and Script: Inserted Malicious URLs within Office Documentsâ€™ Embedded Videos",
+      "entities": {
+        "technologies": [
+          "Microsoft Office"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "Attackers are embedding malicious URLs within Office documents' embedded videos to distribute malware through phishing."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 17,
+      "score": 41.387,
+      "cosine_sim": 0.0449,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "39",
+      "title": "Locky: New Ransomware Mimics Dridex-Style Distribution",
+      "entities": {
+        "technologies": [
+          "Ransomware",
+          "Dridex"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Locky ransomware is distributed using a method similar to Dridex, posing as malicious emails or links."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 41.182,
+      "cosine_sim": 0.0432,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "136",
+      "title": "Sofacy Attacks Multiple Government Entities",
+      "entities": {
+        "technologies": [
+          "Microsoft Office"
+        ],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [
+          "Sofacy"
+        ],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Sofacy targeted multiple government entities using malicious Excel files distributed via phishing attacks."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 40.883,
+      "cosine_sim": 0.0407,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "129",
+      "title": "Microsoft Office Vulnerabilities Used to Distribute Zyklon Malware in Recent Campaign",
+      "entities": {
+        "technologies": [
+          "Microsoft Office"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Zyklon"
+        ],
+        "attack_techniques": [
+          "exploit",
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Microsoft Office vulnerabilities have been exploited to distribute Zyklon malware in recent campaigns."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 40.343,
+      "cosine_sim": 0.0362,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.3,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "100",
+      "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Large-scale phishing campaign targeting Egyptian civil society organizations."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    }
+  ]
+}
