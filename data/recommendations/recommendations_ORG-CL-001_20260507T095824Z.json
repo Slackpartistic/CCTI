@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-05-06T20:47:35.029420+00:00",
+  "generated_at": "2026-05-07T09:58:24.897602+00:00",
   "org_id": "ORG-CL-001",
   "industry": "Other",
   "total_recommendations": 20,
   "recommendations": [
     {
       "rank": 1,
-      "score": 94.856,
-      "cosine_sim": 0.0405,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.6,
+      "score": 69.054,
+      "cosine_sim": 0.0505,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "87",
@@ -48,10 +48,10 @@
     },
     {
       "rank": 2,
-      "score": 80.602,
-      "cosine_sim": 0.1075,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.75,
+      "score": 60.026,
+      "cosine_sim": 0.1203,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.525,
       "severity": "low",
       "severity_multiplier": 0.8,
       "event_id": "107",
@@ -86,10 +86,10 @@
     },
     {
       "rank": 3,
-      "score": 78.53,
-      "cosine_sim": 0.0353,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.6,
+      "score": 56.992,
+      "cosine_sim": 0.0449,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "35",
@@ -127,10 +127,49 @@
     },
     {
       "rank": 4,
-      "score": 78.239,
-      "cosine_sim": 0.0324,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.6,
+      "score": 56.975,
+      "cosine_sim": 0.0548,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 5,
+      "score": 56.582,
+      "cosine_sim": 0.0408,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "195",
@@ -166,50 +205,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 5,
-      "score": 77.311,
-      "cosine_sim": 0.0443,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "37",
-      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
-      "entities": {
-        "technologies": [
-          "Android"
-        ],
-        "industries": [
-          "finance"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing",
-          "ransomware"
-        ],
-        "severity": "high",
-        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1486",
-          "cti_technique": "T1486",
-          "match_type": "technique"
-        },
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 6,
-      "score": 75.302,
-      "cosine_sim": 0.0275,
+      "score": 54.577,
+      "cosine_sim": 0.0348,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "95",
@@ -247,10 +247,10 @@
     },
     {
       "rank": 7,
-      "score": 74.217,
-      "cosine_sim": 0.0185,
+      "score": 53.213,
+      "cosine_sim": 0.0234,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "171",
@@ -290,10 +290,98 @@
     },
     {
       "rank": 8,
-      "score": 58.428,
-      "cosine_sim": 0.0369,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "score": 44.197,
+      "cosine_sim": 0.022,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "1118",
+      "title": "Category: External analysis | Type: text | Indicator: According to numerous open-source reports, a widespread ransomware campaign is affecting various organizations with reports of tens of thousands of infections in as many as 74 countries, including the United States, United Kingdom, Spain, Russia, Taiwan, France, and Japan. The software can run in as many as 27 different languages.\n\nThe latest version of this ransomware variant, known as WannaCry, WCry, or Wanna Decryptor, was discovered the morning of May 12, 2017, by an independent security researcher and has spread rapidly over several hours, with initial reports beginning around 4:00 AM EDT, May 12, 2017. Open-source reporting indicates a requested ransom of .1781 bitcoins, roughly $300 U.S.\n\n\n\nThis Alert is the result of efforts between the Department of Homeland Security (DHS) National Cybersecurity and Communications Integration Center (NCCIC) and the Federal Bureau of Investigation (FBI) to highlight known cyber threats. DHS and the FBI continue to pursue related information of threats to federal, state, and local government systems and as such, further releases of technical information may be forthcoming.\n\nDescription\n\nInitial reports indicate the hacker or hacking group behind the WannaCry campaign is gaining access to enterprise servers either through Remote Desktop Protocol (RDP) compromise or through the exploitation of a critical Windows SMB vulnerability. Microsoft released a security update for the MS17-010 (link is external) vulnerability on March 14, 2017. According to open sources, one possible infection vector is via phishing emails. | Context: OSINT - Alert (TA17-132A) Indicators Associated With WannaCry Ransomware | Tags: osint:source-type=\"technical-report\", admiralty-scale:source-reliability=\"b\"",
+      "entities": {
+        "technologies": [
+          "WannaCry"
+        ],
+        "malware": [
+          "WannaCry"
+        ],
+        "tools": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "T1486",
+          "T1566"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "malware",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "technologies",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "government",
+            "bucket": "industries",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "medium",
+        "summary": "Malware: WannaCry; Technologies: WannaCry; Techniques: ransomware, phishing; Industries: government"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 43.481,
+      "cosine_sim": 0.0473,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "97",
@@ -324,11 +412,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 9,
-      "score": 57.547,
-      "cosine_sim": 0.0296,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 10,
+      "score": 42.446,
+      "cosine_sim": 0.0387,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "79",
@@ -360,11 +448,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 10,
-      "score": 57.435,
-      "cosine_sim": 0.0286,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 11,
+      "score": 42.224,
+      "cosine_sim": 0.0369,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "198",
@@ -395,124 +483,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 11,
-      "score": 56.467,
-      "cosine_sim": 0.0206,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "81",
-      "title": "Patchwork â€“ Targeted Attack (APT)",
-      "entities": {
-        "technologies": [
-          "Windows",
-          "Microsoft Defender"
-        ],
-        "industries": [
-          "Technology",
-          "Government/Military"
-        ],
-        "threat_actors": [
-          "Patchwork Group"
-        ],
-        "attack_techniques": [
-          "spear-phishing",
-          "T1059"
-        ],
-        "severity": "high",
-        "summary": "Patchwork is an APT campaign targeting specific industries with advanced techniques, including spear-phishing and data deletion."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 12,
-      "score": 56.437,
-      "cosine_sim": 0.0203,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "22",
-      "title": "LOWBOW - FireEye",
-      "entities": {
-        "technologies": [
-          "Windows",
-          "Adobe Flash"
-        ],
-        "industries": [
-          "defense/military"
-        ],
-        "threat_actors": [
-          "APT29 (Kimsuky)"
-        ],
-        "attack_techniques": [
-          "spear-phishing",
-          "credential dumping"
-        ],
-        "severity": "high",
-        "summary": "China-based threat actors targeting defense sector via spear-phishing and malware."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 13,
-      "score": 55.957,
-      "cosine_sim": 0.0163,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "200",
-      "title": "Dridex Malware - Alert (AA19-339A)",
-      "entities": {
-        "technologies": [
-          "Windows"
-        ],
-        "industries": [
-          "Business/Enterprise"
-        ],
-        "threat_actors": [
-          "Dridex malware group",
-          "APT38",
-          "Evil_ghosts"
-        ],
-        "attack_techniques": [
-          "Spear-phishing email campaigns",
-          "Credential dumping (T1003)"
-        ],
-        "severity": "high",
-        "summary": "The Dridex malware targets Windows systems through spear-phishing emails and credential dumping activities, primarily affecting small office and retail environments."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 14,
-      "score": 55.72,
-      "cosine_sim": 0.0965,
+      "score": 42.108,
+      "cosine_sim": 0.1063,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "low",
       "severity_multiplier": 0.8,
       "event_id": "185",
@@ -546,11 +521,161 @@
       "llm_explanation": ""
     },
     {
+      "rank": 13,
+      "score": 41.056,
+      "cosine_sim": 0.0271,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "81",
+      "title": "Patchwork â€“ Targeted Attack (APT)",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Microsoft Defender"
+        ],
+        "industries": [
+          "Technology",
+          "Government/Military"
+        ],
+        "threat_actors": [
+          "Patchwork Group"
+        ],
+        "attack_techniques": [
+          "spear-phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "Patchwork is an APT campaign targeting specific industries with advanced techniques, including spear-phishing and data deletion."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 14,
+      "score": 40.981,
+      "cosine_sim": 0.0265,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "22",
+      "title": "LOWBOW - FireEye",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Adobe Flash"
+        ],
+        "industries": [
+          "defense/military"
+        ],
+        "threat_actors": [
+          "APT29 (Kimsuky)"
+        ],
+        "attack_techniques": [
+          "spear-phishing",
+          "credential dumping"
+        ],
+        "severity": "high",
+        "summary": "China-based threat actors targeting defense sector via spear-phishing and malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
       "rank": 15,
-      "score": 55.428,
-      "cosine_sim": 0.0119,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "score": 40.353,
+      "cosine_sim": 0.0213,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "200",
+      "title": "Dridex Malware - Alert (AA19-339A)",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "Business/Enterprise"
+        ],
+        "threat_actors": [
+          "Dridex malware group",
+          "APT38",
+          "Evil_ghosts"
+        ],
+        "attack_techniques": [
+          "Spear-phishing email campaigns",
+          "Credential dumping (T1003)"
+        ],
+        "severity": "high",
+        "summary": "The Dridex malware targets Windows systems through spear-phishing emails and credential dumping activities, primarily affecting small office and retail environments."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 39.908,
+      "cosine_sim": 0.1226,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "166",
+      "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+      "entities": {
+        "technologies": [
+          "POS systems"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "Operation Comando",
+          "Roma225"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malware distribution"
+        ],
+        "severity": "high",
+        "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 17,
+      "score": 39.669,
+      "cosine_sim": 0.0156,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "51",
@@ -593,79 +718,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 16,
-      "score": 52.142,
-      "cosine_sim": 0.0714,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.45,
-      "severity": "medium",
-      "severity_multiplier": 1.0,
-      "event_id": "191",
-      "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
-      "entities": {
-        "technologies": [],
-        "industries": [
-          "finance"
-        ],
-        "threat_actors": [
-          "FIN7"
-        ],
-        "attack_techniques": [],
-        "severity": "medium",
-        "summary": "The FIN7 threat group is employing new tools and techniques."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "FIN7",
-          "cti_technique": "FIN7",
-          "match_type": "actor"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 17,
-      "score": 49.761,
-      "cosine_sim": 0.1147,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "166",
-      "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
-      "entities": {
-        "technologies": [
-          "POS systems"
-        ],
-        "industries": [
-          "finance"
-        ],
-        "threat_actors": [
-          "Operation Comando",
-          "Roma225"
-        ],
-        "attack_techniques": [
-          "phishing",
-          "malware distribution"
-        ],
-        "severity": "high",
-        "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 18,
-      "score": 49.329,
-      "cosine_sim": 0.1111,
+      "score": 39.035,
+      "cosine_sim": 0.1153,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "170",
@@ -696,65 +753,91 @@
     },
     {
       "rank": 19,
-      "score": 48.946,
-      "cosine_sim": 0.0395,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "score": 38.73,
+      "cosine_sim": 0.0723,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.315,
       "severity": "medium",
       "severity_multiplier": 1.0,
-      "event_id": "96",
-      "title": "Spear Phishing Attack Hits Industrial Companies",
+      "event_id": "191",
+      "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
       "entities": {
-        "technologies": [
-          "Windows"
-        ],
+        "technologies": [],
         "industries": [
-          "Industrial"
+          "finance"
         ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "spear phishing"
+        "threat_actors": [
+          "FIN7"
         ],
+        "attack_techniques": [],
         "severity": "medium",
-        "summary": "Spear phishing campaign targeting industrial companies with malicious files in specific Windows paths."
+        "summary": "The FIN7 threat group is employing new tools and techniques."
       },
       "mitre_matches": [
         {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
         }
       ],
       "llm_explanation": ""
     },
     {
       "rank": 20,
-      "score": 47.873,
-      "cosine_sim": 0.0287,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "medium",
-      "severity_multiplier": 1.0,
-      "event_id": "71",
-      "title": "Phishing mail impersonating KPN",
+      "score": 36.591,
+      "cosine_sim": 0.0374,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "1116",
+      "title": "Category: External analysis | Type: text | Indicator: Today, May 12th 2017, a ransomware variant known as WanaCry is being spread on a massive scale around the world. The initial infection vector appear to be phishing e-mails.\n\nOnce a computer is infected it will attempt to infect other machines on the same network using a recently patched Windows vulnerability. | Context: OSINT - Massive outbreak of ransomware variant infects large amounts of computers around the world | Tags: osint:source-type=\"blog-post\"",
       "entities": {
-        "technologies": [
-          "Windows",
-          "PDF",
-          "EXE"
-        ],
-        "industries": [
-          "Telecommunications"
-        ],
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
         "threat_actors": [],
         "attack_techniques": [
-          "phishing",
-          "T1059"
+          "T1486",
+          "T1566"
         ],
-        "severity": "medium",
-        "summary": "Phishing email impersonating KPN distributing a malicious exe file."
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "low",
+        "summary": "Techniques: ransomware, phishing"
       },
       "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
         {
           "org_technique": "T1566",
           "cti_technique": "T1566",

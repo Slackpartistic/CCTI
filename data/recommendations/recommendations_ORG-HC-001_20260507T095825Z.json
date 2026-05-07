@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-05-06T20:47:35.155124+00:00",
+  "generated_at": "2026-05-07T09:58:25.405765+00:00",
   "org_id": "ORG-HC-001",
   "industry": "Healthcare",
   "total_recommendations": 20,
   "recommendations": [
     {
       "rank": 1,
-      "score": 94.25,
-      "cosine_sim": 0.0354,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.6,
+      "score": 68.338,
+      "cosine_sim": 0.0445,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "87",
@@ -48,10 +48,10 @@
     },
     {
       "rank": 2,
-      "score": 78.09,
-      "cosine_sim": 0.0309,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.6,
+      "score": 56.461,
+      "cosine_sim": 0.0396,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "35",
@@ -89,10 +89,49 @@
     },
     {
       "rank": 3,
-      "score": 77.835,
-      "cosine_sim": 0.0284,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.6,
+      "score": 56.197,
+      "cosine_sim": 0.0483,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 4,
+      "score": 56.099,
+      "cosine_sim": 0.036,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "195",
@@ -128,50 +167,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 4,
-      "score": 76.649,
-      "cosine_sim": 0.0387,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "37",
-      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
-      "entities": {
-        "technologies": [
-          "Android"
-        ],
-        "industries": [
-          "finance"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing",
-          "ransomware"
-        ],
-        "severity": "high",
-        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1486",
-          "cti_technique": "T1486",
-          "match_type": "technique"
-        },
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 5,
-      "score": 74.89,
-      "cosine_sim": 0.0241,
+      "score": 54.083,
+      "cosine_sim": 0.0307,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "95",
@@ -209,10 +209,45 @@
     },
     {
       "rank": 6,
-      "score": 73.941,
-      "cosine_sim": 0.0162,
+      "score": 53.253,
+      "cosine_sim": 0.1288,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "97",
+      "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy by storm",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "government",
+          "healthcare"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "T1059"
+        ],
+        "severity": "high",
+        "summary": "A cyberespionage operation using malware targeted high-profile entities in Italy."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 52.88,
+      "cosine_sim": 0.0207,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "171",
@@ -251,46 +286,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 7,
-      "score": 68.499,
-      "cosine_sim": 0.1208,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "97",
-      "title": "The â€œEyePyramidâ€ attacks A homebrew cyberespionage operation that took Italy by storm",
-      "entities": {
-        "technologies": [
-          "Windows"
-        ],
-        "industries": [
-          "government",
-          "healthcare"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing",
-          "T1059"
-        ],
-        "severity": "high",
-        "summary": "A cyberespionage operation using malware targeted high-profile entities in Italy."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 8,
-      "score": 65.421,
-      "cosine_sim": 0.2042,
+      "score": 52.557,
+      "cosine_sim": 0.2106,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.45,
+      "mitre_bonus": 0.315,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "6",
@@ -319,10 +319,10 @@
     },
     {
       "rank": 9,
-      "score": 62.318,
-      "cosine_sim": 0.0693,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "score": 47.074,
+      "cosine_sim": 0.0773,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "112",
@@ -350,10 +350,98 @@
     },
     {
       "rank": 10,
-      "score": 57.937,
-      "cosine_sim": 0.0328,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "score": 45.117,
+      "cosine_sim": 0.0312,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "1118",
+      "title": "Category: External analysis | Type: text | Indicator: According to numerous open-source reports, a widespread ransomware campaign is affecting various organizations with reports of tens of thousands of infections in as many as 74 countries, including the United States, United Kingdom, Spain, Russia, Taiwan, France, and Japan. The software can run in as many as 27 different languages.\n\nThe latest version of this ransomware variant, known as WannaCry, WCry, or Wanna Decryptor, was discovered the morning of May 12, 2017, by an independent security researcher and has spread rapidly over several hours, with initial reports beginning around 4:00 AM EDT, May 12, 2017. Open-source reporting indicates a requested ransom of .1781 bitcoins, roughly $300 U.S.\n\n\n\nThis Alert is the result of efforts between the Department of Homeland Security (DHS) National Cybersecurity and Communications Integration Center (NCCIC) and the Federal Bureau of Investigation (FBI) to highlight known cyber threats. DHS and the FBI continue to pursue related information of threats to federal, state, and local government systems and as such, further releases of technical information may be forthcoming.\n\nDescription\n\nInitial reports indicate the hacker or hacking group behind the WannaCry campaign is gaining access to enterprise servers either through Remote Desktop Protocol (RDP) compromise or through the exploitation of a critical Windows SMB vulnerability. Microsoft released a security update for the MS17-010 (link is external) vulnerability on March 14, 2017. According to open sources, one possible infection vector is via phishing emails. | Context: OSINT - Alert (TA17-132A) Indicators Associated With WannaCry Ransomware | Tags: osint:source-type=\"technical-report\", admiralty-scale:source-reliability=\"b\"",
+      "entities": {
+        "technologies": [
+          "WannaCry"
+        ],
+        "malware": [
+          "WannaCry"
+        ],
+        "tools": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "T1486",
+          "T1566"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "malware",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "technologies",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "government",
+            "bucket": "industries",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "medium",
+        "summary": "Malware: WannaCry; Technologies: WannaCry; Techniques: ransomware, phishing; Industries: government"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 42.664,
+      "cosine_sim": 0.0405,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "81",
@@ -387,11 +475,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 11,
-      "score": 57.105,
-      "cosine_sim": 0.0259,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 12,
+      "score": 41.896,
+      "cosine_sim": 0.0341,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "79",
@@ -423,11 +511,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 12,
-      "score": 57.006,
-      "cosine_sim": 0.0251,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 13,
+      "score": 41.7,
+      "cosine_sim": 0.0325,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "198",
@@ -458,11 +546,86 @@
       "llm_explanation": ""
     },
     {
-      "rank": 13,
-      "score": 56.277,
-      "cosine_sim": 0.019,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 14,
+      "score": 41.101,
+      "cosine_sim": 0.0938,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "185",
+      "title": "TeslaCrypt (2016-03-08)",
+      "entities": {
+        "technologies": [
+          "JavaScript",
+          "exe"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "TeslaCrypt ransomware activity detected with associated phishing techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 15,
+      "score": 40.605,
+      "cosine_sim": 0.0234,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "22",
+      "title": "LOWBOW - FireEye",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Adobe Flash"
+        ],
+        "industries": [
+          "defense/military"
+        ],
+        "threat_actors": [
+          "APT29 (Kimsuky)"
+        ],
+        "attack_techniques": [
+          "spear-phishing",
+          "credential dumping"
+        ],
+        "severity": "high",
+        "summary": "China-based threat actors targeting defense sector via spear-phishing and malware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 40.59,
+      "cosine_sim": 0.0233,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "51",
@@ -505,48 +668,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 14,
-      "score": 56.133,
-      "cosine_sim": 0.0178,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "22",
-      "title": "LOWBOW - FireEye",
-      "entities": {
-        "technologies": [
-          "Windows",
-          "Adobe Flash"
-        ],
-        "industries": [
-          "defense/military"
-        ],
-        "threat_actors": [
-          "APT29 (Kimsuky)"
-        ],
-        "attack_techniques": [
-          "spear-phishing",
-          "credential dumping"
-        ],
-        "severity": "high",
-        "summary": "China-based threat actors targeting defense sector via spear-phishing and malware."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 15,
-      "score": 55.713,
-      "cosine_sim": 0.0143,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 17,
+      "score": 40.051,
+      "cosine_sim": 0.0188,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "200",
@@ -580,28 +706,54 @@
       "llm_explanation": ""
     },
     {
-      "rank": 16,
-      "score": 54.757,
-      "cosine_sim": 0.0845,
+      "rank": 18,
+      "score": 37.845,
+      "cosine_sim": 0.0531,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "low",
       "severity_multiplier": 0.8,
-      "event_id": "185",
-      "title": "TeslaCrypt (2016-03-08)",
+      "event_id": "1116",
+      "title": "Category: External analysis | Type: text | Indicator: Today, May 12th 2017, a ransomware variant known as WanaCry is being spread on a massive scale around the world. The initial infection vector appear to be phishing e-mails.\n\nOnce a computer is infected it will attempt to infect other machines on the same network using a recently patched Windows vulnerability. | Context: OSINT - Massive outbreak of ransomware variant infects large amounts of computers around the world | Tags: osint:source-type=\"blog-post\"",
       "entities": {
-        "technologies": [
-          "JavaScript",
-          "exe"
-        ],
+        "technologies": [],
+        "malware": [],
+        "tools": [],
         "industries": [],
         "threat_actors": [],
         "attack_techniques": [
-          "ransomware",
-          "phishing"
+          "T1486",
+          "T1566"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
         ],
         "severity": "low",
-        "summary": "TeslaCrypt ransomware activity detected with associated phishing techniques."
+        "summary": "Techniques: ransomware, phishing"
       },
       "mitre_matches": [
         {
@@ -618,11 +770,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 17,
-      "score": 48.454,
-      "cosine_sim": 0.0345,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 19,
+      "score": 35.916,
+      "cosine_sim": 0.0442,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "96",
@@ -651,11 +803,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 18,
-      "score": 47.515,
-      "cosine_sim": 0.0251,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
+      "rank": 20,
+      "score": 34.755,
+      "cosine_sim": 0.0325,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.21,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "71",
@@ -681,72 +833,6 @@
         {
           "org_technique": "T1566",
           "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 19,
-      "score": 47.507,
-      "cosine_sim": 0.0251,
-      "cpe_boost": 0.15,
-      "mitre_bonus": 0.3,
-      "severity": "medium",
-      "severity_multiplier": 1.0,
-      "event_id": "126",
-      "title": "Sneaky *.BAT File Leads to Spoofed Banking Page",
-      "entities": {
-        "technologies": [
-          "Windows",
-          ".BAT"
-        ],
-        "industries": [
-          "Banking",
-          "Finance"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing",
-          "T1076"
-        ],
-        "severity": "medium",
-        "summary": "A sneaky .BAT file is used to redirect users to a spoofed banking page through phishing tactics."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 20,
-      "score": 47.248,
-      "cosine_sim": 0.0937,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "91",
-      "title": "Ransoc Desktop Locking Ransomware Ransacks Local Files and Social Media Profiles",
-      "entities": {
-        "technologies": [],
-        "industries": [],
-        "threat_actors": [],
-        "attack_techniques": [
-          "ransomware",
-          "T1486"
-        ],
-        "severity": "high",
-        "summary": "Ransoc Desktop Locking Ransomware targets local files and social media profiles, encrypting them for ransom."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1486",
-          "cti_technique": "T1486",
           "match_type": "technique"
         }
       ],

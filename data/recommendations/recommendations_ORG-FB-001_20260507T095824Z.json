@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-05-06T20:47:34.942270+00:00",
+  "generated_at": "2026-05-07T09:58:24.513242+00:00",
   "org_id": "ORG-FB-001",
   "industry": "Finance",
   "total_recommendations": 20,
   "recommendations": [
     {
       "rank": 1,
-      "score": 86.658,
-      "cosine_sim": 0.1221,
+      "score": 66.826,
+      "cosine_sim": 0.1369,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "95",
@@ -47,10 +47,10 @@
     },
     {
       "rank": 2,
-      "score": 85.505,
-      "cosine_sim": 0.1125,
+      "score": 66.018,
+      "cosine_sim": 0.1302,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "37",
@@ -86,10 +86,10 @@
     },
     {
       "rank": 3,
-      "score": 80.937,
-      "cosine_sim": 0.0745,
+      "score": 60.884,
+      "cosine_sim": 0.0874,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "87",
@@ -128,10 +128,48 @@
     },
     {
       "rank": 4,
-      "score": 74.061,
-      "cosine_sim": 0.0172,
+      "score": 54.451,
+      "cosine_sim": 0.1556,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.525,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "107",
+      "title": "FIN7 Evolution and the Phishing LNK",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "FIN7"
+        ],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "low",
+        "summary": "FIN7 threat group is evolving their phishing campaigns targeting industries using malicious LNK files."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 5,
+      "score": 53.009,
+      "cosine_sim": 0.0217,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "171",
@@ -170,49 +208,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 5,
-      "score": 71.929,
-      "cosine_sim": 0.1491,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.75,
-      "severity": "low",
-      "severity_multiplier": 0.8,
-      "event_id": "107",
-      "title": "FIN7 Evolution and the Phishing LNK",
-      "entities": {
-        "technologies": [
-          "Windows"
-        ],
-        "industries": [],
-        "threat_actors": [
-          "FIN7"
-        ],
-        "attack_techniques": [
-          "phishing"
-        ],
-        "severity": "low",
-        "summary": "FIN7 threat group is evolving their phishing campaigns targeting industries using malicious LNK files."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        },
-        {
-          "org_technique": "FIN7",
-          "cti_technique": "FIN7",
-          "match_type": "actor"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 6,
-      "score": 68.834,
-      "cosine_sim": 0.0736,
-      "cpe_boost": 0.2,
-      "mitre_bonus": 0.3,
+      "score": 51.757,
+      "cosine_sim": 0.0813,
+      "cpe_boost": 0.14,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "112",
@@ -240,10 +240,75 @@
     },
     {
       "rank": 7,
-      "score": 62.378,
-      "cosine_sim": 0.0238,
+      "score": 49.016,
+      "cosine_sim": 0.1752,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.315,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "191",
+      "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "FIN7"
+        ],
+        "attack_techniques": [],
+        "severity": "medium",
+        "summary": "The FIN7 threat group is employing new tools and techniques."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "FIN7",
+          "cti_technique": "FIN7",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 46.079,
+      "cosine_sim": 0.174,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "121",
+      "title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
+      "entities": {
+        "technologies": [
+          "Google"
+        ],
+        "industries": [
+          "finance",
+          "banking"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "A banking Trojan targets Google search results to distribute malicious content via search engine poisoning."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 45.04,
+      "cosine_sim": 0.0304,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "35",
@@ -280,11 +345,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 8,
-      "score": 62.182,
-      "cosine_sim": 0.0218,
+      "rank": 10,
+      "score": 44.762,
+      "cosine_sim": 0.0276,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "195",
@@ -320,42 +385,99 @@
       "llm_explanation": ""
     },
     {
-      "rank": 9,
-      "score": 61.213,
-      "cosine_sim": 0.1621,
+      "rank": 11,
+      "score": 44.038,
+      "cosine_sim": 0.0204,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.45,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
-      "event_id": "191",
-      "title": "Mahalo FIN7: Responding to the Criminal Operatorsâ€™ New Tools and Techniques",
+      "event_id": "1118",
+      "title": "Category: External analysis | Type: text | Indicator: According to numerous open-source reports, a widespread ransomware campaign is affecting various organizations with reports of tens of thousands of infections in as many as 74 countries, including the United States, United Kingdom, Spain, Russia, Taiwan, France, and Japan. The software can run in as many as 27 different languages.\n\nThe latest version of this ransomware variant, known as WannaCry, WCry, or Wanna Decryptor, was discovered the morning of May 12, 2017, by an independent security researcher and has spread rapidly over several hours, with initial reports beginning around 4:00 AM EDT, May 12, 2017. Open-source reporting indicates a requested ransom of .1781 bitcoins, roughly $300 U.S.\n\n\n\nThis Alert is the result of efforts between the Department of Homeland Security (DHS) National Cybersecurity and Communications Integration Center (NCCIC) and the Federal Bureau of Investigation (FBI) to highlight known cyber threats. DHS and the FBI continue to pursue related information of threats to federal, state, and local government systems and as such, further releases of technical information may be forthcoming.\n\nDescription\n\nInitial reports indicate the hacker or hacking group behind the WannaCry campaign is gaining access to enterprise servers either through Remote Desktop Protocol (RDP) compromise or through the exploitation of a critical Windows SMB vulnerability. Microsoft released a security update for the MS17-010 (link is external) vulnerability on March 14, 2017. According to open sources, one possible infection vector is via phishing emails. | Context: OSINT - Alert (TA17-132A) Indicators Associated With WannaCry Ransomware | Tags: osint:source-type=\"technical-report\", admiralty-scale:source-reliability=\"b\"",
       "entities": {
-        "technologies": [],
+        "technologies": [
+          "WannaCry"
+        ],
+        "malware": [
+          "WannaCry"
+        ],
+        "tools": [],
         "industries": [
-          "finance"
+          "government"
         ],
-        "threat_actors": [
-          "FIN7"
+        "threat_actors": [],
+        "attack_techniques": [
+          "T1486",
+          "T1566"
         ],
-        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "malware",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "technologies",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "government",
+            "bucket": "industries",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
         "severity": "medium",
-        "summary": "The FIN7 threat group is employing new tools and techniques."
+        "summary": "Malware: WannaCry; Technologies: WannaCry; Techniques: ransomware, phishing; Industries: government"
       },
       "mitre_matches": [
         {
-          "org_technique": "FIN7",
-          "cti_technique": "FIN7",
-          "match_type": "actor"
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
         }
       ],
       "llm_explanation": ""
     },
     {
-      "rank": 10,
-      "score": 55.177,
-      "cosine_sim": 0.0897,
+      "rank": 12,
+      "score": 41.492,
+      "cosine_sim": 0.0987,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "low",
       "severity_multiplier": 0.8,
       "event_id": "185",
@@ -389,77 +511,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 11,
-      "score": 54.834,
-      "cosine_sim": 0.157,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "121",
-      "title": "Poisoning the Well: Banking Trojan Targets Google Search Results",
-      "entities": {
-        "technologies": [
-          "Google"
-        ],
-        "industries": [
-          "finance",
-          "banking"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing"
-        ],
-        "severity": "high",
-        "summary": "A banking Trojan targets Google search results to distribute malicious content via search engine poisoning."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 12,
-      "score": 47.809,
-      "cosine_sim": 0.0984,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "101",
-      "title": "Several polish banks hacked, information stolen by unknown attackers",
-      "entities": {
-        "technologies": [],
-        "industries": [
-          "finance"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "hacking",
-          "ransomware"
-        ],
-        "severity": "high",
-        "summary": "Several Polish banks were hacked by unknown attackers, resulting in stolen information."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1486",
-          "cti_technique": "T1486",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
       "rank": 13,
-      "score": 47.701,
-      "cosine_sim": 0.177,
+      "score": 40.743,
+      "cosine_sim": 0.1974,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "131",
@@ -487,33 +543,31 @@
     },
     {
       "rank": 14,
-      "score": 44.279,
-      "cosine_sim": 0.069,
+      "score": 38.581,
+      "cosine_sim": 0.1115,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
-      "event_id": "170",
-      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+      "event_id": "101",
+      "title": "Several polish banks hacked, information stolen by unknown attackers",
       "entities": {
-        "technologies": [
-          "wireless presentation systems",
-          "display systems"
+        "technologies": [],
+        "industries": [
+          "finance"
         ],
-        "industries": [],
-        "threat_actors": [
-          "Mirai botnet"
-        ],
+        "threat_actors": [],
         "attack_techniques": [
-          "brute force attack"
+          "hacking",
+          "ransomware"
         ],
         "severity": "high",
-        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
+        "summary": "Several Polish banks were hacked by unknown attackers, resulting in stolen information."
       },
       "mitre_matches": [
         {
-          "org_technique": "T1110",
-          "cti_technique": "T1110",
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
           "match_type": "technique"
         }
       ],
@@ -521,31 +575,60 @@
     },
     {
       "rank": 15,
-      "score": 44.106,
-      "cosine_sim": 0.0675,
+      "score": 36.374,
+      "cosine_sim": 0.0347,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "32",
-      "title": "Butterfly/WildNeutron - Symantec / Kaspersky",
+      "mitre_bonus": 0.42,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "1116",
+      "title": "Category: External analysis | Type: text | Indicator: Today, May 12th 2017, a ransomware variant known as WanaCry is being spread on a massive scale around the world. The initial infection vector appear to be phishing e-mails.\n\nOnce a computer is infected it will attempt to infect other machines on the same network using a recently patched Windows vulnerability. | Context: OSINT - Massive outbreak of ransomware variant infects large amounts of computers around the world | Tags: osint:source-type=\"blog-post\"",
       "entities": {
-        "technologies": [
-          "Symantec",
-          "Kaspersky"
-        ],
-        "industries": [
-          "finance"
-        ],
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
         "threat_actors": [],
         "attack_techniques": [
-          "phishing",
-          "exploit kit"
+          "T1486",
+          "T1566"
         ],
-        "severity": "high",
-        "summary": "Butterfly and WildNeutron are banking Trojans used for financial fraud by stealing banking credentials."
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "low",
+        "summary": "Techniques: ransomware, phishing"
       },
       "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
         {
           "org_technique": "T1566",
           "cti_technique": "T1566",
@@ -556,115 +639,10 @@
     },
     {
       "rank": 16,
-      "score": 43.98,
-      "cosine_sim": 0.0665,
+      "score": 34.834,
+      "cosine_sim": 0.1383,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "77",
-      "title": "Neutrino EK and CryptXXX",
-      "entities": {
-        "technologies": [
-          "Neutrino Exploit Kit",
-          "CryptXXX"
-        ],
-        "industries": [
-          "finance"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing"
-        ],
-        "severity": "high",
-        "summary": "Neutrino Exploit Kit is used to distribute CryptXXX ransomware through phishing campaigns targeting financial industries."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 17,
-      "score": 42.635,
-      "cosine_sim": 0.0553,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "94",
-      "title": "New wave of Mirai attacking home routers",
-      "entities": {
-        "technologies": [
-          "home routers",
-          "DSL modems",
-          "SOAP",
-          "TR069",
-          "IoT devices"
-        ],
-        "industries": [],
-        "threat_actors": [
-          "Mirai"
-        ],
-        "attack_techniques": [
-          "remote code execution",
-          "brute force attack",
-          "T1059"
-        ],
-        "severity": "high",
-        "summary": "Mirai botnet is exploiting vulnerabilities in home routers and DSL modems via remote code execution attacks on specific ports and protocols."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1110",
-          "cti_technique": "T1110",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 18,
-      "score": 42.588,
-      "cosine_sim": 0.0549,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "162",
-      "title": "Hide and Script: Inserted Malicious URLs within Office Documentsâ€™ Embedded Videos",
-      "entities": {
-        "technologies": [
-          "Microsoft Office"
-        ],
-        "industries": [],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing",
-          "T1059"
-        ],
-        "severity": "high",
-        "summary": "Attackers are embedding malicious URLs within Office documents' embedded videos to distribute malware through phishing."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 19,
-      "score": 42.473,
-      "cosine_sim": 0.1247,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "126",
@@ -696,32 +674,127 @@
       "llm_explanation": ""
     },
     {
-      "rank": 20,
-      "score": 42.131,
-      "cosine_sim": 0.0511,
+      "rank": 17,
+      "score": 34.695,
+      "cosine_sim": 0.0791,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
-      "event_id": "166",
-      "title": "Operation Comando: How to Run a Cheap and Effective Credit Card Business",
+      "event_id": "32",
+      "title": "Butterfly/WildNeutron - Symantec / Kaspersky",
       "entities": {
         "technologies": [
-          "POS systems"
+          "Symantec",
+          "Kaspersky"
         ],
         "industries": [
           "finance"
         ],
-        "threat_actors": [
-          "Operation Comando",
-          "Roma225"
-        ],
+        "threat_actors": [],
         "attack_techniques": [
           "phishing",
-          "malware distribution"
+          "exploit kit"
         ],
         "severity": "high",
-        "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
+        "summary": "Butterfly and WildNeutron are banking Trojans used for financial fraud by stealing banking credentials."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 34.569,
+      "cosine_sim": 0.0781,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "77",
+      "title": "Neutrino EK and CryptXXX",
+      "entities": {
+        "technologies": [
+          "Neutrino Exploit Kit",
+          "CryptXXX"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Neutrino Exploit Kit is used to distribute CryptXXX ransomware through phishing campaigns targeting financial industries."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 33.657,
+      "cosine_sim": 0.0705,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "170",
+      "title": "New Mirai Variant Targets Enterprise Wireless Presentation & Display Systems",
+      "entities": {
+        "technologies": [
+          "wireless presentation systems",
+          "display systems"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Mirai botnet"
+        ],
+        "attack_techniques": [
+          "brute force attack"
+        ],
+        "severity": "high",
+        "summary": "A new Mirai variant is targeting enterprise wireless presentation and display systems, potentially compromising network security."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1110",
+          "cti_technique": "T1110",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 33.192,
+      "cosine_sim": 0.1219,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "165",
+      "title": "More Russian language malspam pushing Shade (Troldesh) ransomware",
+      "entities": {
+        "technologies": [],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "medium",
+        "summary": "Russian language malspam campaigns are distributing Shade (Troldesh) ransomware through phishing emails targeting individuals."
       },
       "mitre_matches": [
         {

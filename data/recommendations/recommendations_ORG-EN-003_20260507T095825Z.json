@@ -1,0 +1,1058 @@
+{
+  "generated_at": "2026-05-07T09:58:25.577349+00:00",
+  "org_id": "ORG-EN-003",
+  "industry": "Energy",
+  "total_recommendations": 20,
+  "recommendations": [
+    {
+      "rank": 1,
+      "score": 82.552,
+      "cosine_sim": 0.0579,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.525,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "79",
+      "title": "New Sofacy Attacks Against US Government Agency",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "SolarWinds"
+        ],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [
+          "Sofacy"
+        ],
+        "attack_techniques": [
+          "spear phishing"
+        ],
+        "severity": "high",
+        "summary": "Sofacy group targeted a US government agency with spear phishing attacks exploiting SolarWinds."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 2,
+      "score": 79.91,
+      "cosine_sim": 0.0509,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.615,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "710",
+      "title": "Category: Network activity | Type: snort | Indicator: alert tcp $EXTERNAL_NET $HTTP_PORTS-> $HOME_NET any (msg:\"Potential Sofacy Phishing Redirect\";flow:established,to_client; content:\"\\\"\\\\x6C\\\\x6F\\\\x63\\\\x61\\\\x74\\\\x69\\\\x6F\\\\x6E\\\"\";classtype:trojan-activity;reference:url,http://pwc.blogs.com/cyber_security_updates/2014/10/phresh-phishing-against-government-defence-and-energy.html; rev:1;) | Context: OSINT Additional indicators relating to Sofacy (APT28) phishing blog post by PWC",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [
+          "Sofacy",
+          "APT28"
+        ],
+        "attack_techniques": [
+          "T1566"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [
+            "http://pwc.blogs.com/cyber_security_updates/2014/10/phresh-phishing-against-government-defence-and-energy.html"
+          ],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Sofacy",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "government",
+            "bucket": "industries",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "APT28",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "http://pwc.blogs.com/cyber_security_updates/2014/10/phresh-phishing-against-government-defence-and-energy.html",
+            "bucket": "iocs.urls",
+            "source": "regex_ioc",
+            "confidence": 0.95
+          }
+        ],
+        "severity": "high",
+        "summary": "Threat actors: Sofacy, APT28; Techniques: phishing; Industries: government"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 3,
+      "score": 79.604,
+      "cosine_sim": 0.0334,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.525,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "51",
+      "title": "OSINT - A Look Into Fysbis: Sofacyâ€™s Linux Backdoor",
+      "entities": {
+        "technologies": [
+          "Java",
+          "Microsoft Office",
+          "Windows",
+          "OSX",
+          "Linux",
+          "mobile iOS"
+        ],
+        "industries": [
+          "government",
+          "defense organizations",
+          "Eastern European governments"
+        ],
+        "threat_actors": [
+          "Sofacy",
+          "APT28",
+          "Sednit"
+        ],
+        "attack_techniques": [
+          "zero-day exploits",
+          "spear-phishing attacks",
+          "watering-hole attacks",
+          "malware"
+        ],
+        "severity": "high",
+        "summary": "Sofacy, also known as APT28 and Sednit, uses Fysbis Linux backdoor malware to target government and defense sectors with various cyber espionage tactics."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 4,
+      "score": 72.51,
+      "cosine_sim": 0.0793,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.525,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "136",
+      "title": "Sofacy Attacks Multiple Government Entities",
+      "entities": {
+        "technologies": [
+          "Microsoft Office"
+        ],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [
+          "Sofacy"
+        ],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Sofacy targeted multiple government entities using malicious Excel files distributed via phishing attacks."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 5,
+      "score": 68.649,
+      "cosine_sim": 0.0471,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "87",
+      "title": "Threat Spotlight: GozNym",
+      "entities": {
+        "technologies": [
+          "Windows"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [
+          "GozNym"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "credential theft",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "GozNym is a banking Trojan linked to Eastern European cybercriminal groups targeting financial institutions globally."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 6,
+      "score": 56.691,
+      "cosine_sim": 0.0419,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "35",
+      "title": "OSINT - Dridex Actors Get In the Ransomware Game With \"Locky\"",
+      "entities": {
+        "technologies": [
+          "MS Word",
+          "Windows"
+        ],
+        "industries": [],
+        "threat_actors": [
+          "Dridex"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "malicious macro",
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "Dridex actors are using malicious MS Word macros to distribute Locky ransomware."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 7,
+      "score": 56.535,
+      "cosine_sim": 0.0511,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "37",
+      "title": "New Android Trojan â€œXbotâ€ Phishes Credit Cards and Bank Accounts, Encrypts Devices for Ransom",
+      "entities": {
+        "technologies": [
+          "Android"
+        ],
+        "industries": [
+          "finance"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "New Android Trojan Xbot steals credit card info and encrypts devices for ransom."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 8,
+      "score": 56.308,
+      "cosine_sim": 0.0381,
+      "cpe_boost": 0.105,
+      "mitre_bonus": 0.42,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "195",
+      "title": "C2 With It All: From Ransomware To Carding",
+      "entities": {
+        "technologies": [
+          "Windows",
+          "Mimikatz"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware",
+          "carding",
+          "phishing",
+          "credential dumping (mimikatz)"
+        ],
+        "severity": "medium",
+        "summary": "The threat intelligence text discusses a comprehensive cyber threat campaign involving ransomware, carding activities, and the use of various malicious tools including Mimikatz for credential dumping."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 54.297,
+      "cosine_sim": 0.0325,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "95",
+      "title": "The rise of TeleBots: Analyzing disruptive KillDisk attacks",
+      "entities": {
+        "technologies": [
+          "GitHub"
+        ],
+        "industries": [
+          "Banking",
+          "Finance",
+          "Stock Exchange"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "TeleBots are part of a disruptive attack campaign targeting financial institutions with ransomware through phishing."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 10,
+      "score": 53.973,
+      "cosine_sim": 0.0448,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "1197",
+      "title": "Category: Antivirus detection | Type: text | Indicator: TROJAN Turla JS/KopiLuwak | Context: OSINT - Turla APT actor refreshes KopiLuwak JavaScript backdoor for use in G20-themed attack",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [
+          "T1505"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "backdoor",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "high",
+        "summary": "Threat actors: Turla; Techniques: backdoor"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 11,
+      "score": 53.025,
+      "cosine_sim": 0.0219,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "171",
+      "title": "The Norsk Hydro ransomware attack: An in-depth look",
+      "entities": {
+        "technologies": [
+          "tgytutrc7290.exe",
+          "yxugwjud6698.exe",
+          "LockerGoga.exe"
+        ],
+        "industries": [
+          "aluminum"
+        ],
+        "threat_actors": [
+          "LockerGoga"
+        ],
+        "attack_techniques": [
+          "phishing",
+          "ransomware"
+        ],
+        "severity": "high",
+        "summary": "The Norsk Hydro ransomware attack involved LockerGoga targeting critical manufacturing infrastructure."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 12,
+      "score": 52.616,
+      "cosine_sim": 0.0335,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "1410",
+      "title": "Category: External analysis | Type: text | Indicator: The Sednit group â€“ also known as APT28, Fancy Bear, Sofacy or STRONTIUM â€“ is a group of attackers operating since 2004, if not earlier, and whose main objective is to steal confidential information from specific targets.\n\n\n\nToward the end of 2015, we started seeing a new component deployed by the group; a downloader for the main Sednit backdoor, Xagent. Kaspersky mentioned this component for the first time in 2017 in their APT trend report and recently wrote an article where they quickly described it under the name Zebrocy.\n\n\n\nThis new component is a family of malware, comprising downloaders and backdoors written in Delphi and AutoIt. These components play the same role in the Sednit ecosystem as Seduploader; that of first-stage malware. | Context: OSINT - Sednit update: Analysis of Zebrocy",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "APT28",
+          "Sofacy"
+        ],
+        "attack_techniques": [
+          "T1505"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "APT28",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "Sofacy",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "backdoor",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "high",
+        "summary": "Threat actors: APT28, Sofacy; Techniques: backdoor"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 13,
+      "score": 51.393,
+      "cosine_sim": 0.0864,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.4275,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "929",
+      "title": "Category: Attribution | Type: threat-actor | Indicator: Sofacy | Context: OSINT - Sofacyâ€TMs â€ ̃Komplexâ€TM OS X Trojan by Palo Alto networks",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Sofacy"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Sofacy",
+            "bucket": "threat_actors",
+            "source": "misp_type",
+            "confidence": 0.95
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Sofacy"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 14,
+      "score": 49.143,
+      "cosine_sim": 0.0864,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "1380",
+      "title": "Category: External analysis | Type: vulnerability | Indicator: CVE-2017-0262 | Context: A Slice of 2017 Sofacy Activity by Kaspersky",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Sofacy"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [
+          "CVE-2017-0262"
+        ],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "CVE-2017-0262",
+            "bucket": "vulnerabilities",
+            "source": "misp_type",
+            "confidence": 0.95
+          },
+          {
+            "text": "Sofacy",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Sofacy; Vulnerabilities: CVE-2017-0262"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "SOFACY",
+          "cti_technique": "SOFACY",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 15,
+      "score": 49.013,
+      "cosine_sim": 0.0851,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "347",
+      "title": "Category: Other | Type: text | Indicator: C:\\Temp\\TrustedInstaller.exe | Context: Turla: A Galaxy of Opportunity",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [
+            "TrustedInstaller.exe"
+          ],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "TrustedInstaller.exe",
+            "bucket": "iocs.domains",
+            "source": "regex_domain",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Turla"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 16,
+      "score": 49.013,
+      "cosine_sim": 0.0851,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "228",
+      "title": "Category: Antivirus detection | Type: text | Indicator: Win64/Agent.VX | Description: ESET detection name | Context: Turla Crutch: Keeping the â€œback doorâ€ open",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [
+            "Agent.VX"
+          ],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "Agent.VX",
+            "bucket": "iocs.domains",
+            "source": "regex_domain",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Turla"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 17,
+      "score": 49.013,
+      "cosine_sim": 0.0851,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "1387",
+      "title": "Category: Other | Type: text | Indicator: What appears to be an actually new sample of the Turla Nautilus Implant\n\n f3d488f5f8c74547f1b247c342307ff8d1380907db768e7b6da11d38e0c086db | Context: OSINT - Turla Nautilus Implant",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": [
+              "f3d488f5f8c74547f1b247c342307ff8d1380907db768e7b6da11d38e0c086db"
+            ]
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "f3d488f5f8c74547f1b247c342307ff8d1380907db768e7b6da11d38e0c086db",
+            "bucket": "iocs.hashes.sha256",
+            "source": "regex_hash",
+            "confidence": 0.98
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Turla"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 49.013,
+      "cosine_sim": 0.0851,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "1044",
+      "title": "Category: External analysis | Type: text | Indicator: Forcepoint Security Labsâ„¢ came across a malicious reconnaissance campaign that targets websites. It is unknown what is the intent behind the campaign as of this writing, however, the profile of the targets resembles those that are common targets of Advanced Persistent Threat (APT) actors. As the attack is currently active, it effectively turns compromised sites into attack surfaces against their visitors.\n\n\n\nFurthermore, the injections resemble those used by the Turla group, such as those previously documented by Swiss GovCERT last year. In this post, we will share our findings on this campaign's targets and injected code as well as provide insights to its timeline. | Context: OSINT - The Curious Case of a Reconnaissance Campaign Targeting Ministry and Embassy Sites",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Turla"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 49.013,
+      "cosine_sim": 0.0851,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "859",
+      "title": "Category: Attribution | Type: x509-fingerprint-sha1 | Indicator: fccaea742ed154c9e512da0495a30d79a1b16afd | Context: OSINT Snakes in the Satellites: On-going Turla Infrastructure by PassiveTotal",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [
+              "fccaea742ed154c9e512da0495a30d79a1b16afd"
+            ],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "fccaea742ed154c9e512da0495a30d79a1b16afd",
+            "bucket": "iocs.hashes.sha1",
+            "source": "regex_hash",
+            "confidence": 0.98
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Turla"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 49.013,
+      "cosine_sim": 0.0851,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.405,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "797",
+      "title": "Category: External analysis | Type: text | Indicator: Turla | Context: Additional IPs for Turla/Uroburos from CIRCL Passive SSL",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [
+          "Turla"
+        ],
+        "attack_techniques": [],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "Turla",
+            "bucket": "threat_actors",
+            "source": "dictionary",
+            "confidence": 0.9
+          }
+        ],
+        "severity": "medium",
+        "summary": "Threat actors: Turla"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "TURLA",
+          "cti_technique": "TURLA",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    }
+  ]
+}

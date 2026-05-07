@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-05-06T14:06:42.786431+00:00",
+  "generated_at": "2026-05-07T09:58:25.000018+00:00",
   "org_id": "ORG-HC-002",
   "industry": "Healthcare",
   "total_recommendations": 20,
   "recommendations": [
     {
       "rank": 1,
-      "score": 75.5,
-      "cosine_sim": 0.0292,
+      "score": 54.669,
+      "cosine_sim": 0.0356,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "37",
@@ -41,14 +41,14 @@
           "match_type": "technique"
         }
       ],
-      "llm_explanation": "The Xbot Android Trojan poses a significant risk to your healthcare organization due to its ability to target mobile devices, which are likely used by employees accessing sensitive systems like Cerner EHR and MySQL databases. The primary risk is the potential for phishing attacks leading to credit card theft or device encryption, which could disrupt operations, compromise patient data, and require costly ransom payments. To mitigate this threat, implement robust mobile device management (MDM) solutions and enforce strict security protocols for Android devices accessing organizational assets."
+      "llm_explanation": ""
     },
     {
       "rank": 2,
-      "score": 74.318,
-      "cosine_sim": 0.0193,
+      "score": 53.268,
+      "cosine_sim": 0.0239,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "87",
@@ -83,14 +83,46 @@
           "match_type": "technique"
         }
       ],
-      "llm_explanation": "GozNym, a high-severity banking Trojan linked to Eastern European cybercriminal groups, poses a significant threat to the healthcare organization due to its focus on financial institutions and its use of phishing, credential theft, and ransomware techniques. While primarily targeting the financial sector, GozNym's methods align with potential threats against healthcare organizations, especially given their reliance on sensitive patient data, financial systems (e.g., Cerner EHR Platform), and critical infrastructure like MySQL databases and VMware vSphere. The key risk lies in the potential for credential theft leading to unauthorized access of sensitive data or ransomware attacks, which could disrupt operations and compromise patient trust. To mitigate this risk, implementing multi-factor authentication for critical systems, enhancing phishing detection through user training and email filtering, and regularly updating software to patch vulnerabilities are recommended defensive actions."
+      "llm_explanation": ""
     },
     {
       "rank": 3,
-      "score": 74.176,
-      "cosine_sim": 0.0181,
+      "score": 53.187,
+      "cosine_sim": 0.2169,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.315,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "6",
+      "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare since 2012 by Symantec",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "aerospace",
+          "healthcare"
+        ],
+        "threat_actors": [
+          "Black Vine"
+        ],
+        "attack_techniques": [],
+        "severity": "medium",
+        "summary": "The Black Vine cyberespionage group has targeted aerospace and healthcare industries since 2012 using OSINT methods."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "BLACK VINE",
+          "cti_technique": "BLACK VINE",
+          "match_type": "actor"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 4,
+      "score": 53.112,
+      "cosine_sim": 0.0226,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "95",
@@ -124,14 +156,14 @@
           "match_type": "technique"
         }
       ],
-      "llm_explanation": "The TeleBots ransomware campaign, leveraging phishing attacks, is highly relevant to the healthcare organization due to its focus on critical infrastructure like EHR platforms and databases. The use of phishing as an attack vector poses a significant risk to employees accessing systems such as Cerner EHR and MySQL Database, potentially leading to unauthorized access or encryption. A key risk is the disruption of patient care and financial losses from ransomware demands, which could severely impact operations and compliance with HIPAA regulations. To mitigate this threat, implementing robust phishing detection training and enabling multi-factor authentication for critical systems like VMware vSphere and Splunk SIEM can help reduce exposure to such attacks."
+      "llm_explanation": ""
     },
     {
-      "rank": 4,
-      "score": 73.461,
-      "cosine_sim": 0.0122,
+      "rank": 5,
+      "score": 52.226,
+      "cosine_sim": 0.0152,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "171",
@@ -167,46 +199,14 @@
           "match_type": "technique"
         }
       ],
-      "llm_explanation": "The Norsk Hydro ransomware attack, leveraging LockerGoga malware through phishing and ransomware techniques, is highly relevant to the healthcare organization due to its reliance on critical systems like Cerner EHR, MySQL databases, VMware vSphere, and Splunk SIEM. The attack’s use of malicious executables (tgytutrc7290.exe, yxugwjud6698.exe, LockerGoga.exe) highlights a potential risk to similar infrastructure, where data encryption could disrupt patient care, compromise sensitive health information, and lead to financial losses. Key risks include operational downtime, data breaches, and significant recovery costs. To mitigate this threat, the organization should implement comprehensive user training programs to enhance phishing detection and minimize the likelihood of successful attacks."
-    },
-    {
-      "rank": 5,
-      "score": 66.088,
-      "cosine_sim": 0.2109,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.45,
-      "severity": "medium",
-      "severity_multiplier": 1.0,
-      "event_id": "6",
-      "title": "OSINT Black Vine: Formidable cyberespionage group targeted aerospace, healthcare since 2012 by Symantec",
-      "entities": {
-        "technologies": [],
-        "industries": [
-          "aerospace",
-          "healthcare"
-        ],
-        "threat_actors": [
-          "Black Vine"
-        ],
-        "attack_techniques": [],
-        "severity": "medium",
-        "summary": "The Black Vine cyberespionage group has targeted aerospace and healthcare industries since 2012 using OSINT methods."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "BLACK VINE",
-          "cti_technique": "BLACK VINE",
-          "match_type": "actor"
-        }
-      ],
-      "llm_explanation": "The Black Vine cyberespionage group has been targeting healthcare organizations since 2012, making our healthcare-focused institution a direct risk. Our reliance on critical assets like the Cerner EHR platform, MySQL Database, VMware vSphere, and Splunk SIEM increases vulnerability to data theft or disruption. The primary risk is unauthorized access to sensitive patient information and potential system compromises. To mitigate this, we should enhance monitoring for suspicious activities using our Splunk SIEM and enforce stricter access controls on key systems like MySQL and VMware."
+      "llm_explanation": ""
     },
     {
       "rank": 6,
-      "score": 61.685,
-      "cosine_sim": 0.0169,
+      "score": 44.128,
+      "cosine_sim": 0.0213,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "35",
@@ -244,10 +244,10 @@
     },
     {
       "rank": 7,
-      "score": 61.547,
-      "cosine_sim": 0.0155,
+      "score": 43.933,
+      "cosine_sim": 0.0193,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "195",
@@ -284,10 +284,98 @@
     },
     {
       "rank": 8,
-      "score": 54.174,
-      "cosine_sim": 0.0772,
+      "score": 43.214,
+      "cosine_sim": 0.0121,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.6,
+      "mitre_bonus": 0.42,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "1118",
+      "title": "Category: External analysis | Type: text | Indicator: According to numerous open-source reports, a widespread ransomware campaign is affecting various organizations with reports of tens of thousands of infections in as many as 74 countries, including the United States, United Kingdom, Spain, Russia, Taiwan, France, and Japan. The software can run in as many as 27 different languages.\n\nThe latest version of this ransomware variant, known as WannaCry, WCry, or Wanna Decryptor, was discovered the morning of May 12, 2017, by an independent security researcher and has spread rapidly over several hours, with initial reports beginning around 4:00 AM EDT, May 12, 2017. Open-source reporting indicates a requested ransom of .1781 bitcoins, roughly $300 U.S.\n\n\n\nThis Alert is the result of efforts between the Department of Homeland Security (DHS) National Cybersecurity and Communications Integration Center (NCCIC) and the Federal Bureau of Investigation (FBI) to highlight known cyber threats. DHS and the FBI continue to pursue related information of threats to federal, state, and local government systems and as such, further releases of technical information may be forthcoming.\n\nDescription\n\nInitial reports indicate the hacker or hacking group behind the WannaCry campaign is gaining access to enterprise servers either through Remote Desktop Protocol (RDP) compromise or through the exploitation of a critical Windows SMB vulnerability. Microsoft released a security update for the MS17-010 (link is external) vulnerability on March 14, 2017. According to open sources, one possible infection vector is via phishing emails. | Context: OSINT - Alert (TA17-132A) Indicators Associated With WannaCry Ransomware | Tags: osint:source-type=\"technical-report\", admiralty-scale:source-reliability=\"b\"",
+      "entities": {
+        "technologies": [
+          "WannaCry"
+        ],
+        "malware": [
+          "WannaCry"
+        ],
+        "tools": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "T1486",
+          "T1566"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "malware",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "WannaCry",
+            "bucket": "technologies",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "government",
+            "bucket": "industries",
+            "source": "dictionary",
+            "confidence": 0.9
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "medium",
+        "summary": "Malware: WannaCry; Technologies: WannaCry; Techniques: ransomware, phishing; Industries: government"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 9,
+      "score": 40.263,
+      "cosine_sim": 0.0833,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.42,
       "severity": "low",
       "severity_multiplier": 0.8,
       "event_id": "185",
@@ -321,11 +409,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 9,
-      "score": 48.131,
-      "cosine_sim": 0.1011,
+      "rank": 10,
+      "score": 37.505,
+      "cosine_sim": 0.1025,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "97",
@@ -356,11 +444,75 @@
       "llm_explanation": ""
     },
     {
-      "rank": 10,
-      "score": 47.615,
-      "cosine_sim": 0.0968,
+      "rank": 11,
+      "score": 35.25,
+      "cosine_sim": 0.0206,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.42,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "1116",
+      "title": "Category: External analysis | Type: text | Indicator: Today, May 12th 2017, a ransomware variant known as WanaCry is being spread on a massive scale around the world. The initial infection vector appear to be phishing e-mails.\n\nOnce a computer is infected it will attempt to infect other machines on the same network using a recently patched Windows vulnerability. | Context: OSINT - Massive outbreak of ransomware variant infects large amounts of computers around the world | Tags: osint:source-type=\"blog-post\"",
+      "entities": {
+        "technologies": [],
+        "malware": [],
+        "tools": [],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "T1486",
+          "T1566"
+        ],
+        "mitre_techniques": [],
+        "vulnerabilities": [],
+        "iocs": {
+          "ips": [],
+          "domains": [],
+          "urls": [],
+          "emails": [],
+          "hashes": {
+            "md5": [],
+            "sha1": [],
+            "sha256": []
+          }
+        },
+        "entity_details": [
+          {
+            "text": "ransomware",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          },
+          {
+            "text": "phishing",
+            "bucket": "attack_techniques",
+            "source": "dictionary",
+            "confidence": 0.85
+          }
+        ],
+        "severity": "low",
+        "summary": "Techniques: ransomware, phishing"
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        },
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 12,
+      "score": 31.744,
+      "cosine_sim": 0.0545,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "91",
@@ -386,11 +538,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 11,
-      "score": 41.849,
-      "cosine_sim": 0.0487,
+      "rank": 13,
+      "score": 31.239,
+      "cosine_sim": 0.0503,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "127",
@@ -425,11 +577,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 12,
-      "score": 39.945,
-      "cosine_sim": 0.0329,
+      "rank": 14,
+      "score": 30.293,
+      "cosine_sim": 0.0424,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "39",
@@ -457,11 +609,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 13,
-      "score": 39.214,
-      "cosine_sim": 0.0268,
+      "rank": 15,
+      "score": 28.976,
+      "cosine_sim": 0.0315,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "112",
@@ -488,11 +640,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 14,
-      "score": 38.741,
-      "cosine_sim": 0.0228,
+      "rank": 16,
+      "score": 28.471,
+      "cosine_sim": 0.0273,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "135",
@@ -522,11 +674,71 @@
       "llm_explanation": ""
     },
     {
-      "rank": 15,
-      "score": 38.398,
-      "cosine_sim": 0.02,
+      "rank": 17,
+      "score": 28.33,
+      "cosine_sim": 0.0733,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "47",
+      "title": "Letâ€™s ride with TeslaCrypt",
+      "entities": {
+        "technologies": [],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [
+          "ransomware"
+        ],
+        "severity": "medium",
+        "summary": "TeslaCrypt is a ransomware that encrypts files and demands payment for decryption."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1486",
+          "cti_technique": "T1486",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 18,
+      "score": 28.162,
+      "cosine_sim": 0.0247,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "100",
+      "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "government"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "phishing"
+        ],
+        "severity": "high",
+        "summary": "Large-scale phishing campaign targeting Egyptian civil society organizations."
+      },
+      "mitre_matches": [
+        {
+          "org_technique": "T1566",
+          "cti_technique": "T1566",
+          "match_type": "technique"
+        }
+      ],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 19,
+      "score": 28.03,
+      "cosine_sim": 0.0236,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "101",
@@ -554,11 +766,11 @@
       "llm_explanation": ""
     },
     {
-      "rank": 16,
-      "score": 38.279,
-      "cosine_sim": 0.019,
+      "rank": 20,
+      "score": 28.021,
+      "cosine_sim": 0.0235,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "111",
@@ -579,138 +791,6 @@
         {
           "org_technique": "T1486",
           "cti_technique": "T1486",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 17,
-      "score": 38.182,
-      "cosine_sim": 0.0182,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "100",
-      "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
-      "entities": {
-        "technologies": [],
-        "industries": [
-          "government"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "phishing"
-        ],
-        "severity": "high",
-        "summary": "Large-scale phishing campaign targeting Egyptian civil society organizations."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 18,
-      "score": 37.919,
-      "cosine_sim": 0.016,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "57",
-      "title": "PETYA Crypto-ransomware Overwrites MBR to Lock Users Out of Their Computers",
-      "entities": {
-        "technologies": [
-          "master boot record"
-        ],
-        "industries": [
-          "general users"
-        ],
-        "threat_actors": [
-          "Petya crypto-ransomware"
-        ],
-        "attack_techniques": [
-          "mbr overwrite",
-          "ransomware"
-        ],
-        "severity": "high",
-        "summary": "The Petya crypto-ransomware attack involves overwriting the master boot record to lock users out of their computers and demands payment for decryption."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1486",
-          "cti_technique": "T1486",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 19,
-      "score": 37.543,
-      "cosine_sim": 0.0129,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "59",
-      "title": "SAMSAM: THE DOCTOR WILL SEE YOU, AFTER HE PAYS THE RANSOM",
-      "entities": {
-        "technologies": [
-          "samsam.exe"
-        ],
-        "industries": [],
-        "threat_actors": [
-          "SAMSAM"
-        ],
-        "attack_techniques": [
-          "ransomware"
-        ],
-        "severity": "high",
-        "summary": "The SAMSAM ransomware targets individuals, demanding payment for decryption."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1486",
-          "cti_technique": "T1486",
-          "match_type": "technique"
-        }
-      ],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 20,
-      "score": 37.425,
-      "cosine_sim": 0.0119,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "76",
-      "title": "The Kelihos & Severa; the \"All Out\" version",
-      "entities": {
-        "technologies": [],
-        "industries": [],
-        "threat_actors": [
-          "Kelihos"
-        ],
-        "attack_techniques": [
-          "phishing",
-          "malware"
-        ],
-        "severity": "high",
-        "summary": "The Kelihos botnet is used in large-scale phishing and malware distribution campaigns."
-      },
-      "mitre_matches": [
-        {
-          "org_technique": "T1566",
-          "cti_technique": "T1566",
           "match_type": "technique"
         }
       ],

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-05-06T14:35:21.460169+00:00",
+  "generated_at": "2026-05-07T09:58:25.476472+00:00",
   "org_id": "ORG-SB-99",
   "industry": "Finance",
   "total_recommendations": 20,
   "recommendations": [
     {
       "rank": 1,
-      "score": 67.65,
-      "cosine_sim": 0.2265,
+      "score": 55.808,
+      "cosine_sim": 0.2431,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.45,
+      "mitre_bonus": 0.315,
       "severity": "medium",
       "severity_multiplier": 1.0,
       "event_id": "191",
@@ -33,14 +33,14 @@
           "match_type": "actor"
         }
       ],
-      "llm_explanation": "The FIN7 threat group's adoption of new tools and techniques poses a significant risk to your organization due to their historical targeting of financial institutions and critical assets like SWIFT Gateways and Oracle Databases. The key risk lies in potential unauthorized access or disruption of these systems, which could lead to financial loss, data breaches, or reputational damage. To mitigate this threat, enhance network monitoring and implement stricter authentication protocols for SWIFT and database access points to detect and block suspicious activities promptly."
+      "llm_explanation": ""
     },
     {
       "rank": 2,
-      "score": 47.566,
-      "cosine_sim": 0.0964,
+      "score": 36.936,
+      "cosine_sim": 0.0978,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "170",
@@ -67,14 +67,14 @@
           "match_type": "technique"
         }
       ],
-      "llm_explanation": "This threat is relevant to the organization because its finance industry focus relies heavily on secure network infrastructure, particularly with critical assets like SWIFT Gateway and Oracle Database. The new Mirai variant targeting wireless presentation and display systems poses a direct risk as these devices often lack robust security measures, potentially creating vulnerabilities that could be exploited to compromise broader network access or data integrity. The key risk is unauthorized access or lateral movement within the network, which could lead to disruptions in financial operations or breaches of sensitive data. A recommended defensive action is implementing network segmentation to isolate wireless systems from critical financial infrastructure, reducing the attack surface and limiting potential damage if a breach occurs."
+      "llm_explanation": ""
     },
     {
       "rank": 3,
-      "score": 45.269,
-      "cosine_sim": 0.0772,
+      "score": 34.63,
+      "cosine_sim": 0.0786,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.3,
+      "mitre_bonus": 0.21,
       "severity": "high",
       "severity_multiplier": 1.2,
       "event_id": "94",
@@ -106,14 +106,14 @@
           "match_type": "technique"
         }
       ],
-      "llm_explanation": "The Mirai botnet targeting home routers poses a significant risk to the organization due to its potential to disrupt network infrastructure, particularly through DDoS attacks. Given the organization's reliance on critical financial systems like SWIFT Gateway and Oracle Database, a Mirai infection could enable attackers to leverage compromised devices to launch large-scale attacks, potentially overwhelming these key assets. The primary risk is the disruption of services and reputational damage resulting from such an attack. To mitigate this threat, the organization should enhance network perimeter security by deploying advanced intrusion detection systems and enforcing strong authentication protocols on IoT devices to prevent Mirai botnet infections."
+      "llm_explanation": ""
     },
     {
       "rank": 4,
-      "score": 42.323,
-      "cosine_sim": 0.079,
+      "score": 31.484,
+      "cosine_sim": 0.0785,
       "cpe_boost": 0.0,
-      "mitre_bonus": 0.45,
+      "mitre_bonus": 0.315,
       "severity": "low",
       "severity_multiplier": 0.8,
       "event_id": "107",
@@ -139,41 +139,12 @@
           "match_type": "actor"
         }
       ],
-      "llm_explanation": "The FIN7 threat group's evolving phishing campaigns using malicious LNK files pose a significant risk to financial organizations leveraging SWIFT Gateways and Oracle Databases. Given that these assets are critical for financial transactions and data storage, an attack could lead to unauthorized access or data breaches, resulting in financial loss and reputational damage. A recommended defensive action is implementing enhanced email filtering and endpoint detection to identify and block malicious LNK files, coupled with employee training on phishing awareness to mitigate this threat effectively."
+      "llm_explanation": ""
     },
     {
       "rank": 5,
-      "score": 24.35,
-      "cosine_sim": 0.0435,
-      "cpe_boost": 0.2,
-      "mitre_bonus": 0.0,
-      "severity": "medium",
-      "severity_multiplier": 1.0,
-      "event_id": "83",
-      "title": "Oracle PoS hack",
-      "entities": {
-        "technologies": [
-          "POS systems",
-          "Oracle"
-        ],
-        "industries": [
-          "Retail"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [
-          "malware",
-          "T1059"
-        ],
-        "severity": "medium",
-        "summary": "Attackers compromised Oracle's PoS systems using malware to steal financial data."
-      },
-      "mitre_matches": [],
-      "llm_explanation": "The Oracle PoS hack is relevant to the finance organization because it exploits a known vulnerability in Oracle's technology, which they rely on for critical operations such as their SWIFT Gateway. The key risk here is that attackers could potentially gain unauthorized access to their Point of Sale systems, leading to financial data theft and operational disruptions. To mitigate this risk, the organization should implement regular updates and patches for all Oracle systems, particularly those connected to sensitive assets like the SWIFT Gateway."
-    },
-    {
-      "rank": 6,
-      "score": 18.806,
-      "cosine_sim": 0.1881,
+      "score": 20.032,
+      "cosine_sim": 0.2003,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "medium",
@@ -196,9 +167,38 @@
       "llm_explanation": ""
     },
     {
+      "rank": 6,
+      "score": 18.426,
+      "cosine_sim": 0.0443,
+      "cpe_boost": 0.14,
+      "mitre_bonus": 0.0,
+      "severity": "medium",
+      "severity_multiplier": 1.0,
+      "event_id": "83",
+      "title": "Oracle PoS hack",
+      "entities": {
+        "technologies": [
+          "POS systems",
+          "Oracle"
+        ],
+        "industries": [
+          "Retail"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [
+          "malware",
+          "T1059"
+        ],
+        "severity": "medium",
+        "summary": "Attackers compromised Oracle's PoS systems using malware to steal financial data."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
       "rank": 7,
-      "score": 15.045,
-      "cosine_sim": 0.1881,
+      "score": 16.026,
+      "cosine_sim": 0.2003,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "low",
@@ -222,8 +222,8 @@
     },
     {
       "rank": 8,
-      "score": 13.031,
-      "cosine_sim": 0.1086,
+      "score": 14.534,
+      "cosine_sim": 0.1211,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -248,31 +248,8 @@
     },
     {
       "rank": 9,
-      "score": 12.415,
-      "cosine_sim": 0.1552,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.0,
-      "severity": "low",
-      "severity_multiplier": 0.8,
-      "event_id": "122",
-      "title": "Silence â€“ a new Trojan attacking financial organizations",
-      "entities": {
-        "technologies": [],
-        "industries": [
-          "financial"
-        ],
-        "threat_actors": [],
-        "attack_techniques": [],
-        "severity": "low",
-        "summary": "A new Trojan named Silence is targeting financial organizations."
-      },
-      "mitre_matches": [],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 10,
-      "score": 11.941,
-      "cosine_sim": 0.0995,
+      "score": 13.181,
+      "cosine_sim": 0.1098,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -298,9 +275,32 @@
       "llm_explanation": ""
     },
     {
+      "rank": 10,
+      "score": 12.487,
+      "cosine_sim": 0.1561,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "low",
+      "severity_multiplier": 0.8,
+      "event_id": "122",
+      "title": "Silence â€“ a new Trojan attacking financial organizations",
+      "entities": {
+        "technologies": [],
+        "industries": [
+          "financial"
+        ],
+        "threat_actors": [],
+        "attack_techniques": [],
+        "severity": "low",
+        "summary": "A new Trojan named Silence is targeting financial organizations."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
       "rank": 11,
-      "score": 10.528,
-      "cosine_sim": 0.0877,
+      "score": 11.823,
+      "cosine_sim": 0.0985,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -327,8 +327,8 @@
     },
     {
       "rank": 12,
-      "score": 10.452,
-      "cosine_sim": 0.1307,
+      "score": 11.762,
+      "cosine_sim": 0.147,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "low",
@@ -352,8 +352,8 @@
     },
     {
       "rank": 13,
-      "score": 8.622,
-      "cosine_sim": 0.0718,
+      "score": 9.644,
+      "cosine_sim": 0.0804,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -381,8 +381,8 @@
     },
     {
       "rank": 14,
-      "score": 8.488,
-      "cosine_sim": 0.0707,
+      "score": 9.516,
+      "cosine_sim": 0.0793,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -409,8 +409,8 @@
     },
     {
       "rank": 15,
-      "score": 7.908,
-      "cosine_sim": 0.0659,
+      "score": 8.854,
+      "cosine_sim": 0.0738,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -440,8 +440,8 @@
     },
     {
       "rank": 16,
-      "score": 7.423,
-      "cosine_sim": 0.0619,
+      "score": 8.373,
+      "cosine_sim": 0.0698,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -470,31 +470,8 @@
     },
     {
       "rank": 17,
-      "score": 7.064,
-      "cosine_sim": 0.0589,
-      "cpe_boost": 0.0,
-      "mitre_bonus": 0.0,
-      "severity": "high",
-      "severity_multiplier": 1.2,
-      "event_id": "176",
-      "title": "Technical Analysis and Solution of WebLogic Server (WLS) Component Vulnerability",
-      "entities": {
-        "technologies": [
-          "Oracle WebLogic Server"
-        ],
-        "industries": [],
-        "threat_actors": [],
-        "attack_techniques": [],
-        "severity": "high",
-        "summary": "A critical vulnerability in Oracle WebLogic Server, identified as CVE-2019-2725, allows remote code execution and has been addressed with patches."
-      },
-      "mitre_matches": [],
-      "llm_explanation": ""
-    },
-    {
-      "rank": 18,
-      "score": 6.987,
-      "cosine_sim": 0.0699,
+      "score": 7.848,
+      "cosine_sim": 0.0785,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "medium",
@@ -522,9 +499,9 @@
       "llm_explanation": ""
     },
     {
-      "rank": 19,
-      "score": 6.775,
-      "cosine_sim": 0.0565,
+      "rank": 18,
+      "score": 7.713,
+      "cosine_sim": 0.0643,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -552,9 +529,9 @@
       "llm_explanation": ""
     },
     {
-      "rank": 20,
-      "score": 6.522,
-      "cosine_sim": 0.0544,
+      "rank": 19,
+      "score": 7.35,
+      "cosine_sim": 0.0612,
       "cpe_boost": 0.0,
       "mitre_bonus": 0.0,
       "severity": "high",
@@ -578,6 +555,29 @@
         ],
         "severity": "high",
         "summary": "An operation targeting credit card businesses with cheap and effective methods, likely involving phishing and malware."
+      },
+      "mitre_matches": [],
+      "llm_explanation": ""
+    },
+    {
+      "rank": 20,
+      "score": 7.259,
+      "cosine_sim": 0.0605,
+      "cpe_boost": 0.0,
+      "mitre_bonus": 0.0,
+      "severity": "high",
+      "severity_multiplier": 1.2,
+      "event_id": "176",
+      "title": "Technical Analysis and Solution of WebLogic Server (WLS) Component Vulnerability",
+      "entities": {
+        "technologies": [
+          "Oracle WebLogic Server"
+        ],
+        "industries": [],
+        "threat_actors": [],
+        "attack_techniques": [],
+        "severity": "high",
+        "summary": "A critical vulnerability in Oracle WebLogic Server, identified as CVE-2019-2725, allows remote code execution and has been addressed with patches."
       },
       "mitre_matches": [],
       "llm_explanation": ""

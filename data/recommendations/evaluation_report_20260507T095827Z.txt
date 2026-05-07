@@ -1,0 +1,737 @@
+======================================================================
+  CTI Recommendation Engine — Evaluation Report  (DEV-48)
+  Generated      : 2026-05-07 09:58 UTC
+  Organisations  : ORG-FB-001, ORG-EN-001, ORG-CL-003, ORG-CL-002, ORG-CL-001, ORG-HC-002, ORG-FB-002, ORG-HC-003, ORG-EN-002, ORG-HC-001, ORG-SB-99, ORG-EN-003
+  CTI events     : 745
+  Top-N analysed : 20
+======================================================================
+
+SECTION 1 — Top-10 recommendations per organisation
+----------------------------------------------------------------------
+
+  ORG-FB-001  (Finance)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 66.8           | high           | yes            | The rise of Te |
+| 2              | 66.0           | high           | yes            | New Android Tr |
+| 3              | 60.9           | high           | yes            | Threat Spotlig |
+| 4              | 54.5           | low            | yes            | FIN7 Evolution |
+| 5              | 53.0           | high           | yes            | The Norsk Hydr |
+| 6              | 51.8           | high           | yes            | Multiple Group |
+| 7              | 49.0           | medium         | yes            | Mahalo FIN7: R |
+| 8              | 46.1           | high           | yes            | Poisoning the  |
+| 9              | 45.0           | medium         | yes            | OSINT - Dridex |
+| 10             | 44.8           | medium         | yes            | C2 With It All |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-EN-001  (Energy)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 116.2          | high           | yes            | Category: Netw |
+| 2              | 114.8          | high           | yes            | Category: Exte |
+| 3              | 103.8          | high           | yes            | OSINT - A Look |
+| 4              | 100.5          | medium         | yes            | Category: Exte |
+| 5              | 89.1           | medium         | yes            | Category: Exte |
+| 6              | 88.8           | medium         | yes            | Category: Exte |
+| 7              | 88.7           | medium         | yes            | Category: Exte |
+| 8              | 85.0           | medium         | yes            | Category: Exte |
+| 9              | 78.6           | high           | yes            | Category: Exte |
+| 10             | 68.3           | high           | yes            | Sofacy Attacks |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-CL-003  (Other)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 68.9           | high           | yes            | Threat Spotlig |
+| 2              | 62.6           | high           | yes            | New Android Tr |
+| 3              | 58.1           | high           | yes            | The rise of Te |
+| 4              | 56.9           | medium         | yes            | OSINT - Dridex |
+| 5              | 56.5           | medium         | yes            | C2 With It All |
+| 6              | 55.6           | high           | yes            | The Norsk Hydr |
+| 7              | 54.2           | high           | yes            | Category: Anti |
+| 8              | 49.4           | medium         | yes            | Category: Othe |
+| 9              | 49.4           | medium         | yes            | Category: Anti |
+| 10             | 49.4           | medium         | yes            | Category: Othe |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-CL-002  (Other)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 57.2           | high           | yes            | New Android Tr |
+| 2              | 55.0           | high           | yes            | Threat Spotlig |
+| 3              | 54.7           | high           | yes            | The rise of Te |
+| 4              | 53.3           | high           | yes            | The Norsk Hydr |
+| 5              | 52.9           | high           | yes            | Multiple Group |
+| 6              | 50.1           | low            | yes            | FIN7 Evolution |
+| 7              | 45.7           | medium         | yes            | Category: Exte |
+| 8              | 45.4           | medium         | yes            | OSINT - Dridex |
+| 9              | 45.1           | medium         | yes            | C2 With It All |
+| 10             | 42.5           | low            | yes            | TeslaCrypt (20 |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-CL-001  (Other)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 69.1           | high           | yes            | Threat Spotlig |
+| 2              | 60.0           | low            | yes            | FIN7 Evolution |
+| 3              | 57.0           | medium         | yes            | OSINT - Dridex |
+| 4              | 57.0           | high           | yes            | New Android Tr |
+| 5              | 56.6           | medium         | yes            | C2 With It All |
+| 6              | 54.6           | high           | yes            | The rise of Te |
+| 7              | 53.2           | high           | yes            | The Norsk Hydr |
+| 8              | 44.2           | medium         | yes            | Category: Exte |
+| 9              | 43.5           | high           | yes            | The â€œEyePyra |
+| 10             | 42.4           | high           | yes            | New Sofacy Att |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-HC-002  (Healthcare)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 54.7           | high           | yes            | New Android Tr |
+| 2              | 53.3           | high           | yes            | Threat Spotlig |
+| 3              | 53.2           | medium         | yes            | OSINT Black Vi |
+| 4              | 53.1           | high           | yes            | The rise of Te |
+| 5              | 52.2           | high           | yes            | The Norsk Hydr |
+| 6              | 44.1           | medium         | yes            | OSINT - Dridex |
+| 7              | 43.9           | medium         | yes            | C2 With It All |
+| 8              | 43.2           | medium         | yes            | Category: Exte |
+| 9              | 40.3           | low            | yes            | TeslaCrypt (20 |
+| 10             | 37.5           | high           | yes            | The â€œEyePyra |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-FB-002  (Finance)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 63.4           | high           | yes            | New Android Tr |
+| 2              | 59.1           | high           | yes            | Threat Spotlig |
+| 3              | 58.6           | high           | yes            | The rise of Te |
+| 4              | 52.1           | high           | yes            | The Norsk Hydr |
+| 5              | 47.9           | medium         | yes            | Mahalo FIN7: R |
+| 6              | 47.5           | low            | yes            | FIN7 Evolution |
+| 7              | 44.0           | medium         | yes            | OSINT - Dridex |
+| 8              | 43.8           | medium         | yes            | C2 With It All |
+| 9              | 42.0           | medium         | yes            | Category: Exte |
+| 10             | 40.0           | low            | yes            | TeslaCrypt (20 |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-HC-003  (Healthcare)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 80.7           | high           | yes            | Category: Exte |
+| 2              | 79.6           | high           | yes            | Category: Netw |
+| 3              | 66.2           | high           | yes            | OSINT - A Look |
+| 4              | 56.4           | high           | yes            | New Android Tr |
+| 5              | 55.3           | low            | yes            | TeslaCrypt (20 |
+| 6              | 54.4           | high           | yes            | Threat Spotlig |
+| 7              | 54.2           | high           | yes            | The rise of Te |
+| 8              | 53.2           | medium         | yes            | OSINT Black Vi |
+| 9              | 53.0           | high           | yes            | The Norsk Hydr |
+| 10             | 52.3           | high           | yes            | Category: Exte |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-EN-002  (Energy)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 86.4           | medium         | yes            | Category: Exte |
+| 2              | 83.2           | medium         | yes            | Category: Exte |
+| 3              | 77.8           | high           | yes            | Category: Exte |
+| 4              | 77.1           | high           | yes            | Category: Netw |
+| 5              | 64.5           | high           | yes            | OSINT - A Look |
+| 6              | 54.7           | high           | yes            | New Android Tr |
+| 7              | 53.9           | high           | yes            | Category: Anti |
+| 8              | 53.3           | high           | yes            | Threat Spotlig |
+| 9              | 53.2           | high           | yes            | The rise of Te |
+| 10             | 52.3           | high           | yes            | Category: Exte |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-HC-001  (Healthcare)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 68.3           | high           | yes            | Threat Spotlig |
+| 2              | 56.5           | medium         | yes            | OSINT - Dridex |
+| 3              | 56.2           | high           | yes            | New Android Tr |
+| 4              | 56.1           | medium         | yes            | C2 With It All |
+| 5              | 54.1           | high           | yes            | The rise of Te |
+| 6              | 53.3           | high           | yes            | The â€œEyePyra |
+| 7              | 52.9           | high           | yes            | The Norsk Hydr |
+| 8              | 52.6           | medium         | yes            | OSINT Black Vi |
+| 9              | 47.1           | high           | yes            | Multiple Group |
+| 10             | 45.1           | medium         | yes            | Category: Exte |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-SB-99  (Finance)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 55.8           | medium         | yes            | Mahalo FIN7: R |
+| 2              | 36.9           | high           | yes            | New Mirai Vari |
+| 3              | 34.6           | high           | yes            | New wave of Mi |
+| 4              | 31.5           | low            | yes            | FIN7 Evolution |
+| 5              | 20.0           | medium         | -              | Argenta phishi |
+| 6              | 18.4           | medium         | -              | Oracle PoS hac |
+| 7              | 16.0           | low            | -              | Beobank Phishi |
+| 8              | 14.5           | high           | -              | Several polish |
+| 9              | 13.2           | high           | -              | New Android Tr |
+| 10             | 12.5           | low            | -              | Silence â€“ a  |
++----------------+----------------+----------------+----------------+----------------+
+
+  ORG-EN-003  (Energy)
+
++----------------+----------------+----------------+----------------+----------------+
+| Rank           | Score          | Severity       | MITRE          | Title          |
++----------------+----------------+----------------+----------------+----------------+
+| 1              | 82.6           | high           | yes            | New Sofacy Att |
+| 2              | 79.9           | high           | yes            | Category: Netw |
+| 3              | 79.6           | high           | yes            | OSINT - A Look |
+| 4              | 72.5           | high           | yes            | Sofacy Attacks |
+| 5              | 68.6           | high           | yes            | Threat Spotlig |
+| 6              | 56.7           | medium         | yes            | OSINT - Dridex |
+| 7              | 56.5           | high           | yes            | New Android Tr |
+| 8              | 56.3           | medium         | yes            | C2 With It All |
+| 9              | 54.3           | high           | yes            | The rise of Te |
+| 10             | 54.0           | high           | yes            | Category: Anti |
++----------------+----------------+----------------+----------------+----------------+
+
+SECTION 2 — Cross-organisation differentiation (Overlap@10)
+----------------------------------------------------------------------
+
+  ORG-FB-001  vs  ORG-EN-001
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-FB-001  vs  ORG-CL-003
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-001  vs  ORG-CL-002
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-001  vs  ORG-CL-001
+    Overlap@10 : 53.85%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-001  vs  ORG-HC-002
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-001  vs  ORG-FB-002
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-001  vs  ORG-HC-003
+    Overlap@10 : 25.00%  [PASS — engine differentiates well]
+
+  ORG-FB-001  vs  ORG-EN-002
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-FB-001  vs  ORG-HC-001
+    Overlap@10 : 53.85%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-001  vs  ORG-SB-99
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-FB-001  vs  ORG-EN-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-EN-001  vs  ORG-CL-003
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-CL-002
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-CL-001
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-HC-002
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-FB-002
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-HC-003
+    Overlap@10 : 25.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-EN-002
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-EN-001  vs  ORG-HC-001
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-SB-99
+    Overlap@10 : 0.00%  [PASS — engine differentiates well]
+
+  ORG-EN-001  vs  ORG-EN-003
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-CL-003  vs  ORG-CL-002
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-003  vs  ORG-CL-001
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-003  vs  ORG-HC-002
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-003  vs  ORG-FB-002
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-003  vs  ORG-HC-003
+    Overlap@10 : 25.00%  [PASS — engine differentiates well]
+
+  ORG-CL-003  vs  ORG-EN-002
+    Overlap@10 : 25.00%  [PASS — engine differentiates well]
+
+  ORG-CL-003  vs  ORG-HC-001
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-003  vs  ORG-SB-99
+    Overlap@10 : 5.26%  [PASS — engine differentiates well]
+
+  ORG-CL-003  vs  ORG-EN-003
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-002  vs  ORG-CL-001
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-002  vs  ORG-HC-002
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-002  vs  ORG-FB-002
+    Overlap@10 : 81.82%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-002  vs  ORG-HC-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-002  vs  ORG-EN-002
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-CL-002  vs  ORG-HC-001
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-002  vs  ORG-SB-99
+    Overlap@10 : 11.11%  [PASS — engine differentiates well]
+
+  ORG-CL-002  vs  ORG-EN-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-001  vs  ORG-HC-002
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-001  vs  ORG-FB-002
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-001  vs  ORG-HC-003
+    Overlap@10 : 25.00%  [PASS — engine differentiates well]
+
+  ORG-CL-001  vs  ORG-EN-002
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-CL-001  vs  ORG-HC-001
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-CL-001  vs  ORG-SB-99
+    Overlap@10 : 11.11%  [PASS — engine differentiates well]
+
+  ORG-CL-001  vs  ORG-EN-003
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-002  vs  ORG-FB-002
+    Overlap@10 : 66.67%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-002  vs  ORG-HC-003
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-002  vs  ORG-EN-002
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-HC-002  vs  ORG-HC-001
+    Overlap@10 : 81.82%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-002  vs  ORG-SB-99
+    Overlap@10 : 5.26%  [PASS — engine differentiates well]
+
+  ORG-HC-002  vs  ORG-EN-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-002  vs  ORG-HC-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-002  vs  ORG-EN-002
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-FB-002  vs  ORG-HC-001
+    Overlap@10 : 53.85%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-FB-002  vs  ORG-SB-99
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-FB-002  vs  ORG-EN-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-003  vs  ORG-EN-002
+    Overlap@10 : 53.85%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-003  vs  ORG-HC-001
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-003  vs  ORG-SB-99
+    Overlap@10 : 5.26%  [PASS — engine differentiates well]
+
+  ORG-HC-003  vs  ORG-EN-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-EN-002  vs  ORG-HC-001
+    Overlap@10 : 17.65%  [PASS — engine differentiates well]
+
+  ORG-EN-002  vs  ORG-SB-99
+    Overlap@10 : 5.26%  [PASS — engine differentiates well]
+
+  ORG-EN-002  vs  ORG-EN-003
+    Overlap@10 : 42.86%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-HC-001  vs  ORG-SB-99
+    Overlap@10 : 5.26%  [PASS — engine differentiates well]
+
+  ORG-HC-001  vs  ORG-EN-003
+    Overlap@10 : 33.33%  [WARN — high overlap, profiles may need more distinct terms]
+
+  ORG-SB-99  vs  ORG-EN-003
+    Overlap@10 : 5.26%  [PASS — engine differentiates well]
+
+
+SECTION 3 — Ablation study: MITRE ATT&CK matching contribution
+----------------------------------------------------------------------
+  Question: does adding MITRE matching improve over TF-IDF + CPE alone?
+
+  ORG-FB-001  (Finance)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +34.125 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 23.8%
+      CPE boost     : 1.6%
+      MITRE bonus   : 74.6%
+
+    Most frequently matched techniques/actors:
+      T1566                : 16 event(s)
+      T1486                : 11 event(s)
+      FIN7                 : 2 event(s)
+      T1110                : 1 event(s)
+
+  ORG-EN-001  (Energy)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +65.588 points
+    Max lift (single event)    : +108.0 points
+    Rank changes caused        : 19
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 11.4%
+      CPE boost     : 0.0%
+      MITRE bonus   : 88.6%
+
+    Most frequently matched techniques/actors:
+      SOFACY               : 10 event(s)
+      T1566                : 9 event(s)
+      APT28                : 9 event(s)
+      TURLA                : 5 event(s)
+      T1486                : 4 event(s)
+
+  ORG-CL-003  (Other)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +39.285 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 13.4%
+      CPE boost     : 10.0%
+      MITRE bonus   : 76.6%
+
+    Most frequently matched techniques/actors:
+      T1566                : 11 event(s)
+      T1486                : 8 event(s)
+      TURLA                : 8 event(s)
+
+  ORG-CL-002  (Other)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +34.545 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 17.4%
+      CPE boost     : 1.6%
+      MITRE bonus   : 81.0%
+
+    Most frequently matched techniques/actors:
+      T1566                : 17 event(s)
+      T1486                : 11 event(s)
+      FIN7                 : 2 event(s)
+
+  ORG-CL-001  (Other)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +34.755 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 19
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 12.5%
+      CPE boost     : 14.1%
+      MITRE bonus   : 73.4%
+
+    Most frequently matched techniques/actors:
+      T1566                : 18 event(s)
+      T1486                : 9 event(s)
+      FIN7                 : 2 event(s)
+      T1110                : 1 event(s)
+
+  ORG-HC-002  (Healthcare)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +33.705 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 13.3%
+      CPE boost     : 0.0%
+      MITRE bonus   : 86.7%
+
+    Most frequently matched techniques/actors:
+      T1486                : 15 event(s)
+      T1566                : 13 event(s)
+      BLACK VINE           : 1 event(s)
+
+  ORG-FB-002  (Finance)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +34.545 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 18.1%
+      CPE boost     : 0.0%
+      MITRE bonus   : 81.9%
+
+    Most frequently matched techniques/actors:
+      T1566                : 16 event(s)
+      T1486                : 10 event(s)
+      FIN7                 : 2 event(s)
+      T1110                : 2 event(s)
+
+  ORG-HC-003  (Healthcare)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +46.005 points
+    Max lift (single event)    : +73.8 points
+    Rank changes caused        : 19
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 11.8%
+      CPE boost     : 2.9%
+      MITRE bonus   : 85.3%
+
+    Most frequently matched techniques/actors:
+      T1566                : 11 event(s)
+      APT28                : 10 event(s)
+      T1486                : 9 event(s)
+      BLACK VINE           : 1 event(s)
+
+  ORG-EN-002  (Energy)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +51.12 points
+    Max lift (single event)    : +74.25 points
+    Rank changes caused        : 18
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 11.5%
+      CPE boost     : 0.0%
+      MITRE bonus   : 88.5%
+
+    Most frequently matched techniques/actors:
+      APT28                : 9 event(s)
+      TURLA                : 9 event(s)
+      T1566                : 7 event(s)
+      T1486                : 4 event(s)
+
+  ORG-HC-001  (Healthcare)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +33.495 points
+    Max lift (single event)    : +50.4 points
+    Rank changes caused        : 20
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 12.0%
+      CPE boost     : 17.4%
+      MITRE bonus   : 70.6%
+
+    Most frequently matched techniques/actors:
+      T1566                : 18 event(s)
+      T1486                : 10 event(s)
+      BLACK VINE           : 1 event(s)
+
+  ORG-SB-99  (Finance)
+    Events improved by MITRE  : 4 / 20
+    Mean score lift            : +5.355 points
+    Max lift (single event)    : +31.5 points
+    Rank changes caused        : 19
+    MITRE coverage in top-20  : 20.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 82.3%
+      CPE boost     : 3.8%
+      MITRE bonus   : 13.9%
+
+    Most frequently matched techniques/actors:
+      FIN7                 : 2 event(s)
+      T1110                : 2 event(s)
+
+  ORG-EN-003  (Energy)
+    Events improved by MITRE  : 20 / 20
+    Mean score lift            : +48.593 points
+    Max lift (single event)    : +73.8 points
+    Rank changes caused        : 18
+    MITRE coverage in top-20  : 100.0%
+
+    Average score component breakdown (% of raw pre-severity score):
+      TF-IDF cosine : 11.8%
+      CPE boost     : 4.3%
+      MITRE bonus   : 83.9%
+
+    Most frequently matched techniques/actors:
+      T1566                : 10 event(s)
+      SOFACY               : 7 event(s)
+      TURLA                : 7 event(s)
+      T1486                : 6 event(s)
+
+SECTION 4 — Severity distribution in top-N results
+----------------------------------------------------------------------
+
++----------------+----------------+----------------+----------------+----------------+----------------+
+| Org ID         | Critical       | High           | Medium         | Low            | Unknown        |
++----------------+----------------+----------------+----------------+----------------+----------------+
+| ORG-FB-001     | 0              | 10             | 7              | 3              | 0              |
+| ORG-EN-001     | 0              | 11             | 9              | 0              | 0              |
+| ORG-CL-003     | 0              | 11             | 9              | 0              | 0              |
+| ORG-CL-002     | 0              | 12             | 5              | 3              | 0              |
+| ORG-CL-001     | 0              | 13             | 4              | 3              | 0              |
+| ORG-HC-002     | 0              | 13             | 5              | 2              | 0              |
+| ORG-FB-002     | 0              | 12             | 5              | 3              | 0              |
+| ORG-HC-003     | 0              | 9              | 10             | 1              | 0              |
+| ORG-EN-002     | 0              | 9              | 11             | 0              | 0              |
+| ORG-HC-001     | 0              | 12             | 6              | 2              | 0              |
+| ORG-SB-99      | 0              | 12             | 4              | 4              | 0              |
+| ORG-EN-003     | 0              | 10             | 10             | 0              | 0              |
++----------------+----------------+----------------+----------------+----------------+----------------+
+
+SECTION 5 — Key findings
+----------------------------------------------------------------------
+
+  [PASS] Differentiation: top-10 overlap between ORG-FB-001 and ORG-EN-001 is 0%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 54%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-FB-001 and ORG-HC-003 is 25%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-FB-001 and ORG-EN-002 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 54%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-FB-001 and ORG-SB-99 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-CL-003 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-CL-002 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-CL-001 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-HC-002 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-FB-002 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-HC-003 is 25%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-HC-001 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-SB-99 is 0%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-001 and ORG-EN-003 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-003 and ORG-HC-003 is 25%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-003 and ORG-EN-002 is 25%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-003 and ORG-SB-99 is 5%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 82%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-002 and ORG-EN-002 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-002 and ORG-SB-99 is 11%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-001 and ORG-HC-003 is 25%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-001 and ORG-EN-002 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-CL-001 and ORG-SB-99 is 11%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 67%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-HC-002 and ORG-EN-002 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 82%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-HC-002 and ORG-SB-99 is 5%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-FB-002 and ORG-EN-002 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 54%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-FB-002 and ORG-SB-99 is 18%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 54%. Consider adding more sector-specific terms to org profiles.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-HC-003 and ORG-SB-99 is 5%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-002 and ORG-HC-001 is 18%. The engine produces sector-specific results.
+  [PASS] Differentiation: top-10 overlap between ORG-EN-002 and ORG-SB-99 is 5%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 43%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-HC-001 and ORG-SB-99 is 5%. The engine produces sector-specific results.
+  [WARN] Differentiation: top-10 overlap is 33%. Consider adding more sector-specific terms to org profiles.
+  [PASS] Differentiation: top-10 overlap between ORG-SB-99 and ORG-EN-003 is 5%. The engine produces sector-specific results.
+  [PASS] MITRE matching (ORG-FB-001): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-EN-001): improved 20 events, max lift +108.0 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-CL-003): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-CL-002): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-CL-001): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-HC-002): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-FB-002): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-HC-003): improved 20 events, max lift +73.8 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-EN-002): improved 20 events, max lift +74.25 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-HC-001): improved 20 events, max lift +50.4 pts, 100.0% of top-N matched.
+  [PASS] MITRE matching (ORG-SB-99): improved 4 events, max lift +31.5 pts, 20.0% of top-N matched.
+  [PASS] MITRE matching (ORG-EN-003): improved 20 events, max lift +73.8 pts, 100.0% of top-N matched.
+
+======================================================================
+  End of report
+======================================================================
