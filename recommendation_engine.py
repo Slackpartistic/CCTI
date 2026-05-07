@@ -387,6 +387,32 @@ def _cti_event_to_document(entities: Dict[str, Any]) -> str:
 
 
 # ============================================================================ #
+# Entity confidence lookup
+# ============================================================================ #
+
+def _get_entity_confidence(entities: Dict[str, Any], bucket: str, text: str) -> float:
+    """
+    Return the confidence score for a specific entity from entity_details.
+
+    Falls back to 0.7 when no matching detail record exists (e.g. for events
+    produced by an older NER run that pre-dates the entity_details field).
+
+    Args:
+        entities: The entities dict from a CTI event.
+        bucket:   The entity bucket to search (e.g. "threat_actors", "attack_techniques").
+        text:     The entity text to look up (case-insensitive).
+
+    Returns:
+        Confidence float in [0.0, 1.0], defaulting to 0.7 if not found.
+    """
+    text_lower = text.lower()
+    for detail in entities.get("entity_details", []):
+        if detail.get("bucket") == bucket and detail.get("text", "").lower() == text_lower:
+            return float(detail.get("confidence", 0.7))
+    return 0.7
+
+
+# ============================================================================ #
 # CPE / asset name boost
 # ============================================================================ #
 
@@ -408,6 +434,9 @@ def _compute_cpe_boost(
     if not assets or not cti_techs_lower:
         return 0.0
 
+    # Build a map from lowercased tech name → original casing (for confidence lookup)
+    cti_techs_map = {t.lower(): t for t in entities.get("technologies", [])}
+
     hits = 0.0
     for asset in assets:
         asset_name = asset.get("asset_name", "").lower()
@@ -419,14 +448,20 @@ def _compute_cpe_boost(
         if len(cpe_parts) >= 5:
             cpe_product = cpe_parts[4].replace("_", " ").lower()
 
-        matched = any(
-            asset_name in tech or tech in asset_name or
-            (cpe_product and (cpe_product in tech or tech in cpe_product))
-            for tech in cti_techs_lower
+        matched_tech = next(
+            (
+                tech for tech in cti_techs_map
+                if asset_name in tech or tech in asset_name or
+                (cpe_product and (cpe_product in tech or tech in cpe_product))
+            ),
+            None,
         )
 
-        if matched:
-            hits += criticality / 5.0
+        if matched_tech is not None:
+            confidence = _get_entity_confidence(
+                entities, "technologies", cti_techs_map[matched_tech]
+            )
+            hits += (criticality / 5.0) * confidence
 
         if hits >= 3.0:
             break
@@ -502,17 +537,22 @@ def compute_mitre_score(
     }
 
     cti_t_codes = extract_techniques(entities.get("attack_techniques", []))
-    cti_actors  = {a.lower().strip() for a in entities.get("threat_actors", [])}
+    # Keep original casing for confidence lookups
+    cti_actors_raw = {a.strip(): a.strip() for a in entities.get("threat_actors", [])}
+    cti_actors     = {a.lower() for a in cti_actors_raw}
 
     score = 0.0
 
-    # Technique overlap
-    for _ in org_t_codes & cti_t_codes:
-        score += boost_per_match
+    # Technique overlap — scaled by the confidence of each matched technique
+    for t_code in org_t_codes & cti_t_codes:
+        confidence = _get_entity_confidence(entities, "attack_techniques", t_code)
+        score += boost_per_match * confidence
 
-    # Actor overlap — weighted 1.5x because a named actor is a strong signal
-    for _ in org_actors & cti_actors:
-        score += boost_per_match * 1.5
+    # Actor overlap — weighted 1.5x; confidence-scaled
+    for actor_lower in org_actors & cti_actors:
+        original = cti_actors_raw.get(actor_lower, actor_lower)
+        confidence = _get_entity_confidence(entities, "threat_actors", original)
+        score += boost_per_match * 1.5 * confidence
 
     return min(score, 0.90)
 
@@ -852,12 +892,18 @@ def run_recommendation_engine(
     }
 
 
+def _safe_str(text: str, max_len: int = 0) -> str:
+    """Strip non-ASCII characters that can't be printed on Windows cp1252 consoles."""
+    out = text.encode("ascii", errors="replace").decode("ascii")
+    return out[:max_len] if max_len else out
+
+
 def _print_summary(profile: Dict[str, Any], recommendations: List[Dict[str, Any]]) -> None:
     org_id   = profile.get("metadata", {}).get("org_id", "?")
     industry = profile.get("organizational_context", {}).get("industry_sector", "?")
 
     print(f"\n{'='*65}")
-    print(f"  CTI Recommendation Engine — DEV-48")
+    print(f"  CTI Recommendation Engine - DEV-48")
     print(f"  Organisation : {org_id} ({industry})")
     print(f"  Results      : {len(recommendations)} recommendations")
     print(f"{'='*65}")
@@ -877,11 +923,11 @@ def _print_summary(profile: Dict[str, Any], recommendations: List[Dict[str, Any]
 
         print(f"\n  #{rec['rank']:02d} {level}  Score: {score:.2f}  Severity: {sev}{mitre_tag}")
         print(f"       Event ID : {rec['event_id']}")
-        print(f"       Title    : {rec['title'][:75]}")
-        print(f"       Summary  : {rec['entities'].get('summary', '')[:100]}")
+        print(f"       Title    : {_safe_str(rec['title'], 75)}")
+        print(f"       Summary  : {_safe_str(rec['entities'].get('summary', ''), 100)}")
         if rec.get("llm_explanation"):
-            print(f"       Analysis : {rec['llm_explanation'][:150]}...")
-        print(f"       {'─'*57}")
+            print(f"       Analysis : {_safe_str(rec['llm_explanation'], 150)}...")
+        print(f"       {'-'*57}")
 
     print(f"\n  Output saved to: data/recommendations/\n{'='*65}\n")
 
@@ -931,7 +977,7 @@ if __name__ == "__main__":
             run_recommendation_engine(
                 org_id        = org_id,
                 use_llm       = not args.no_llm,
-                top_n         = args.page_size if hasattr(args, 'page_size') else args.top_n,
+                top_n         = args.top_n,
                 top_n_explain = args.top_n_explain,
                 min_score     = args.min_score,
                 save_output   = not args.no_save,
