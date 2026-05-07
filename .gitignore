@@ -15,5 +15,10 @@ venv/
 .venv/
 env/
 
-# ChromaDB vector store (regenerate with stix_ingestor.py)
+# ChromaDB vector store (regenerate with data_ingestor.py)
 chroma_db/
+vector_store/
+cti_microservice_v1/vector_store/
+
+# Claude Code internal session state
+.claude/
