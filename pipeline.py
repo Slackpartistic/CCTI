@@ -288,7 +288,7 @@ def step_ingest() -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="CCTI end-to-end pipeline: MISP -> filter -> NER -> STIX -> recommendations -> evaluate -> ingest"
+        description="CCTI end-to-end pipeline: MISP -> filter -> format -> NER -> normalise -> STIX -> recommendations -> evaluate -> ingest"
     )
     parser.add_argument(
         "--skip-fetch",

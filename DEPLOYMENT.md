@@ -23,21 +23,30 @@ MISP_EVENT_LIMIT=200
 
 Do not commit `.env`.
 
-## Step 2: Build The Container
+## Step 2: Deploy
 
 ```bash
-docker compose build
+./deploy.sh
 ```
 
-The image installs the Python dependencies and the spaCy English model used by the NER step.
+The deployment script performs the standard server deployment:
 
-## Step 3: Run The Pipeline
+- Pulls the latest code with `git pull --ff-only`.
+- Builds the Docker image.
+- Runs the CTI pipeline job.
+- Starts or restarts the API service.
+- Verifies `/api/v1/health`.
+
+Useful deployment options:
 
 ```bash
-docker compose --profile jobs run --rm pipeline
+SKIP_PULL=1 ./deploy.sh
+SKIP_BUILD=1 ./deploy.sh
+SKIP_PIPELINE=1 ./deploy.sh
+BRANCH=main ./deploy.sh
 ```
 
-This generates or updates:
+The pipeline generates or updates:
 
 ```text
 data/cleaned/
@@ -47,9 +56,9 @@ data/recommendations/
 cti_microservice_v1/vector_store/
 ```
 
-## Step 4: Start The API
+## Step 3: Start The API Manually
 
-Dashboard-only mode starts fastest and is the default:
+Dashboard-only mode starts fastest and is the default. Use this command when running the API without the deployment script:
 
 ```bash
 docker compose up -d api
@@ -67,7 +76,7 @@ Health check:
 curl http://localhost:8000/api/v1/health
 ```
 
-## Step 5: Enable Full RAG Mode
+## Step 4: Enable Full RAG Mode
 
 In `.env`, change:
 
@@ -83,7 +92,7 @@ docker compose up -d api
 
 Full RAG mode loads ChromaDB and transformer/LLM dependencies, so startup is slower and needs more memory.
 
-## Step 6: Deploy On DigitalOcean
+## Step 5: Deploy On DigitalOcean
 
 On a Droplet:
 
@@ -96,15 +105,13 @@ cd CCTI
 cp .env.example .env
 ```
 
-Edit `.env`, then:
+Edit `.env`, then deploy:
 
 ```bash
-docker compose build
-docker compose --profile jobs run --rm pipeline
-docker compose up -d api
+./deploy.sh
 ```
 
-## Step 7: Schedule Pipeline Updates
+## Step 6: Schedule Pipeline Updates
 
 Run every 6 hours with cron:
 
@@ -115,29 +122,15 @@ crontab -e
 Add:
 
 ```cron
-0 */6 * * * cd /opt/CCTI && docker compose --profile jobs run --rm pipeline >> /var/log/ccti-pipeline.log 2>&1
+0 */6 * * * cd /opt/CCTI && SKIP_PULL=1 SKIP_BUILD=1 ./deploy.sh >> /var/log/ccti-deploy.log 2>&1
 ```
 
 Adjust `/opt/CCTI` to the actual repo path on your server.
 
-## Step 8: Check Logs
+## Step 7: Check Logs
 
 ```bash
 docker compose logs -f api
 docker compose --profile jobs run --rm pipeline
+tail -f /var/log/ccti-deploy.log
 ```
-
-## Step 9: Recommended Repo Cleanup Later
-
-After Docker is working, reorganise the code gradually:
-
-```text
-app/                 FastAPI service
-pipeline/            MISP fetch, filtering, NER, STIX, recommendations
-data/                local/generated CTI data
-profiles/            organisation profile JSON
-docs/                project documents
-tests/               shared tests
-```
-
-Avoid doing this restructure before deployment works, because path changes may break the current pipeline.

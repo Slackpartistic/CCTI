@@ -293,9 +293,9 @@ input[type=text]{width:220px}
   font-family:var(--font-mono);font-size:10px;color:var(--text-muted)
 }
 .status-live{color:var(--green);display:flex;align-items:center;gap:5px}
-.pipeline{display:flex}
+.pipeline{display:flex;overflow-x:auto}
 .pipe-step{
-  padding:0 12px;height:44px;display:flex;align-items:center;border-left:1px solid var(--border);
+  padding:0 10px;height:44px;display:flex;align-items:center;border-left:1px solid var(--border);
   font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted);transition:color .15s
 }
 .pipe-step.done{color:var(--green)}
@@ -541,11 +541,15 @@ input[type=text]{width:220px}
   <div class="statusbar">
     <div class="status-live"><div class="pulse"></div><span id="live-label">Connecting to API…</span></div>
     <div class="pipeline">
-      <div class="pipe-step done">① Ingest</div>
+      <div class="pipe-step done">① Fetch</div>
       <div class="pipe-step done">② Filter</div>
-      <div class="pipe-step done">③ NER</div>
-      <div class="pipe-step active">④ Recommend</div>
-      <div class="pipe-step queued">⑤ RAG Query</div>
+      <div class="pipe-step done">③ Format</div>
+      <div class="pipe-step done">④ NER</div>
+      <div class="pipe-step done">⑤ Normalise</div>
+      <div class="pipe-step done">⑥ STIX</div>
+      <div class="pipe-step active">⑦ Recommend</div>
+      <div class="pipe-step queued">⑧ Evaluate</div>
+      <div class="pipe-step queued">⑨ Vector DB</div>
     </div>
   </div>
 </div><!-- /app -->
@@ -561,7 +565,7 @@ input[type=text]{width:220px}
       <div class="chat-avatar-sm">RAG</div>
       <div>
         <div class="chat-head-title">SOC RAG Assistant</div>
-        <div class="chat-head-sub">Connected to ChromaDB vector store</div>
+        <div class="chat-head-sub">Available in full RAG mode</div>
       </div>
     </div>
     <button class="chat-close" id="close-chat-btn">×</button>
@@ -569,7 +573,7 @@ input[type=text]{width:220px}
   <div class="chat-messages" id="chat-messages">
     <div class="chat-msg">
       <div class="chat-msg-avatar ai-avatar">AI</div>
-      <div class="chat-bubble ai-bubble">I am connected to the ChromaDB Vector Store. Ask me questions about our ingested threat intel!</div>
+      <div class="chat-bubble ai-bubble">Natural-language CTI querying is available when the API runs in full RAG mode.</div>
     </div>
   </div>
   <div class="chat-input-wrap">
