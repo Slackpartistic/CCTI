@@ -191,7 +191,7 @@ if __name__ == "__main__":
     # 2. Dynamically build paths relative to the script's location
     # This goes up one level (..) and into the cti_rag_microservice folder
     PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, ".."))
-    STIX_FILE = "curated_threats_stix3.json"
+    STIX_FILE = os.path.join(BASE_DIR, "curated_threats_stix3.json")
     RECOMMENDATIONS_DIR = os.path.join(PROJECT_ROOT, "data", "recommendations")
     
     # Run the unified ingestion workflow

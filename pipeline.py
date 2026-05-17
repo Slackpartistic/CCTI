@@ -64,10 +64,9 @@ NER_OUTPUT_PATH = ROOT / "ner" / "ner_results_v3.json"
 # ── MISP configuration ───────────────────────────────────────────────────────
 # API key is read from the MISP_API_KEY environment variable.
 # Set it in your shell before running:  export MISP_API_KEY=<your-key>
-# Fallback to the lab key for convenience — do not commit production keys.
 
 MISP_BASE   = os.getenv("MISP_BASE_URL", "https://misp.cti-lab.me")
-API_KEY     = os.getenv("MISP_API_KEY",  "REDACTED")
+API_KEY     = os.getenv("MISP_API_KEY")
 EVENT_LIMIT = int(os.getenv("MISP_EVENT_LIMIT", "200"))
 
 HEADERS = {
@@ -110,6 +109,11 @@ def step_fetch() -> bool:
     _step(1, "Fetching events from MISP API...")
     print(f"  Endpoint     : {MISP_BASE}/events/restSearch")
     print(f"  Event limit  : {EVENT_LIMIT}")
+
+    if not API_KEY:
+        print("  ERROR — MISP_API_KEY is not set.")
+        print("  Create a .env file from .env.example or export MISP_API_KEY before running.")
+        return False
 
     try:
         response = requests.post(

@@ -17,8 +17,8 @@ class Config:
     # Using flan-t5-large for better reasoning capabilities in a 15-hour scope
     LLM_MODEL_ID = os.getenv("LLM_MODEL_ID", "google/flan-t5-large")
 
-    OLLAMA_MODEL = "deepseek-r1:14b"  # Change to "deepseek-r1:7b" if you want it faster
-    OLLAMA_BASE_URL = "http://localhost:11434" # Default Ollama port
+    OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "deepseek-r1:14b")
+    OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     
     # --- RAG Retrieval Settings ---
     # The number of top-matching STIX chunks to retrieve for the LLM to read (k=4 is a solid default)

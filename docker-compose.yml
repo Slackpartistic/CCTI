@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ner:/app/ner
+      - ./cti_microservice_v1/curated_threats_stix3.json:/app/cti_microservice_v1/curated_threats_stix3.json
+      - ./cti_microservice_v1/vector_store:/app/cti_microservice_v1/vector_store
+    restart: unless-stopped
+
+  pipeline:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    command: ["python", "pipeline.py"]
+    volumes:
+      - ./data:/app/data
+      - ./ner:/app/ner
+      - ./cti_microservice_v1/curated_threats_stix3.json:/app/cti_microservice_v1/curated_threats_stix3.json
+      - ./cti_microservice_v1/vector_store:/app/cti_microservice_v1/vector_store
+    profiles:
+      - jobs
