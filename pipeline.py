@@ -52,8 +52,21 @@ from pathlib import Path
 
 import requests
 
-# Suppress SSL warnings — MISP lab uses a self-signed certificate
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+from crypto_utils import decrypt_json, encrypt_file, encryption_enabled
+
+# ── SSL configuration ─────────────────────────────────────────────────────────
+# MISP_CA_BUNDLE: path to a CA cert file or directory to verify the MISP cert.
+# MISP_VERIFY_SSL: set to "false" to disable verification (dev/self-signed only).
+# If neither is set, SSL is verified against the system CA bundle (recommended).
+
+_SSL_VERIFY_ENV = os.getenv("MISP_VERIFY_SSL", "true").strip().lower()
+if _SSL_VERIFY_ENV == "false":
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+    MISP_SSL_VERIFY: bool | str = False
+elif os.getenv("MISP_CA_BUNDLE"):
+    MISP_SSL_VERIFY = os.getenv("MISP_CA_BUNDLE")   # path to cert bundle
+else:
+    MISP_SSL_VERIFY = True                           # system CA (production default)
 
 # ── Paths ────────────────────────────────────────────────────────────────────
 
@@ -120,7 +133,7 @@ def step_fetch() -> bool:
             f"{MISP_BASE}/events/restSearch",
             headers=HEADERS,
             json={"limit": EVENT_LIMIT, "returnFormat": "json", "includeContext": True},
-            verify=False,
+            verify=MISP_SSL_VERIFY,
             timeout=30,
         )
         response.raise_for_status()
@@ -133,7 +146,10 @@ def step_fetch() -> bool:
         with RAW_EVENTS_PATH.open("w", encoding="utf-8") as f:
             json.dump(events, f, indent=2, ensure_ascii=False)
 
-        print(f"  OK — {len(events)} events saved -> {RAW_EVENTS_PATH.relative_to(ROOT)}")
+        # Encrypt raw events on disk if CCTI_ENCRYPTION_KEY is set
+        encrypt_file(RAW_EVENTS_PATH)
+        enc_note = " (encrypted)" if encryption_enabled() else ""
+        print(f"  OK — {len(events)} events saved -> {RAW_EVENTS_PATH.relative_to(ROOT)}{enc_note}")
         return True
 
     except requests.exceptions.ConnectionError:
@@ -257,7 +273,14 @@ def step_recommend() -> bool:
             except Exception as e:  # noqa: BLE001
                 print(f"    WARNING — skipped {org_id}: {e}")
 
-        print(f"\n  Recommendations saved -> data/recommendations/")
+        # Encrypt recommendation files if CCTI_ENCRYPTION_KEY is set
+        rec_dir = ROOT / "data" / "recommendations"
+        if encryption_enabled():
+            for rec_file in rec_dir.glob("recommendations_*.json"):
+                encrypt_file(rec_file)
+            print(f"\n  Recommendations saved -> data/recommendations/ (encrypted)")
+        else:
+            print(f"\n  Recommendations saved -> data/recommendations/")
         return True
 
     except Exception as e:  # noqa: BLE001

@@ -131,7 +131,12 @@ ENTITIES_PER_BUCKET: int = int(os.getenv("DASHBOARD_ENTITIES_PER_BUCKET",
 # Pydantic response models
 # --------------------------------------------------------------------------- #
 class ThreatRecord(BaseModel):
-    """Public projection of one cleaned MISP attribute."""
+    """Public projection of one cleaned MISP attribute.
+
+    Internal MISP fields (event_id, raw event_info) are intentionally
+    excluded from this model to avoid leaking internal identifiers and
+    source metadata through the API.
+    """
     id: str
     uuid: str = ""
     type: str
@@ -141,8 +146,6 @@ class ThreatRecord(BaseModel):
     to_ids: bool = False
     comment: str = ""
     timestamp: str = ""
-    event_id: str = ""
-    event_info: str = ""
     tags: List[str] = []
 
 

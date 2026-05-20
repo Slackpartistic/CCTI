@@ -1,5 +1,6 @@
 requests
 urllib3
+cryptography
 pandas
 openpyxl
 numpy
