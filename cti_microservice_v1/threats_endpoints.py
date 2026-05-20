@@ -216,8 +216,11 @@ def _load_cleaned() -> List[Dict[str, Any]]:
         return []
     logger.info("Loading cleaned dataset: %s", path)
     try:
-        with path.open("r", encoding="utf-8") as fh:
-            data = json.load(fh)
+        # Use decrypt_json so the loader works whether or not the file
+        # was encrypted by the pipeline (CCTI_ENCRYPTION_KEY controls this).
+        sys.path.insert(0, str(_REPO_ROOT))
+        from crypto_utils import decrypt_json
+        data = decrypt_json(path)
     except (OSError, json.JSONDecodeError) as exc:
         logger.error("Failed to load %s: %s", path, exc)
         return []

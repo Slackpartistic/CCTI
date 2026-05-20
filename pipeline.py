@@ -176,6 +176,10 @@ def step_filter() -> bool:
         cleaned_path, stats_path = run_pipeline(ROOT)
         print(f"  Cleaned attributes -> {cleaned_path.relative_to(ROOT)}")
         print(f"  Filter stats       -> {stats_path.relative_to(ROOT)}")
+        # Encrypt filtered output — decrypt_json() in threats_endpoints handles reads
+        encrypt_file(cleaned_path)
+        if encryption_enabled():
+            print(f"  Filtered file encrypted.")
         return True
     except FileNotFoundError as e:
         print(f"  ERROR — {e}")
@@ -293,7 +297,14 @@ def step_recommend() -> bool:
 def step_evaluate() -> bool:
     """Evaluate recommendation quality across all org profiles."""
     _step(8, "Evaluating recommendation engine output...")
-    return _run([sys.executable, str(ROOT / "evaluation.py")], "evaluation.py")
+    ok = _run([sys.executable, str(ROOT / "evaluation.py")], "evaluation.py")
+    if ok:
+        rec_dir = ROOT / "data" / "recommendations"
+        for report in rec_dir.glob("evaluation_report_*.json"):
+            encrypt_file(report)
+        if encryption_enabled():
+            print(f"  Evaluation reports encrypted.")
+    return ok
 
 
 # ── Step 9: Vector DB ingestion ───────────────────────────────────────────────

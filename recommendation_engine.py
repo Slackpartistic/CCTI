@@ -237,10 +237,10 @@ def load_org_profile(org_id: str) -> Dict[str, Any]:
             "Expected layout: Profiling/Instances/*.json"
         )
 
+    from crypto_utils import decrypt_json
     for path in sorted(_PROFILES_DIR.glob("*.json")):
         try:
-            with path.open("r", encoding="utf-8") as fh:
-                profile = json.load(fh)
+            profile = decrypt_json(path)
         except (OSError, json.JSONDecodeError) as exc:
             logger.warning("Skipping unreadable profile %s: %s", path.name, exc)
             continue
@@ -261,11 +261,11 @@ def list_available_profiles() -> List[Dict[str, str]]:
     if not _PROFILES_DIR.is_dir():
         return []
 
+    from crypto_utils import decrypt_json
     summaries = []
     for path in sorted(_PROFILES_DIR.glob("*.json")):
         try:
-            with path.open("r", encoding="utf-8") as fh:
-                profile = json.load(fh)
+            profile = decrypt_json(path)
             summaries.append({
                 "org_id":          profile.get("metadata", {}).get("org_id", "unknown"),
                 "industry_sector": profile.get("organizational_context", {}).get("industry_sector", "unknown"),
