@@ -166,8 +166,8 @@ def main():
         output_dir=output_dir,
         eval_strategy="no",             # Change to "epoch" if you add an eval_dataset
         learning_rate=2e-5,             # Slightly lower LR for stable fine-tuning
-        per_device_train_batch_size=8,  # Adjust based on your VRAM (12GB RTX 4080 can handle 16 or 32 easily)
-        num_train_epochs=15,            # Increased epochs to force learning beyond 'O'
+        per_device_train_batch_size=32, # RTX 5080 16GB -- bumped up for speed
+        num_train_epochs=5,             # Reduced from 15 to prevent overfitting on 4,856 samples
         weight_decay=0.01,
         save_strategy="epoch",          # Save a checkpoint every epoch
         logging_steps=10,

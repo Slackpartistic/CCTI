@@ -35,8 +35,8 @@ def _load_secbert():
             "token-classification",
             model=_SECBERT_MODEL_PATH,
             tokenizer=_SECBERT_MODEL_PATH,
-            aggregation_strategy="simple",  # merges B-/I- tokens into full spans
-            device=-1,                       # CPU; change to 0 for GPU
+            aggregation_strategy="first",   # uses first subword token label per word
+            device=0 if __import__("torch").cuda.is_available() else -1,  # GPU if available
         )
         print("SecBERT model loaded.")
         return _secbert_pipeline
