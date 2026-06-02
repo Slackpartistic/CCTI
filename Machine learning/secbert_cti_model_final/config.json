@@ -1,0 +1,51 @@
+{
+  "add_cross_attention": false,
+  "architectures": [
+    "BertForTokenClassification"
+  ],
+  "attention_probs_dropout_prob": 0.1,
+  "bos_token_id": null,
+  "classifier_dropout": null,
+  "dtype": "float32",
+  "eos_token_id": null,
+  "gradient_checkpointing": false,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 768,
+  "id2label": {
+    "0": "O",
+    "1": "B-ACTOR",
+    "2": "B-IND",
+    "3": "B-TECH",
+    "4": "B-TTP",
+    "5": "I-ACTOR",
+    "6": "I-IND",
+    "7": "I-TECH",
+    "8": "I-TTP"
+  },
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "is_decoder": false,
+  "label2id": {
+    "B-ACTOR": 1,
+    "B-IND": 2,
+    "B-TECH": 3,
+    "B-TTP": 4,
+    "I-ACTOR": 5,
+    "I-IND": 6,
+    "I-TECH": 7,
+    "I-TTP": 8,
+    "O": 0
+  },
+  "layer_norm_eps": 1e-12,
+  "max_position_embeddings": 514,
+  "model_type": "bert",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 6,
+  "pad_token_id": 0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.8.1",
+  "type_vocab_size": 1,
+  "use_cache": false,
+  "vocab_size": 52000
+}

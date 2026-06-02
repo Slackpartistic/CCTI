@@ -1,8 +1,82 @@
 import argparse
 import json
 import re
+import sys
+from pathlib import Path
 import spacy
 from spacy.matcher import PhraseMatcher
+
+# Path to the fine-tuned SecBERT model
+_SECBERT_MODEL_PATH = str(
+    Path(__file__).resolve().parent.parent / "Machine learning" / "secbert_cti_model_final"
+)
+
+# SecBERT label → our entity bucket mapping
+_SECBERT_LABEL_MAP = {
+    "ACTOR": "threat_actors",
+    "IND":   "industries",
+    "TECH":  "technologies",
+    "TTP":   "attack_techniques",
+}
+
+# Lazy-loaded SecBERT model (only loaded when --use-secbert is passed)
+_secbert_pipeline = None
+
+
+def _load_secbert():
+    """Load the fine-tuned SecBERT NER pipeline (once, on first call)."""
+    global _secbert_pipeline
+    if _secbert_pipeline is not None:
+        return _secbert_pipeline
+    try:
+        from transformers import pipeline as hf_pipeline
+        print(f"Loading SecBERT model from {_SECBERT_MODEL_PATH}...")
+        _secbert_pipeline = hf_pipeline(
+            "token-classification",
+            model=_SECBERT_MODEL_PATH,
+            tokenizer=_SECBERT_MODEL_PATH,
+            aggregation_strategy="simple",  # merges B-/I- tokens into full spans
+            device=-1,                       # CPU; change to 0 for GPU
+        )
+        print("SecBERT model loaded.")
+        return _secbert_pipeline
+    except Exception as e:
+        print(f"WARNING: Could not load SecBERT model: {e}", file=sys.stderr)
+        return None
+
+
+def run_secbert_ner(text: str, entities: dict) -> None:
+    """
+    Run SecBERT inference on text and merge results into the entities dict.
+    Confidence is set to 0.80 — above spaCy (0.75) but below hard dictionary (0.90)
+    since the training data was derived from LLM output rather than ground truth.
+    """
+    model = _load_secbert()
+    if model is None:
+        return
+
+    try:
+        predictions = model(text[:512])  # BERT max 512 tokens
+    except Exception as e:
+        print(f"WARNING: SecBERT inference failed: {e}", file=sys.stderr)
+        return
+
+    for pred in predictions:
+        raw_label = pred.get("entity_group", "")
+        # Strip B- / I- prefix if aggregation_strategy didn't (safety net)
+        label = raw_label.lstrip("BI-").strip()
+        bucket = _SECBERT_LABEL_MAP.get(label)
+        if not bucket:
+            continue
+
+        span = pred.get("word", "").strip()
+        if len(span) < 2:
+            continue
+
+        score = float(pred.get("score", 0.80))
+        confidence = round(min(max(score, 0.50), 0.95), 3)
+
+        add_entity(entities, bucket, span, "secbert", confidence)
 
 nlp = spacy.load("en_core_web_sm")
 
@@ -86,6 +160,7 @@ parser.add_argument("--use-llm", action="store_true", help="Enable Ollama/DeepSe
 parser.add_argument("--llm-model", default="deepseek-r1:14b", help="Ollama model name.")
 parser.add_argument("--llm-limit", type=int, default=25, help="Maximum records to enrich with LLM.")
 parser.add_argument("--llm-all", action="store_true", help="Send every record to the LLM until --llm-limit.")
+parser.add_argument("--use-secbert", action="store_true", help="Enable fine-tuned SecBERT NER as an additional extraction layer.")
 args = parser.parse_args()
 
 
@@ -357,6 +432,10 @@ for item in data:
         llm_used += 1
         llm_result = run_llm_ner(text, args.llm_model)
         merge_llm_entities(structured_entities, llm_result)
+
+    # 3b. SecBERT NER (optional, enabled with --use-secbert)
+    if args.use_secbert:
+        run_secbert_ner(text, structured_entities)
 
     # 4. deduplicate
     for k in [

@@ -208,10 +208,13 @@ def step_prepare_ner_input() -> bool:
 
 # ── Step 4: NER (spaCy) ──────────────────────────────────────────────────────
 
-def step_ner() -> bool:
+def step_ner(use_secbert: bool = False) -> bool:
     """Run the spaCy NER module to extract threat entities."""
     _step(4, "Running spaCy NER to extract threat entities...")
-    return _run([sys.executable, str(ROOT / "ner" / "ner_cti.py")], "ner_cti.py")
+    cmd = [sys.executable, str(ROOT / "ner" / "ner_cti.py")]
+    if use_secbert:
+        cmd.append("--use-secbert")
+    return _run(cmd, "ner_cti.py")
 
 
 # ── Step 5: Normalise MITRE techniques ───────────────────────────────────────
@@ -349,6 +352,11 @@ def main() -> int:
         action="store_true",
         help="Skip ChromaDB vector store ingestion (step 9)",
     )
+    parser.add_argument(
+        "--use-secbert",
+        action="store_true",
+        help="Enable fine-tuned SecBERT as an additional NER layer in step 4",
+    )
     args = parser.parse_args()
 
     _banner(f"CCTI End-to-End Pipeline  |  {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
@@ -377,7 +385,7 @@ def main() -> int:
         return 1
 
     # Step 4 — NER
-    if not step_ner():
+    if not step_ner(use_secbert=args.use_secbert):
         print("\nPipeline aborted at Step 4.")
         return 1
 

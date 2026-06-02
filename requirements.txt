@@ -18,3 +18,5 @@ sentence-transformers
 stix2
 pydantic
 ollama
+transformers
+torch

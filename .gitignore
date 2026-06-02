@@ -34,5 +34,9 @@ cti_microservice_v1/vector_store/
 .cache/
 models/
 
+# Large trained model weights (regenerate by running train_secbert.py)
+Machine learning/secbert_cti_model_final/model.safetensors
+Machine learning/secbert_cti_model_final/training_args.bin
+
 # Claude Code internal session state
 .claude/
