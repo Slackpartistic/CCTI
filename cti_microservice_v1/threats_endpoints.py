@@ -440,9 +440,108 @@ async def get_org_recommendations(org_id: str):
 
 @router.get("/api/v1/profiles", tags=["System"])
 async def get_all_profiles():
-    """Returns a list of all organization profiles found in Profiling/Instances/"""
-    from recommendation_engine import list_available_profiles
-    return list_available_profiles()
+    """
+    Returns all organisation profiles with full sidebar data:
+      org_id, industry_sector, risk_profile (level string),
+      tech_stack (list of asset names), mitre_landscape (list of TTPs/actors)
+    """
+    profiles_dir = _REPO_ROOT / "Profiling" / "Instances"
+    if not profiles_dir.is_dir():
+        return []
+
+    sys.path.insert(0, str(_REPO_ROOT))
+    from crypto_utils import decrypt_json
+
+    results = []
+    for path in sorted(profiles_dir.glob("*.json")):
+        try:
+            profile = decrypt_json(path)
+        except Exception:
+            continue
+
+        assets = profile.get("technology_stack", {}).get("assets", [])
+        max_crit = max((a.get("criticality", 0) for a in assets), default=0)
+        if max_crit >= 5:
+            risk_level = "Critical"
+        elif max_crit >= 4:
+            risk_level = "High"
+        elif max_crit >= 3:
+            risk_level = "Medium"
+        else:
+            risk_level = "Low"
+
+        results.append({
+            "org_id":          profile.get("metadata", {}).get("org_id", path.stem),
+            "org_name":        profile.get("metadata", {}).get("org_id", path.stem),
+            "industry_sector": profile.get("organizational_context", {}).get("industry_sector", "Unknown"),
+            "risk_profile":    risk_level,
+            "tech_stack":      [a.get("asset_name", "") for a in assets],
+            "mitre_landscape": profile.get("risk_profile", {}).get("threat_landscape", []),
+        })
+
+    return results
+
+
+@router.get("/api/v1/profiles/{org_id}", tags=["System"])
+async def get_org_profile(org_id: str):
+    """
+    Returns the full organisation profile for a given org_id, including:
+      - risk_profile (critical assets, threat landscape, risk level)
+      - technology_stack (CPE assets with criticality scores)
+      - organizational_context (sector, geography)
+
+    Used by the dashboard left panel to populate Risk Profile,
+    Technology Assets, and MITRE Threat Landscape sections.
+    """
+    profiles_dir = _REPO_ROOT / "Profiling" / "Instances"
+    if not profiles_dir.is_dir():
+        raise HTTPException(status_code=404, detail="Profiles directory not found.")
+
+    sys.path.insert(0, str(_REPO_ROOT))
+    from crypto_utils import decrypt_json
+
+    for path in sorted(profiles_dir.glob("*.json")):
+        try:
+            profile = decrypt_json(path)
+        except Exception:
+            continue
+        if profile.get("metadata", {}).get("org_id") == org_id:
+            # Build a clean response the frontend can consume directly
+            tech_assets = [
+                {
+                    "name":        asset.get("asset_name", ""),
+                    "cpe":         asset.get("cpe", ""),
+                    "criticality": asset.get("criticality", 0),
+                }
+                for asset in profile.get("technology_stack", {}).get("assets", [])
+            ]
+
+            risk = profile.get("risk_profile", {})
+            critical_assets   = risk.get("critical_assets", [])
+            threat_landscape  = risk.get("threat_landscape", [])
+
+            # Derive a simple risk level from the highest asset criticality
+            max_crit = max((a["criticality"] for a in tech_assets), default=0)
+            if max_crit >= 5:
+                risk_level = "Critical"
+            elif max_crit >= 4:
+                risk_level = "High"
+            elif max_crit >= 3:
+                risk_level = "Medium"
+            else:
+                risk_level = "Low"
+
+            return {
+                "org_id":              org_id,
+                "industry_sector":     profile.get("organizational_context", {}).get("industry_sector", ""),
+                "geographic_location": profile.get("organizational_context", {}).get("geographic_location", []),
+                "risk_level":          risk_level,
+                "critical_assets":     critical_assets,
+                "threat_landscape":    threat_landscape,
+                "technology_assets":   tech_assets,
+            }
+
+    raise HTTPException(status_code=404, detail=f"No profile found for org_id='{org_id}'.")
 
 # --------------------------------------------------------------------------- #
 # Static frontend
