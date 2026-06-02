@@ -460,12 +460,22 @@ async def get_all_profiles():
             continue
 
         assets = profile.get("technology_stack", {}).get("assets", [])
-        max_crit = max((a.get("criticality", 0) for a in assets), default=0)
-        if max_crit >= 5:
+        threat_landscape = profile.get("risk_profile", {}).get("threat_landscape", [])
+
+        # Risk level based on named threat actors targeting the org.
+        # Generic terms (ransomware, phishing) don't count — only named groups/APTs.
+        _GENERIC = {"ransomware", "phishing", "malware", "spear-phishing attacks",
+                    "watering-hole attacks", "credential theft", "carding", "spear-phishing"}
+        named_actors = [
+            t for t in threat_landscape
+            if not t.upper().startswith("T1") and t.lower() not in _GENERIC
+        ]
+        n = len(named_actors)
+        if n >= 4:
             risk_level = "Critical"
-        elif max_crit >= 4:
+        elif n >= 2:
             risk_level = "High"
-        elif max_crit >= 3:
+        elif n >= 1:
             risk_level = "Medium"
         else:
             risk_level = "Low"
@@ -520,13 +530,19 @@ async def get_org_profile(org_id: str):
             critical_assets   = risk.get("critical_assets", [])
             threat_landscape  = risk.get("threat_landscape", [])
 
-            # Derive a simple risk level from the highest asset criticality
-            max_crit = max((a["criticality"] for a in tech_assets), default=0)
-            if max_crit >= 5:
+            # Risk level based on named threat actors targeting the org
+            _GENERIC = {"ransomware", "phishing", "malware", "spear-phishing attacks",
+                        "watering-hole attacks", "credential theft", "carding", "spear-phishing"}
+            named_actors = [
+                t for t in threat_landscape
+                if not t.upper().startswith("T1") and t.lower() not in _GENERIC
+            ]
+            n = len(named_actors)
+            if n >= 4:
                 risk_level = "Critical"
-            elif max_crit >= 4:
+            elif n >= 2:
                 risk_level = "High"
-            elif max_crit >= 3:
+            elif n >= 1:
                 risk_level = "Medium"
             else:
                 risk_level = "Low"
