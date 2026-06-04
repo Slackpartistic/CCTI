@@ -203,6 +203,6 @@ SecBERT (`jackaduma/SecBERT`) was fine-tuned on a combined dataset of 4,856 sent
 | Aini Li | Filtering optimisation, dashboard, deployment |
 | Zexin Zhao | SecBERT model training, ML pipeline |
 | Jiarui Li | Organisation profiling, frontend |
-| Freshin Francis | Recommendation engine, similarity matching |
+| Freshin Francis | Recommendation engine, similarity matching, frontend development |
 
 Supervisor: Prof. Mamello Thinyane, University of Adelaide
