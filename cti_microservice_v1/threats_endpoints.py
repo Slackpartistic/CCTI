@@ -508,6 +508,66 @@ async def get_org_profile(org_id: str):
             }
     raise HTTPException(status_code=404, detail=f"No profile found for org_id='{org_id}'.")
 
+@router.get("/api/v1/pipeline/status", tags=["System"])
+async def pipeline_status():
+    """
+    Returns the completion status of each pipeline step by checking
+    whether the expected output file for that step exists on disk.
+    Used by the dashboard to dynamically update pipeline step indicators.
+    """
+    rec_dir  = _REPO_ROOT / "data" / "recommendations"
+    vs_dir   = _REPO_ROOT / "cti_microservice_v1" / "vector_store"
+
+    steps = [
+        {
+            "id":    "fetch",
+            "label": "Fetch",
+            "done":  (_REPO_ROOT / "data" / "misp" / "misp_raw_events.json").exists(),
+        },
+        {
+            "id":    "filter",
+            "label": "Filter",
+            "done":  any((_REPO_ROOT / "data" / "cleaned").glob("misp_filtered_*.json")),
+        },
+        {
+            "id":    "format",
+            "label": "Format",
+            "done":  (_REPO_ROOT / "ner" / "cti_ner_input.json").exists(),
+        },
+        {
+            "id":    "ner",
+            "label": "NER",
+            "done":  (_REPO_ROOT / "ner" / "ner_results_v3.json").exists(),
+        },
+        {
+            "id":    "normalise",
+            "label": "Normalise",
+            "done":  (_REPO_ROOT / "ner" / "ner_results_v3_normalised.json").exists(),
+        },
+        {
+            "id":    "stix",
+            "label": "STIX",
+            "done":  (_REPO_ROOT / "cti_microservice_v1" / "curated_threats_stix3.json").exists(),
+        },
+        {
+            "id":    "recommend",
+            "label": "Recommend",
+            "done":  any(rec_dir.glob("recommendations_*.json")) if rec_dir.exists() else False,
+        },
+        {
+            "id":    "evaluate",
+            "label": "Evaluate",
+            "done":  any(rec_dir.glob("evaluation_report_*.json")) if rec_dir.exists() else False,
+        },
+        {
+            "id":    "ingest",
+            "label": "Vector DB",
+            "done":  (vs_dir / "chroma.sqlite3").exists(),
+        },
+    ]
+    return {"steps": steps}
+
+
 @router.get("/", include_in_schema=False)
 async def index():
     index_path = _STATIC_DIR / "index.html"

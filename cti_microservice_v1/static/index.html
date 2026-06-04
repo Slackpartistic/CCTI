@@ -566,15 +566,15 @@ input[type=text]{width:220px}
   <div class="statusbar">
     <div class="status-live"><div class="pulse"></div><span id="live-label">Connecting to API…</span></div>
     <div class="pipeline">
-      <div class="pipe-step done">① Fetch</div>
-      <div class="pipe-step done">② Filter</div>
-      <div class="pipe-step done">③ Format</div>
-      <div class="pipe-step done">④ NER</div>
-      <div class="pipe-step done">⑤ Normalise</div>
-      <div class="pipe-step done">⑥ STIX</div>
-      <div class="pipe-step active">⑦ Recommend</div>
-      <div class="pipe-step queued">⑧ Evaluate</div>
-      <div class="pipe-step queued">⑨ Vector DB</div>
+      <div class="pipe-step queued" id="pipe-fetch">① Fetch</div>
+      <div class="pipe-step queued" id="pipe-filter">② Filter</div>
+      <div class="pipe-step queued" id="pipe-format">③ Format</div>
+      <div class="pipe-step queued" id="pipe-ner">④ NER</div>
+      <div class="pipe-step queued" id="pipe-normalise">⑤ Normalise</div>
+      <div class="pipe-step queued" id="pipe-stix">⑥ STIX</div>
+      <div class="pipe-step queued" id="pipe-recommend">⑦ Recommend</div>
+      <div class="pipe-step queued" id="pipe-evaluate">⑧ Evaluate</div>
+      <div class="pipe-step queued" id="pipe-ingest">⑨ Vector DB</div>
     </div>
   </div>
 </div>
@@ -1275,7 +1275,18 @@ function bind(){
   el("next-btn").addEventListener("click",()=>{ state.page++; loadThreats(); });
   el("refresh-btn").addEventListener("click", async()=>{ el("refresh-btn").disabled=true; try{ await fetch(`${API()}/admin/reload`,{method:"POST"}); isCategoryDropdownPopulated = false; await Promise.all([loadStats(),loadEntities(),loadThreats()]); const orgId=el("filter-org").value; if (orgId === "analytics") { loadAnalyticsDashboard(); } else if (orgId) { await loadRecommendations(orgId); } }finally{ el("refresh-btn").disabled=false; } });
 }
-(async function init(){ bind(); await loadConfig(); await loadOrgDropdown(); await Promise.all([loadStats(), loadEntities(), loadThreats()]); })();
+async function loadPipelineStatus(){
+  try {
+    const res = await getJSON(`${API()}/pipeline/status`);
+    (res.steps || []).forEach(step => {
+      const el_step = document.getElementById(`pipe-${step.id}`);
+      if (!el_step) return;
+      el_step.className = 'pipe-step ' + (step.done ? 'done' : 'queued');
+    });
+  } catch(e) { console.warn('Pipeline status unavailable', e); }
+}
+
+(async function init(){ bind(); await loadConfig(); await loadOrgDropdown(); await Promise.all([loadStats(), loadEntities(), loadThreats(), loadPipelineStatus()]); el('live-label').textContent = 'API connected — pipeline live'; el('status-text').textContent = 'Live'; })();
 </script>
 
 </body>
