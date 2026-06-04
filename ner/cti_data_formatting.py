@@ -8,6 +8,7 @@ FALLBACK_XLSX = "data/misp/misp_categorized.xlsx"
 FALLBACK_SHEET = "Attribution"
 OUTPUT_CSV = "ner/clean_cti_dataset.csv"
 OUTPUT_JSON = "ner/cti_ner_input.json"
+OUTPUT_STATS = "ner/cti_ner_input_stats.json"
 
 TEXT_RICH_TYPES = {
     "campaign-id",
@@ -53,8 +54,12 @@ def tags_to_text(tags):
 
 
 def load_filtered_json(path):
-    with path.open("r", encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        from crypto_utils import decrypt_json
+        data = decrypt_json(path)
+    except ImportError:
+        with path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
     rows = []
     for attr in data:
         rows.append({
@@ -91,9 +96,13 @@ filtered_path = latest_filtered_path()
 if filtered_path:
     print(f"Using filtered CTI input: {filtered_path}")
     df = load_filtered_json(filtered_path)
+    source_file = str(filtered_path)
 else:
     print(f"No filtered CTI found under {FILTERED_DIR}; falling back to {FALLBACK_XLSX}")
     df = load_fallback_xlsx()
+    source_file = FALLBACK_XLSX
+
+input_rows = len(df)
 
 # Make sure all required columns exist
 for col in ["event_id", "attr_id", "category", "indicator", "type", "description", "tags", "event_info"]:
@@ -112,10 +121,16 @@ df = df[df["type"].astype(str).str.strip() != ""]
 df = df[df["indicator"].str.lower() != "nan"]
 df = df[df["type"].str.lower() != "nan"]
 
+candidate_rows = len(df)
 
 # Keep semantic fields plus contextual objects that help NER.
 # The filtered dataset may contain hundreds of thousands of raw URL/hash/IP rows;
 # those are useful for IoC display, but too noisy and expensive for entity extraction.
+excluded_by_type_df = df[~df["type"].isin(ALLOWED_TYPES)]
+top_excluded_types = {
+    str(type_name): int(count)
+    for type_name, count in excluded_by_type_df["type"].value_counts().head(20).items()
+}
 df = df[df["type"].isin(ALLOWED_TYPES)]
 
 # Fill missing values for text fields
@@ -179,7 +194,21 @@ for _, row in df.iterrows():
 with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
     json.dump(ner_input, f, indent=2, ensure_ascii=False)
 
+ner_stats = {
+    "source_file": source_file,
+    "input_rows": int(input_rows),
+    "candidate_rows": int(candidate_rows),
+    "ner_rows": len(ner_input),
+    "excluded_missing_required": int(input_rows - candidate_rows),
+    "excluded_by_type": int(len(excluded_by_type_df)),
+    "top_excluded_types": top_excluded_types,
+    "allowed_types": sorted(ALLOWED_TYPES),
+}
+with open(OUTPUT_STATS, "w", encoding="utf-8") as f:
+    json.dump(ner_stats, f, indent=2, ensure_ascii=False)
+
 print("Cleaning finished.")
 print("clean_cti_dataset.csv has been created.")
 print("NER input created: ner/cti_ner_input.json")
+print("NER input stats created: ner/cti_ner_input_stats.json")
 print("Number of rows:", len(ner_input))

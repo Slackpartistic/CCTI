@@ -36,7 +36,10 @@ def client(tmp_path: Path, monkeypatch):
          "value": "a" * 32, "to_ids": True, "comment": "", "timestamp": "200",
          "event_id": "1", "event_info": "feed", "tags": ["apt"]},
     ]
-    stats = {"drop_reasons": {"noise_category": 5, "duplicate": 12}}
+    stats = {
+        "drop_reasons": {"noise_category": 5, "duplicate": 12},
+        "inputs": {"mode": "json_preferred", "used_files": ["data/feed.json"], "skipped_files": []},
+    }
     (cleaned_dir / "misp_filtered_2026-04-29.json").write_text(json.dumps(payload), encoding="utf-8")
     (cleaned_dir / "misp_filter_stats_2026-04-29.json").write_text(json.dumps(stats), encoding="utf-8")
 
@@ -63,6 +66,7 @@ def test_stats_returns_totals_and_drop_reasons(client):
     assert data["total"] == 2
     assert data["by_category"]["Network activity"] == 1
     assert data["drop_reasons"]["noise_category"] == 5
+    assert data["inputs"]["mode"] == "json_preferred"
     # AC2 of frontend story: severity field is populated.
     assert "critical" in data["by_severity"]
 
@@ -112,3 +116,10 @@ def test_admin_reload_clears_cache(client):
     r = client.post("/api/v1/admin/reload")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
+
+
+def test_display_org_name_falls_back_to_profile_filename():
+    import threats_endpoints
+
+    assert threats_endpoints._display_org_name({}, Path("foodfirst_profile.json")) == "FoodFirst"
+    assert threats_endpoints._display_org_name({}, Path("royaladelaidehospital_profile.json")) == "Royal Adelaide Hospital"

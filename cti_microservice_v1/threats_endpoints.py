@@ -68,6 +68,21 @@ _DEFAULT_CLEANED_DIR = _REPO_ROOT / "data" / "cleaned"
 _DEFAULT_NER_FILE = _REPO_ROOT / "ner" / "ner_results_v3.json"
 _STATIC_DIR = _HERE / "static"
 
+_ORG_NAME_OVERRIDES = {
+    "commbank": "CommBank",
+    "electranet": "ElectraNet",
+    "foodfirst": "FoodFirst",
+    "freshmart": "FreshMart",
+    "harboureats": "HarbourEats",
+    "meddata": "MedData",
+    "payswift": "PaySwift",
+    "pharmacoaus": "PharmaCoAus",
+    "powerco": "PowerCo",
+    "royaladelaidehospital": "Royal Adelaide Hospital",
+    "securebank": "SecureBank",
+    "sunpower": "SunPower",
+}
+
 
 def _cleaned_dir() -> Path:
     return Path(os.getenv("CCTI_CLEANED_DIR", str(_DEFAULT_CLEANED_DIR)))
@@ -75,6 +90,21 @@ def _cleaned_dir() -> Path:
 
 def _ner_file() -> Path:
     return Path(os.getenv("CCTI_NER_FILE", str(_DEFAULT_NER_FILE)))
+
+
+def _display_org_name(profile: Dict[str, Any], path: Path) -> str:
+    """Resolve a human-readable organisation name for the dashboard."""
+    metadata = profile.get("metadata", {})
+    for key in ("org_name", "name", "display_name"):
+        value = metadata.get(key)
+        if value:
+            return str(value)
+
+    stem = path.stem.removesuffix("_profile").replace("-", "_").lower()
+    if stem in _ORG_NAME_OVERRIDES:
+        return _ORG_NAME_OVERRIDES[stem]
+
+    return " ".join(part.capitalize() for part in stem.split("_") if part)
 
 
 # --------------------------------------------------------------------------- #
@@ -162,6 +192,7 @@ class StatsResponse(BaseModel):
     by_severity: Dict[str, int]
     by_type: Dict[str, int]
     drop_reasons: Dict[str, int] = {}
+    inputs: Dict[str, Any] = {}
     source_file: str
 
 
@@ -241,8 +272,9 @@ def _load_stats_file() -> Dict[str, Any]:
     if not stats_path.exists():
         return {}
     try:
-        with stats_path.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+        sys.path.insert(0, str(_REPO_ROOT))
+        from crypto_utils import decrypt_json
+        return decrypt_json(stats_path)
     except (OSError, json.JSONDecodeError) as exc:
         logger.warning("Could not read stats file %s: %s", stats_path, exc)
         return {}
@@ -365,6 +397,7 @@ async def threats_stats():
         by_severity=by_severity,
         by_type=dict(sorted(by_type.items(), key=lambda kv: -kv[1])[:STATS_TOP_TYPES]),
         drop_reasons=stats.get("drop_reasons", {}),
+        inputs=stats.get("inputs", {}),
         source_file=str(source) if source else "",
     )
 
@@ -432,8 +465,9 @@ async def get_org_recommendations(org_id: str):
     logger.info(f"Serving recommendations for {org_id} from {latest_file.name}")
     
     try:
-        with latest_file.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+        sys.path.insert(0, str(_REPO_ROOT))
+        from crypto_utils import decrypt_json
+        return decrypt_json(latest_file)
     except Exception as exc:
         logger.error(f"Failed to read recommendation file {latest_file}: {exc}")
         raise HTTPException(status_code=500, detail="Internal server error reading recommendation data.")
@@ -480,10 +514,13 @@ async def get_all_profiles():
         else:
             risk_level = "Low"
 
+        org_name = _display_org_name(profile, path)
+        industry = profile.get("organizational_context", {}).get("industry_sector", "Unknown")
         results.append({
             "org_id":          profile.get("metadata", {}).get("org_id", path.stem),
-            "org_name":        profile.get("metadata", {}).get("org_id", path.stem),
-            "industry_sector": profile.get("organizational_context", {}).get("industry_sector", "Unknown"),
+            "org_name":        org_name,
+            "profile_label":   f"{org_name} — {industry}",
+            "industry_sector": industry,
             "risk_profile":    risk_level,
             "tech_stack":      [a.get("asset_name", "") for a in assets],
             "mitre_landscape": profile.get("risk_profile", {}).get("threat_landscape", []),
@@ -549,6 +586,7 @@ async def get_org_profile(org_id: str):
 
             return {
                 "org_id":              org_id,
+                "org_name":            _display_org_name(profile, path),
                 "industry_sector":     profile.get("organizational_context", {}).get("industry_sector", ""),
                 "geographic_location": profile.get("organizational_context", {}).get("geographic_location", []),
                 "risk_level":          risk_level,

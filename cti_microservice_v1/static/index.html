@@ -247,10 +247,11 @@ input[type=text]{width:220px}
 .rec-card:hover::before{opacity:.5}
 .rec-card-rank{
   position:absolute;right:16px;top:12px;
-  font-family:var(--font-mono);font-size:52px;font-weight:700;
-  color:var(--bg3);line-height:1;user-select:none
+  font-family:var(--font-mono);font-size:44px;font-weight:700;
+  color:var(--bg3);line-height:1;user-select:none;
+  opacity:0;z-index:0;pointer-events:none
 }
-.rec-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rec-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative;z-index:1;padding-right:78px}
 .rec-rank-badge{
   width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-family:var(--font-mono);font-size:10px;font-weight:600;flex-shrink:0
@@ -260,10 +261,31 @@ input[type=text]{width:220px}
 .rank-medium{background:rgba(234,179,8,.1);color:#eab308}
 .rank-low{background:var(--green-dim);color:var(--green)}
 .rec-event-id{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-left:auto}
-.rec-score{font-family:var(--font-mono);font-size:15px;font-weight:600;margin-left:10px}
+.rec-score{font-family:var(--font-mono);font-size:15px;font-weight:600;margin-left:10px;white-space:nowrap}
+.rec-relevance{
+  margin-left:auto;font-family:var(--font-mono);font-size:10px;font-weight:600;
+  color:var(--accent);background:var(--accent-dim);border:1px solid rgba(0,180,216,.25);
+  border-radius:4px;padding:4px 8px;white-space:nowrap
+}
 .score-critical{color:var(--red)}.score-high{color:var(--amber)}.score-medium{color:#eab308}.score-low{color:var(--green)}
-.rec-title-text{font-size:13px;font-weight:500;color:var(--text-primary);line-height:1.45;margin-bottom:6px;padding-right:40px}
+.rec-title-text{font-size:13px;font-weight:500;color:var(--text-primary);line-height:1.45;margin-bottom:6px;padding-right:24px;position:relative;z-index:1}
 .rec-summary{font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;border-left:2px solid var(--border-hi);padding-left:10px}
+.rec-section{margin-top:10px}
+.rec-section-label{
+  font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--text-muted);margin-bottom:4px
+}
+.rec-section-body{font-size:11px;color:var(--text-secondary);line-height:1.55}
+.rec-match-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rec-details{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--border)
+}
+.rec-details summary{
+  cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:10px;color:var(--accent);
+  display:flex;align-items:center;gap:6px
+}
+.rec-details summary::before{content:'▸';font-size:8px;color:var(--text-muted);transition:transform .15s}
+.rec-details[open] summary::before{transform:rotate(90deg)}
 
 /* Score bar */
 .score-bar-bg{height:4px;background:var(--bg3);border-radius:2px;display:flex;overflow:hidden;margin-bottom:6px}
@@ -387,7 +409,7 @@ input[type=text]{width:220px}
   <header class="topbar">
     <div class="topbar-logo">
       <div class="logo-chip">CCTI</div>
-      <div class="logo-name">Curated Threat Intelligence <span>University of Adelaide</span></div>
+      <div class="logo-name">Curated Threat Intelligence <span>Adelaide University</span></div>
     </div>
     <div class="topbar-divider"></div>
     <div class="topbar-meta">supervisor: mamello.thinyane@adelaide.edu.au</div>
@@ -718,6 +740,39 @@ function renderRecommendations(data){
   if(data.overlap_score != null) el('overlap-pill').textContent = `Overlap@10: ${(data.overlap_score*100).toFixed(0)}%`;
   if(!data.recommendations?.length){ el('recommendation-container').innerHTML=`<div class="loading-state">No recommendations returned.</div>`; return; }
 
+  const topItems = (items, n=3) => (items||[]).filter(Boolean).slice(0,n);
+  const humanJoin = items => items.length ? items.join(', ') : '';
+  const relevanceLabel = score => {
+    if(score >= 30) return 'Highly Relevant';
+    if(score >= 15) return 'Relevant';
+    if(score >= 8) return 'Monitor';
+    return 'Low Priority';
+  };
+  const sentenceCase = text => text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+  const buildRelevant = rec => {
+    const matches = rec.mitre_matches || [];
+    const actors = topItems(matches.filter(m=>m.match_type==='actor').map(m=>m.cti_technique), 3);
+    const techniques = topItems(matches.filter(m=>m.match_type==='technique').map(m=>m.cti_technique), 3);
+    const techs = topItems(rec.entities?.technologies || [], 3);
+    const parts = [];
+    if(actors.length) parts.push(`Matched tracked threat actor${actors.length>1?'s':''}: ${humanJoin(actors)}.`);
+    if(techniques.length) parts.push(`Matched ATT&CK technique${techniques.length>1?'s':''}: ${humanJoin(techniques)}.`);
+    if(techs.length) parts.push(`Mentions relevant technologies: ${humanJoin(techs)}.`);
+    return parts.join(' ') || 'Relevant indicators overlap with this organisation profile.';
+  };
+  const buildAction = rec => {
+    const actors = rec.entities?.threat_actors || [];
+    const techniques = (rec.entities?.attack_techniques || []).map(x=>x.toLowerCase());
+    const techs = (rec.entities?.technologies || []).map(x=>x.toLowerCase());
+    const actions = [];
+    if(techniques.some(t=>t.includes('phishing'))) actions.push('review email gateway detections');
+    if(techniques.some(t=>t.includes('ransomware') || t.includes('malware'))) actions.push('validate endpoint protection and backup readiness');
+    if(techs.some(t=>t.includes('linux'))) actions.push('check Linux server telemetry');
+    if(techs.some(t=>t.includes('windows') || t.includes('office'))) actions.push('verify Windows and Office patching');
+    if(actors.length) actions.push(`hunt for ${actors.slice(0,2).join('/')} indicators`);
+    return actions.length ? actions.slice(0,3).map(sentenceCase).join('; ') + '.' : 'Review detections, patch exposure, and monitor related indicators.';
+  };
+
   el('recommendation-container').innerHTML = data.recommendations.map(rec => {
     const totalRaw = rec.cosine_sim + rec.cpe_boost + rec.mitre_bonus;
     const cPct = totalRaw>0 ? (rec.cosine_sim/totalRaw)*100 : 0;
@@ -736,23 +791,38 @@ function renderRecommendations(data){
       <div class="rec-top">
         <div class="rec-rank-badge rank-${s}">#${rec.rank}</div>
         ${sevBadge(rec.severity)}
-        <span class="rec-event-id">${esc(rec.event_id||'')}</span>
-        <span class="rec-score score-${s}">${rec.score.toFixed(1)}<span style="font-size:9px;color:var(--text-muted);font-weight:400"> pts</span></span>
+        <span class="rec-relevance">${esc(relevanceLabel(rec.score))}</span>
       </div>
       <div class="rec-title-text">${esc(rec.title)}</div>
-      <div class="rec-summary">${esc(rec.entities?.summary||'')}</div>
-      <div class="score-bar-bg">
-        <div class="bar-cosine" style="width:${cPct.toFixed(1)}%"></div>
-        <div class="bar-cpe" style="width:${pPct.toFixed(1)}%"></div>
-        <div class="bar-mitre" style="width:${mPct.toFixed(1)}%"></div>
+      <div class="rec-section">
+        <div class="rec-section-label">Why it matters</div>
+        <div class="rec-section-body">${esc(rec.entities?.summary||'This threat has indicators relevant to the selected profile.')}</div>
       </div>
-      <div class="score-breakdown">
-        <div class="bd-item"><div class="bd-dot" style="background:#378ADD"></div>cosine ${rec.cosine_sim.toFixed(3)}</div>
-        <div class="bd-item"><div class="bd-dot" style="background:#1D9E75"></div>CPE +${rec.cpe_boost.toFixed(3)}</div>
-        <div class="bd-item"><div class="bd-dot" style="background:var(--amber)"></div>MITRE +${rec.mitre_bonus.toFixed(3)}</div>
-        <div class="bd-item" style="margin-left:auto">×${rec.severity_multiplier||1} sev</div>
+      <div class="rec-section">
+        <div class="rec-section-label">Why it is relevant</div>
+        <div class="rec-section-body">${esc(buildRelevant(rec))}</div>
       </div>
-      ${(actors||techs||atks)?`<div class="ent-row">${actors}${techs}${atks}</div>`:''}
+      <div class="rec-section">
+        <div class="rec-section-label">Recommended next steps</div>
+        <div class="rec-section-body">${esc(buildAction(rec))}</div>
+      </div>
+      <details class="rec-details">
+        <summary>Technical scoring details</summary>
+        <div class="score-bar-bg" style="margin-top:10px">
+          <div class="bar-cosine" style="width:${cPct.toFixed(1)}%"></div>
+          <div class="bar-cpe" style="width:${pPct.toFixed(1)}%"></div>
+          <div class="bar-mitre" style="width:${mPct.toFixed(1)}%"></div>
+        </div>
+        <div class="score-breakdown">
+          <div class="bd-item">event ${esc(rec.event_id||'')}</div>
+          <div class="bd-item">score ${rec.score.toFixed(1)}</div>
+          <div class="bd-item"><div class="bd-dot" style="background:#378ADD"></div>cosine ${rec.cosine_sim.toFixed(3)}</div>
+          <div class="bd-item"><div class="bd-dot" style="background:#1D9E75"></div>CPE +${rec.cpe_boost.toFixed(3)}</div>
+          <div class="bd-item"><div class="bd-dot" style="background:var(--amber)"></div>MITRE +${rec.mitre_bonus.toFixed(3)}</div>
+          <div class="bd-item" style="margin-left:auto">×${rec.severity_multiplier||1} sev</div>
+        </div>
+        ${(actors||techs||atks)?`<div class="ent-row">${actors}${techs}${atks}</div>`:''}
+      </details>
     </div>`;
   }).join('');
 }
@@ -762,20 +832,36 @@ async function loadOrgDropdown(){
     const profiles = await getJSON(`${API()}/profiles`);
     const select = el("filter-org");
     let html = '<option value="">⬡ Global View — Raw Intelligence Feed</option>';
+    const grouped = {};
     
     profiles.forEach(p=>{ 
-      // NEW: Save the backend data to our dictionary
+      const industry = p.industry_sector || 'Unknown Industry';
+      const risk = p.risk_profile || 'Unknown';
+      const name = p.org_name || p.org_id;
       DYNAMIC_PROFILES[p.org_id] = {
-        name: p.org_name || p.org_id, // Adjust these keys based on your actual backend JSON
-        industry: p.industry_sector || 'Unknown Industry',
-        risk: p.risk_profile || 'Unknown',
-        riskColor: p.risk_profile === 'Critical' ? 'color:var(--red)' : 'color:var(--amber)',
+        name,
+        industry,
+        risk,
+        riskColor: risk === 'Critical' ? 'color:var(--red)' : 'color:var(--amber)',
         assets: p.tech_stack || [],
         mitre: p.mitre_landscape || []
       };
-      
-      html+=`<option value="${p.org_id}">${p.org_id} — ${p.industry_sector}</option>`; 
+
+      if(!grouped[industry]) grouped[industry] = [];
+      grouped[industry].push({
+        id: p.org_id,
+        label: `${name} — ${risk} Risk (${p.org_id})`
+      });
     });
+
+    Object.keys(grouped).sort().forEach(industry=>{
+      html += `<optgroup label="${esc(industry)}">`;
+      grouped[industry]
+        .sort((a,b)=>a.label.localeCompare(b.label))
+        .forEach(p=>{ html += `<option value="${esc(p.id)}">${esc(p.label)}</option>`; });
+      html += '</optgroup>';
+    });
+
     select.innerHTML = html;
   }catch(e){ console.error("Failed to load profiles:", e); }
 }

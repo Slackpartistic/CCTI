@@ -153,6 +153,32 @@ class TestNormalisation:
 # AC4 — pipeline writes cleaned dataset to disk
 # --------------------------------------------------------------------------- #
 class TestPipelineRunner:
+    def test_discover_inputs_prefers_json_over_legacy_xlsx(self, tmp_path: Path):
+        data_dir = tmp_path / "data"
+        misp_dir = data_dir / "misp"
+        misp_dir.mkdir(parents=True)
+
+        root_json = data_dir / "feed.json"
+        misp_json = misp_dir / "misp_raw_events.json"
+        legacy_xlsx = misp_dir / "misp_categorized.xlsx"
+        root_json.write_text("[]", encoding="utf-8")
+        misp_json.write_text("[]", encoding="utf-8")
+        legacy_xlsx.write_text("legacy", encoding="utf-8")
+
+        inputs = cf.discover_inputs(tmp_path)
+
+        assert root_json in inputs
+        assert misp_json in inputs
+        assert legacy_xlsx not in inputs
+
+    def test_discover_inputs_uses_xlsx_when_no_json_exists(self, tmp_path: Path):
+        misp_dir = tmp_path / "data" / "misp"
+        misp_dir.mkdir(parents=True)
+        legacy_xlsx = misp_dir / "misp_categorized.xlsx"
+        legacy_xlsx.write_text("legacy", encoding="utf-8")
+
+        assert cf.discover_inputs(tmp_path) == [legacy_xlsx]
+
     def test_writes_cleaned_and_stats_files(self, tmp_path: Path):
         # Build a minimal repo layout under tmp_path.
         data_dir = tmp_path / "data"
@@ -182,6 +208,8 @@ class TestPipelineRunner:
         assert len(cleaned) == 1               # only the IP survived
         assert cleaned[0]["value"] == "8.8.8.8"
         assert stats["seen"] == 2 and stats["kept"] == 1
+        assert stats["inputs"]["mode"] == "json_preferred"
+        assert stats["inputs"]["used_files"] == ["data/feed.json"]
         assert "noise_category" in stats["drop_reasons"] or \
                "noise_type" in stats["drop_reasons"]
 
