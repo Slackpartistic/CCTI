@@ -194,6 +194,7 @@ class StatsResponse(BaseModel):
     drop_reasons: Dict[str, int] = {}
     inputs: Dict[str, Any] = {}
     source_file: str
+    raw_ioc_count: int = 0   # total IoCs kept by the noise-reduction filter
 
 
 class EntityList(BaseModel):
@@ -478,6 +479,21 @@ async def threats_stats():
         by_severity[a["severity"]] = by_severity.get(a["severity"], 0) + 1
         by_type[a["type"]] = by_type.get(a["type"], 0) + 1
     source = _latest_cleaned_path()
+
+    # Get raw IoC count from the most recent filter stats file
+    raw_ioc_count = 0
+    cleaned_dir = _cleaned_dir()
+    if cleaned_dir.is_dir():
+        stat_files = sorted(cleaned_dir.glob("misp_filter_stats_*.json"))
+        if stat_files:
+            try:
+                sys.path.insert(0, str(_REPO_ROOT))
+                from crypto_utils import decrypt_json
+                filter_stats = decrypt_json(stat_files[-1])
+                raw_ioc_count = int(filter_stats.get("kept", 0))
+            except Exception:
+                pass
+
     return StatsResponse(
         total=len(data),
         by_category=dict(sorted(by_category.items(), key=lambda kv: -kv[1])),
@@ -486,6 +502,7 @@ async def threats_stats():
         drop_reasons=stats.get("drop_reasons", {}),
         inputs=stats.get("inputs", {}),
         source_file=str(source) if source else "",
+        raw_ioc_count=raw_ioc_count,
     )
 
 

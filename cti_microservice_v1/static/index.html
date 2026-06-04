@@ -260,7 +260,7 @@ input[type=text]{width:220px}
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="ner-filters-panel">
           <div class="panel-head">Filters — NER & IOCs</div>
           <div class="panel-body" style="display:flex;flex-direction:column;gap:8px">
             
@@ -990,6 +990,10 @@ async function loadStats(){
   try{
     const s = await getJSON(`${API()}/threats/stats${qs}`);
     el("stat-total").textContent = s.total.toLocaleString();
+    // Show raw IoC count in header alongside NER record count
+    if (s.raw_ioc_count && s.raw_ioc_count > 0) {
+      el('source-line').textContent = `${s.raw_ioc_count.toLocaleString()} IoCs processed  |  ${s.total.toLocaleString()} NER-enriched threat records`;
+    }
     el("sev-critical").textContent = (s.by_severity.critical??0).toLocaleString();
     el("sev-high").textContent     = (s.by_severity.high??0).toLocaleString();
     el("sev-medium").textContent   = (s.by_severity.medium??0).toLocaleString();
@@ -1266,8 +1270,12 @@ function bind(){
     if(val && val !== "analytics") { el("global-sidebar").classList.add("hidden"); el("org-sidebar").classList.remove("hidden"); } 
     else { el("global-sidebar").classList.remove("hidden"); el("org-sidebar").classList.add("hidden"); }
 
-    if (val === "analytics") { el("analytics-dashboard").classList.remove("hidden"); loadAnalyticsDashboard(); } 
-    else if (val) { el("recommendations-panel").classList.remove("hidden"); updateOrgSidebar(val); loadRecommendations(val); } 
+    // Show/hide the NER filter panel — only relevant in raw intelligence feed
+    const filterPanel = el("ner-filters-panel");
+    if (filterPanel) filterPanel.style.display = (val === "" || !val) ? "" : "none";
+
+    if (val === "analytics") { el("analytics-dashboard").classList.remove("hidden"); loadAnalyticsDashboard(); }
+    else if (val) { el("recommendations-panel").classList.remove("hidden"); updateOrgSidebar(val); loadRecommendations(val); }
     else { el("generic-filters").classList.remove("hidden"); el("threats-table-container").classList.remove("hidden"); renderActivePills(); loadThreats(); }
   });
 
@@ -1284,7 +1292,6 @@ function bind(){
     if (orgId === "analytics") { loadAnalyticsDashboard(); }
     else if (orgId) { await loadRecommendations(orgId); }
     const total=el('stat-total');
-    if(total) el('source-line').textContent=(total.textContent||'').trim()+' threat records loaded from pipeline cache';
     el('status-text').textContent='Live';
   }finally{
     el("refresh-btn").disabled=false;
@@ -1310,7 +1317,6 @@ async function loadPipelineStatus(){
   el('live-label').textContent = 'API connected — pipeline live';
   el('status-text').textContent = 'Live';
   const total = el('stat-total');
-  if (total) el('source-line').textContent = (total.textContent || '').trim() + ' threat records loaded from pipeline cache';
 })();
 </script>
 
