@@ -406,6 +406,27 @@ def reload_cache() -> None:
 router = APIRouter()
 
 
+def _matches_entities(attr: Dict[str, Any], entities_filter: Optional[str]) -> bool:
+    """Return True if all comma-separated entity terms appear in any entity bucket."""
+    if not entities_filter:
+        return True
+    targets = [t.strip().lower() for t in entities_filter.split(",") if t.strip()]
+    ent = attr.get("entities", {})
+
+    def contains(target: str) -> bool:
+        for bucket in ("technologies", "malware", "tools", "industries",
+                       "threat_actors", "attack_techniques", "mitre_techniques", "vulnerabilities"):
+            if any(target in str(v).lower() for v in (ent.get(bucket) or [])):
+                return True
+        iocs = ent.get("iocs", {})
+        for bucket in ("ips", "domains", "urls", "emails"):
+            if any(target in str(v).lower() for v in (iocs.get(bucket) or [])):
+                return True
+        return False
+
+    return all(contains(t) for t in targets)
+
+
 def _matches(attr: Dict[str, Any], q: Optional[str]) -> bool:
     if not q:
         return True
@@ -421,7 +442,8 @@ async def list_threats(
     category: Optional[str] = None,
     severity: Optional[str] = Query(None, pattern="^(low|medium|high|critical)$"),
     type_: Optional[str] = Query(None, alias="type"),
-    q: Optional[str] = Query(None, description="Free-text search across value/comment/event."),
+    q: Optional[str] = None,
+    entities: Optional[str] = Query(None, description="Comma-separated NER entity filter (AND logic)."),
 ):
     """Return a filtered & paginated slice of the cleaned dataset."""
     data = _load_cleaned()
@@ -432,6 +454,8 @@ async def list_threats(
         if severity and attr.get("severity") != severity:
             return False
         if type_ and attr.get("type") != type_:
+            return False
+        if entities and not _matches_entities(attr, entities):
             return False
         return _matches(attr, q)
 

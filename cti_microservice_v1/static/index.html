@@ -1277,7 +1277,7 @@ function bind(){
   el("refresh-btn").disabled=true;
   el("refresh-btn").textContent='↺ Reloading…';
   try{
-    await fetch(`${API()}/api/v1/admin/reload`,{method:"POST"});
+    await fetch(`${API()}/admin/reload`,{method:"POST"});
     isCategoryDropdownPopulated = false;
     await Promise.all([loadStats(),loadEntities(),loadThreats(),loadPipelineStatus()]);
     const orgId=el("filter-org").value;
