@@ -1285,7 +1285,16 @@ async function loadPipelineStatus(){
   } catch(e) { console.warn('Pipeline status unavailable', e); }
 }
 
-(async function init(){ bind(); await loadConfig(); await loadOrgDropdown(); await Promise.all([loadStats(), loadEntities(), loadThreats(), loadPipelineStatus()]); el('live-label').textContent = 'API connected — pipeline live'; })();
+(async function init(){
+  bind();
+  await loadConfig();
+  await loadOrgDropdown();
+  await Promise.all([loadStats(), loadEntities(), loadThreats(), loadPipelineStatus()]);
+  el('live-label').textContent = 'API connected — pipeline live';
+  el('status-text').textContent = 'Live';
+  const total = el('stat-total');
+  if (total) el('source-line').textContent = (total.textContent || '').trim() + ' IoCs loaded from pipeline cache';
+})();
 </script>
 
 </body>
