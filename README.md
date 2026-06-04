@@ -27,13 +27,37 @@ Entity confidence scores from the NER step are propagated into the scoring — r
 
 ---
 
+## Prerequisites
+
+Before running anything, you need:
+
+1. **A MISP instance** — the pipeline fetches live threat data from a MISP REST API. The project is configured to use `misp.cti-lab.me` (University of Adelaide lab). To use your own instance, set `MISP_BASE_URL` in `.env`.
+
+2. **MISP API key** — set `MISP_API_KEY` in your `.env` file (copy from `.env.example`).
+
+3. **SecBERT model weights** — `model.safetensors` (331MB) is excluded from the repository due to size. To use `--use-secbert`, either retrain the model or obtain the weights file and place it in `Machine learning/secbert_cti_model_final/`. The pipeline runs fine without it using spaCy only.
+
+---
+
 ## Running the pipeline
 
-### Quick start
+### Docker (recommended — handles all dependencies)
+```bash
+cp .env.example .env    # fill in MISP_API_KEY
+./deploy.sh             # build image, run pipeline, start API
+# → http://localhost:8000
+```
+
+To start the dashboard only (using existing pipeline data):
+```bash
+docker compose up -d api
+```
+
+See `DEPLOYMENT.md` for full Digital Ocean deployment instructions.
+
+### Local (development)
 ```bash
 cp .env.example .env
-# Edit .env and set MISP_API_KEY
-
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 
@@ -41,30 +65,16 @@ python pipeline.py                    # full run (all 9 steps)
 python pipeline.py --skip-fetch       # use existing MISP data
 python pipeline.py --skip-recommend   # steps 1-5 only
 python pipeline.py --use-secbert      # enable SecBERT NER layer
-```
 
-### Dashboard
-```bash
 cd cti_microservice_v1
-python dashboard_only.py              # lightweight dashboard (no RAG)
+python dashboard_only.py              # dashboard only (fast startup)
 python api.py                         # full mode with RAG Q&A
-
 # → http://localhost:8000
 ```
 
-### Docker (production)
-```bash
-cp .env.example .env                  # set MISP_API_KEY and other secrets
-./deploy.sh                           # build, run pipeline, start API
-docker compose up -d api              # start dashboard only
-```
-
-See `DEPLOYMENT.md` for full Digital Ocean setup instructions.
-
 ### Tests
 ```bash
-pip install pytest
-pytest                                # runs all tests
+pytest                      # run all tests
 pytest filtering/tests/
 pytest cti_microservice_v1/tests/
 pytest tests/
