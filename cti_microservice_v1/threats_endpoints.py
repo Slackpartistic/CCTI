@@ -209,12 +209,21 @@ def _latest_cleaned_path() -> Optional[Path]:
     over raw filtered attributes (which have no entity annotations).
     Falls back to the most recent misp_filtered_*.json if NER file is absent.
     """
-    # NER results first — these have entity data so filters work
-    for fname in ("ner_results_v3_normalised.json", "ner_results_v3.json"):
-        candidate = _REPO_ROOT / "ner" / fname
-        if candidate.exists():
-            return candidate
-    # Fallback to filtered MISP data (no entity filtering, but still shows IoCs)
+    # CCTI_NER_FILE env var allows test isolation — if set but absent, skip NER lookup
+    ner_override = os.getenv("CCTI_NER_FILE", "").strip()
+    if ner_override:
+        p = Path(ner_override)
+        if p.exists():
+            return p
+        # Override set but file absent → fall through to cleaned dir (test mode)
+    else:
+        # NER results first — these have entity data so filters work
+        for fname in ("ner_results_v3_normalised.json", "ner_results_v3.json"):
+            candidate = _REPO_ROOT / "ner" / fname
+            if candidate.exists():
+                return candidate
+
+    # Fallback to filtered MISP data
     cleaned_dir = _cleaned_dir()
     if not cleaned_dir.is_dir():
         return None

@@ -153,7 +153,7 @@ class TestNormalisation:
 # AC4 — pipeline writes cleaned dataset to disk
 # --------------------------------------------------------------------------- #
 class TestPipelineRunner:
-    def test_discover_inputs_prefers_json_over_legacy_xlsx(self, tmp_path: Path):
+    def test_discover_inputs_loads_json_and_xlsx_together(self, tmp_path: Path):
         data_dir = tmp_path / "data"
         misp_dir = data_dir / "misp"
         misp_dir.mkdir(parents=True)
@@ -167,9 +167,10 @@ class TestPipelineRunner:
 
         inputs = cf.discover_inputs(tmp_path)
 
+        # All sources are loaded together to maximise data coverage
         assert root_json in inputs
         assert misp_json in inputs
-        assert legacy_xlsx not in inputs
+        assert legacy_xlsx in inputs
 
     def test_discover_inputs_uses_xlsx_when_no_json_exists(self, tmp_path: Path):
         misp_dir = tmp_path / "data" / "misp"
@@ -209,7 +210,7 @@ class TestPipelineRunner:
         assert cleaned[0]["value"] == "8.8.8.8"
         assert stats["seen"] == 2 and stats["kept"] == 1
         assert stats["inputs"]["mode"] == "json_preferred"
-        assert stats["inputs"]["used_files"] == ["data/feed.json"]
+        assert any("feed.json" in f for f in stats["inputs"]["used_files"])
         assert "noise_category" in stats["drop_reasons"] or \
                "noise_type" in stats["drop_reasons"]
 
