@@ -2,7 +2,9 @@ from transformers import AutoTokenizer, AutoModelForTokenClassification
 from transformers import pipeline
 
 # Directly load the final fine-tuned model
-model_dir = r"D:\Documents\2026\ICT project 2\CCTI-main\CCTI-main\Machine learning\secbert_cti_model_final"
+# Path is relative to this file's location so it works on any machine
+from pathlib import Path
+model_dir = str(Path(__file__).resolve().parent)
 
 print("Loading the fine-tuned SecBERT CTI model...")
 

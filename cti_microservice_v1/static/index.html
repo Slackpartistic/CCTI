@@ -214,6 +214,9 @@ input[type=text]{width:220px}
 .status-live{color:var(--green);display:flex;align-items:center;gap:5px}
 .pipeline{display:flex;overflow-x:auto}
 .pipe-step{padding:0 10px;height:44px;display:flex;align-items:center;border-left:1px solid var(--border);font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted)}
+.pipe-mini{font-family:var(--font-mono);font-size:9px;padding:3px 7px;border-radius:4px;border:1px solid var(--border);color:var(--text-muted);background:var(--bg3)}
+.pipe-mini.done{color:var(--green);border-color:rgba(34,197,94,.3);background:var(--green-dim)}
+.pipe-mini.active{color:var(--accent);border-color:rgba(0,180,216,.4);background:var(--accent-dim)}
 .pipe-step.done{color:var(--green)}
 .pipe-step.active{color:var(--accent);font-weight:600}
 .loading-state{padding:48px;text-align:center;color:var(--text-muted);font-family:var(--font-mono);font-size:12px;animation:blink 1.4s infinite}
@@ -235,8 +238,48 @@ input[type=text]{width:220px}
     <div class="topbar-spacer"></div>
     <div id="source-line" style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">Loading…</div>
     <button class="btn" id="refresh-btn">↺ Reload cache</button>
+    <button class="btn" id="run-pipeline-btn" style="background:var(--accent-dim);border-color:rgba(0,180,216,.4);color:var(--accent);">▶ Run Pipeline</button>
     <div class="topbar-status"><div class="pulse"></div><span id="status-text">Connecting…</span></div>
   </header>
+
+  <!-- Pipeline confirmation modal -->
+  <div id="pipeline-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:flex;align-items:center;justify-content:center;display:none;">
+    <div style="background:var(--bg2);border:1px solid var(--border-hi);border-radius:var(--r-lg);padding:28px 32px;max-width:420px;width:90%;">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Run Pipeline</div>
+      <p style="color:var(--text-primary);font-size:14px;margin-bottom:8px;">This will fetch live data from MISP and run all 9 pipeline steps.</p>
+      <p style="color:var(--text-secondary);font-size:12px;margin-bottom:20px;">⏱ Estimated time: <strong style="color:var(--amber)">~5-10 minutes</strong>. You can continue browsing while it runs.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button onclick="closePipelineModal()" style="font-family:var(--font-ui);font-size:12px;padding:8px 18px;background:var(--bg3);border:1px solid var(--border-hi);color:var(--text-secondary);border-radius:var(--r);cursor:pointer;">Cancel</button>
+        <button onclick="confirmRunPipeline()" style="font-family:var(--font-ui);font-size:12px;padding:8px 18px;background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:var(--r);cursor:pointer;font-weight:600;">Run Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating pipeline progress panel -->
+  <div id="pipeline-panel" style="display:none;position:fixed;bottom:60px;right:20px;width:320px;background:var(--bg2);border:1px solid var(--border-hi);border-radius:var(--r-lg);z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.4);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;" onclick="togglePipelinePanel()">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div id="pipeline-panel-pulse" class="pulse"></div>
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px;">PIPELINE RUNNING</span>
+      </div>
+      <span id="pipeline-panel-toggle" style="color:var(--text-muted);font-size:12px;">▼</span>
+    </div>
+    <div id="pipeline-panel-body" style="padding:12px 14px;">
+      <div id="pipeline-elapsed" style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:10px;">Elapsed: 0s</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="pipeline-panel-steps">
+        <span class="pipe-mini" id="pmini-fetch">① Fetch</span>
+        <span class="pipe-mini" id="pmini-filter">② Filter</span>
+        <span class="pipe-mini" id="pmini-format">③ Format</span>
+        <span class="pipe-mini" id="pmini-ner">④ NER</span>
+        <span class="pipe-mini" id="pmini-normalise">⑤ Normalise</span>
+        <span class="pipe-mini" id="pmini-stix">⑥ STIX</span>
+        <span class="pipe-mini" id="pmini-recommend">⑦ Recommend</span>
+        <span class="pipe-mini" id="pmini-evaluate">⑧ Evaluate</span>
+        <span class="pipe-mini" id="pmini-ingest">⑨ Vector DB</span>
+      </div>
+      <div id="pipeline-done-msg" style="display:none;margin-top:10px;font-family:var(--font-mono);font-size:10px;color:var(--green);">✓ Complete — refreshing data...</div>
+    </div>
+  </div>
 
   <div class="body-grid">
     <aside class="sidebar">
@@ -1305,8 +1348,86 @@ async function loadPipelineStatus(){
     (res.steps || []).forEach(step => {
       const s = document.getElementById(`pipe-${step.id}`);
       if (s) s.className = 'pipe-step ' + (step.done ? 'done' : 'queued');
+      // Also update mini panel chips
+      const m = document.getElementById(`pmini-${step.id}`);
+      if (m) m.className = 'pipe-mini ' + (step.done ? 'done' : '');
     });
   } catch(e) { console.warn('Pipeline status unavailable', e); }
+}
+
+// ── Pipeline runner ────────────────────────────────────────────────────────
+let _pipelinePoller = null;
+let _panelCollapsed = false;
+
+el('run-pipeline-btn').addEventListener('click', () => {
+  el('pipeline-modal').style.display = 'flex';
+});
+
+window.closePipelineModal = function() {
+  el('pipeline-modal').style.display = 'none';
+};
+
+window.confirmRunPipeline = async function() {
+  el('pipeline-modal').style.display = 'none';
+  try {
+    const res = await fetch(`${API()}/pipeline/run`, { method: 'POST' });
+    const data = await res.json();
+    if (data.status === 'already_running') {
+      alert('Pipeline is already running.');
+      return;
+    }
+    startPipelinePoller();
+  } catch(e) {
+    alert('Failed to start pipeline. Check the server.');
+  }
+};
+
+window.togglePipelinePanel = function() {
+  _panelCollapsed = !_panelCollapsed;
+  el('pipeline-panel-body').style.display = _panelCollapsed ? 'none' : 'block';
+  el('pipeline-panel-toggle').textContent = _panelCollapsed ? '▲' : '▼';
+};
+
+function startPipelinePoller() {
+  el('pipeline-panel').style.display = 'block';
+  el('pipeline-done-msg').style.display = 'none';
+  el('pipeline-panel-pulse').style.display = 'block';
+  el('run-pipeline-btn').disabled = true;
+  el('run-pipeline-btn').textContent = '⏳ Running...';
+
+  // Reset mini chips
+  ['fetch','filter','format','ner','normalise','stix','recommend','evaluate','ingest'].forEach(id => {
+    const m = el(`pmini-${id}`);
+    if (m) m.className = 'pipe-mini';
+  });
+
+  if (_pipelinePoller) clearInterval(_pipelinePoller);
+  _pipelinePoller = setInterval(async () => {
+    try {
+      const running = await getJSON(`${API()}/pipeline/running`);
+      el('pipeline-elapsed').textContent = `Elapsed: ${running.elapsed_seconds}s`;
+
+      // Update step chips
+      await loadPipelineStatus();
+
+      if (!running.running) {
+        clearInterval(_pipelinePoller);
+        _pipelinePoller = null;
+        el('pipeline-panel-pulse').style.display = 'none';
+        el('pipeline-done-msg').style.display = 'block';
+        el('run-pipeline-btn').disabled = false;
+        el('run-pipeline-btn').textContent = '▶ Run Pipeline';
+
+        // Auto-reload data after 2 seconds
+        setTimeout(async () => {
+          await fetch(`${API()}/admin/reload`, { method: 'POST' });
+          await Promise.all([loadStats(), loadEntities(), loadThreats(), loadPipelineStatus()]);
+          el('live-label').textContent = 'API connected — pipeline live';
+          setTimeout(() => { el('pipeline-panel').style.display = 'none'; }, 3000);
+        }, 2000);
+      }
+    } catch(e) { console.warn('Polling error', e); }
+  }, 5000); // poll every 5 seconds
 }
 
 (async function init(){

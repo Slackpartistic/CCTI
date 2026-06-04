@@ -1,43 +1,14 @@
-"""
-Threats / Display endpoints — DEV-XX
-====================================
-
-User Story
-----------
-As system developers, we want to display CTI analysis results in a simple
-interface so that users can easily understand the extracted threat
-information.
-
-Acceptance Criteria
--------------------
-1. CTI data is displayed in a readable format (table or UI).
-2. Extracted entities (threat actors, malware, industries) are visible.
-3. Severity and summary fields are displayed.
-4. Data is loaded from pipeline output (JSON or API).
-
-Module responsibilities
------------------------
-This module exposes a thin REST surface that the static frontend consumes:
-
-  - ``GET  /api/v1/threats``         — paged & filtered list of cleaned IoCs.
-  - ``GET  /api/v1/threats/{uuid}``  — single attribute detail.
-  - ``GET  /api/v1/threats/stats``   — counts, drop-reasons, severity histogram.
-  - ``GET  /api/v1/entities``        — extracted entities from the NER pipeline.
-  - ``GET  /``                       — serves the static HTML dashboard.
-
-All endpoints read from the cleaned dataset produced by
-``filtering/cti_filter.py`` (default: ``data/cleaned/misp_filtered_<DATE>.json``)
-and the NER results produced by ``ner/ner_cti.py``. Filenames may be
-overridden by the ``CCTI_CLEANED_DIR`` and ``CCTI_NER_FILE`` environment
-variables.
-"""
+"""FastAPI endpoints for the CCTI threat intelligence dashboard."""
 
 from __future__ import annotations
 
 import json
 import logging
 import os
+import subprocess
 import sys
+import threading
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -701,6 +672,100 @@ async def get_org_profile(org_id: str):
 
     raise HTTPException(status_code=404, detail=f"No profile found for org_id='{org_id}'.")
 
+@router.get("/api/v1/graph/pivot", tags=["Graph"])
+async def graph_pivot(node_id: str = Query(..., description="Threat record ID or entity node ID to expand")):
+    """
+    Returns nodes and links for the pivot investigation graph.
+
+    Two modes:
+      - Threat node (id/uuid of a NER record): returns its extracted entities as child nodes
+      - Entity node (prefixed id like 'actor::APT28'): returns other threats sharing that entity
+
+    Node groups map to dashboard colours:
+      1 = red   (threat actors)
+      2 = amber (malware)
+      3 = cyan  (attack techniques)
+      4 = purple (technologies)
+      5 = grey  (industries / vulnerabilities)
+    """
+    data = _load_cleaned()
+
+    # ── Entity node expansion ──────────────────────────────────────────────────
+    # Entity nodes have prefixed IDs: "actor::APT28", "malware::Dridex", etc.
+    if "::" in node_id:
+        prefix, value = node_id.split("::", 1)
+        value_lower = value.lower()
+
+        # Bucket to search based on prefix
+        BUCKET_MAP = {
+            "actor":     ["threat_actors"],
+            "malware":   ["malware"],
+            "technique": ["attack_techniques", "mitre_techniques"],
+            "tech":      ["technologies"],
+            "industry":  ["industries"],
+            "vuln":      ["vulnerabilities"],
+        }
+        buckets = BUCKET_MAP.get(prefix, ["threat_actors"])
+
+        related_nodes, related_links = [], []
+        seen = set()
+        for rec in data:
+            ents = rec.get("entities", {})
+            match = any(
+                value_lower in str(v).lower()
+                for b in buckets
+                for v in (ents.get(b) or [])
+            )
+            if match:
+                rid = rec.get("id") or rec.get("uuid", "")
+                if rid in seen:
+                    continue
+                seen.add(rid)
+                label = (rec.get("event_info") or rec.get("value") or rid)[:60]
+                related_nodes.append({"id": rid, "label": label, "group": 0})
+                related_links.append({"source": node_id, "target": rid})
+                if len(related_nodes) >= 8:
+                    break
+
+        return {"nodes": related_nodes, "links": related_links}
+
+    # ── Threat node expansion ──────────────────────────────────────────────────
+    record = next(
+        (r for r in data if r.get("id") == node_id or r.get("uuid") == node_id),
+        None
+    )
+    if not record:
+        return {"nodes": [], "links": []}
+
+    ents  = record.get("entities", {})
+    nodes, links = [], []
+
+    ENTITY_CONFIG = [
+        ("threat_actors",                    "actor",     1, 5),
+        ("malware",                          "malware",   2, 4),
+        ("attack_techniques",                "technique", 3, 5),
+        ("mitre_techniques",                 "technique", 3, 4),
+        ("technologies",                     "tech",      4, 4),
+        ("industries",                       "industry",  5, 3),
+        ("vulnerabilities",                  "vuln",      5, 3),
+    ]
+
+    seen_ids = set()
+    for bucket, prefix, group, limit in ENTITY_CONFIG:
+        for val in (ents.get(bucket) or [])[:limit]:
+            val = str(val).strip()
+            if not val:
+                continue
+            nid = f"{prefix}::{val}"
+            if nid in seen_ids:
+                continue
+            seen_ids.add(nid)
+            nodes.append({"id": nid, "label": val, "group": group})
+            links.append({"source": node_id, "target": nid})
+
+    return {"nodes": nodes, "links": links}
+
+
 @router.get("/api/v1/analytics/correlation", tags=["Analytics"])
 async def analytics_correlation():
     """
@@ -809,6 +874,72 @@ async def analytics_correlation():
 
 
 # --------------------------------------------------------------------------- #
+# ── Pipeline runner ───────────────────────────────────────────────────────────
+# Module-level state — only one pipeline run at a time.
+_pipeline_proc: Optional[subprocess.Popen] = None
+_pipeline_lock  = threading.Lock()
+_pipeline_start: float = 0.0
+
+
+def _pipeline_finished_callback():
+    """Clears cache once the pipeline process exits so fresh data loads."""
+    global _pipeline_proc
+    if _pipeline_proc:
+        _pipeline_proc.wait()
+        reload_cache()
+        _pipeline_proc = None
+
+
+@router.post("/api/v1/pipeline/run", tags=["System"])
+async def run_pipeline():
+    """
+    Spawn pipeline.py as a background process.
+    Only one run is allowed at a time.
+    """
+    global _pipeline_proc, _pipeline_start
+    with _pipeline_lock:
+        if _pipeline_proc and _pipeline_proc.poll() is None:
+            return {"status": "already_running", "message": "Pipeline is already running."}
+
+        pipeline_script = _REPO_ROOT / "pipeline.py"
+        if not pipeline_script.exists():
+            raise HTTPException(status_code=500, detail="pipeline.py not found.")
+
+        # Build env: start from current process env, then overlay .env file
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        env_file = _REPO_ROOT / ".env"
+        if env_file.exists():
+            with env_file.open("r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        key, _, val = line.partition("=")
+                        env.setdefault(key.strip(), val.strip())
+
+        _pipeline_proc = subprocess.Popen(
+            [sys.executable, str(pipeline_script)],
+            cwd=str(_REPO_ROOT),
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        _pipeline_start = time.time()
+
+        # Background thread clears cache when done
+        t = threading.Thread(target=_pipeline_finished_callback, daemon=True)
+        t.start()
+
+    return {"status": "started", "message": "Pipeline started. Estimated time: 10 minutes."}
+
+
+@router.get("/api/v1/pipeline/running", tags=["System"])
+async def pipeline_running():
+    """Returns whether the pipeline is currently running and elapsed time."""
+    running = _pipeline_proc is not None and _pipeline_proc.poll() is None
+    elapsed = int(time.time() - _pipeline_start) if running and _pipeline_start else 0
+    return {"running": running, "elapsed_seconds": elapsed}
+
+
 @router.get("/api/v1/pipeline/status", tags=["System"])
 async def pipeline_status():
     """
