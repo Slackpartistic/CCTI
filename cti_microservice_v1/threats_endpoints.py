@@ -231,7 +231,18 @@ def derive_severity(attr: Dict[str, Any]) -> str:
 # --------------------------------------------------------------------------- #
 @lru_cache(maxsize=1)
 def _latest_cleaned_path() -> Optional[Path]:
-    """Resolve the most recent ``misp_filtered_*.json`` in the cleaned dir."""
+    """
+    Resolve the data source for the threats table.
+    Prefers NER-enriched results (which have entity data for filtering)
+    over raw filtered attributes (which have no entity annotations).
+    Falls back to the most recent misp_filtered_*.json if NER file is absent.
+    """
+    # NER results first — these have entity data so filters work
+    for fname in ("ner_results_v3_normalised.json", "ner_results_v3.json"):
+        candidate = _REPO_ROOT / "ner" / fname
+        if candidate.exists():
+            return candidate
+    # Fallback to filtered MISP data (no entity filtering, but still shows IoCs)
     cleaned_dir = _cleaned_dir()
     if not cleaned_dir.is_dir():
         return None
@@ -256,10 +267,35 @@ def _load_cleaned() -> List[Dict[str, Any]]:
         logger.error("Failed to load %s: %s", path, exc)
         return []
 
-    # Attach a derived ``severity`` once per load — keeps the hot path cheap.
-    for attr in data:
-        attr["severity"] = derive_severity(attr)
-    return data
+    # Detect format: NER results have an "entities" key with nested entity buckets.
+    # Filtered MISP data has "category", "type", "value" at the top level.
+    is_ner_format = data and isinstance(data[0], dict) and "entities" in data[0]
+
+    if is_ner_format:
+        # Normalise NER results into the same shape the API returns
+        normalised = []
+        for item in data:
+            entities = item.get("entities", {})
+            severity = entities.get("severity", "unknown").lower()
+            if severity not in ("low", "medium", "high", "critical"):
+                severity = "unknown"
+            normalised.append({
+                "id":         str(item.get("attr_id", item.get("event_id", ""))),
+                "uuid":       str(item.get("event_id", "")),
+                "type":       item.get("type", "text"),
+                "category":   item.get("category", "External analysis"),
+                "value":      item.get("indicator") or item.get("value") or "",
+                "event_info": item.get("title") or item.get("raw_text", "")[:120],
+                "severity":   severity,
+                "tags":       [],
+                "entities":   entities,
+            })
+        return normalised
+    else:
+        # Filtered MISP data — derive severity from category/tags
+        for attr in data:
+            attr["severity"] = derive_severity(attr)
+        return data
 
 
 @lru_cache(maxsize=1)
@@ -267,6 +303,9 @@ def _load_stats_file() -> Dict[str, Any]:
     """Load the companion stats JSON if present (drop-reason counters)."""
     path = _latest_cleaned_path()
     if path is None:
+        return {}
+    # Stats file only exists alongside misp_filtered_* files, not NER results
+    if "misp_filtered_" not in path.name:
         return {}
     stats_path = path.with_name(path.name.replace("misp_filtered_", "misp_filter_stats_"))
     if not stats_path.exists():
