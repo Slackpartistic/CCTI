@@ -293,35 +293,59 @@ def _load_entities() -> Dict[str, List[str]]:
         logger.warning("Could not read NER file %s: %s", path, exc)
         return {"threat_actors": [], "malware": [], "industries": [], "other": {}}
 
-    # The NER output may be either a flat list of {label, text} pairs or a
-    # nested {filename: [...]} mapping — handle both.
-    flat: List[Dict[str, Any]] = []
-    if isinstance(payload, list):
-        flat = payload
-    elif isinstance(payload, dict):
-        for value in payload.values():
-            if isinstance(value, list):
-                flat.extend(value)
+    # Handle two formats:
+    # 1. Pipeline format: list of records with nested {entities: {threat_actors, technologies, ...}}
+    # 2. Flat format: list of {label, text} pairs
+    buckets: Dict[str, set] = {bucket: set() for bucket in _NER_KEYWORDS}
+    other: Dict[str, set] = {}
 
-    buckets: Dict[str, set[str]] = {bucket: set() for bucket in _NER_KEYWORDS}
-    other: Dict[str, set[str]] = {}
-    for ent in flat:
-        if not isinstance(ent, dict):
-            continue
-        label = (ent.get("label") or ent.get("type") or "").lower()
-        text = (ent.get("text") or ent.get("entity") or "").strip()
-        if not text:
-            continue
-        # Walk the keyword map from ``rules.json`` and assign on first match;
-        # anything unmatched falls into ``other`` keyed by raw label.
-        placed = False
-        for bucket, keywords in _NER_KEYWORDS.items():
-            if any(kw.lower() in label for kw in keywords):
-                buckets.setdefault(bucket, set()).add(text)
-                placed = True
-                break
-        if not placed:
-            other.setdefault(label or "unlabelled", set()).add(text)
+    if isinstance(payload, list) and payload and "entities" in payload[0]:
+        # Pipeline NER format — aggregate from structured entity buckets
+        _BUCKET_MAP = {
+            "threat_actors":    "threat_actors",
+            "malware":          "malware",
+            "industries":       "industries",
+            "technologies":     "other",
+            "attack_techniques":"other",
+            "mitre_techniques": "other",
+            "vulnerabilities":  "other",
+            "tools":            "other",
+        }
+        for record in payload:
+            ents = record.get("entities", {})
+            for src_key, dst_key in _BUCKET_MAP.items():
+                for val in (ents.get(src_key) or []):
+                    val = str(val).strip()
+                    if not val:
+                        continue
+                    if dst_key in buckets:
+                        buckets[dst_key].add(val)
+                    else:
+                        other.setdefault(src_key, set()).add(val)
+    else:
+        # Flat format: [{label, text}, ...]
+        flat: List[Dict[str, Any]] = []
+        if isinstance(payload, list):
+            flat = payload
+        elif isinstance(payload, dict):
+            for value in payload.values():
+                if isinstance(value, list):
+                    flat.extend(value)
+        for ent in flat:
+            if not isinstance(ent, dict):
+                continue
+            label = (ent.get("label") or ent.get("type") or "").lower()
+            text = (ent.get("text") or ent.get("entity") or "").strip()
+            if not text:
+                continue
+            placed = False
+            for bucket, keywords in _NER_KEYWORDS.items():
+                if any(kw.lower() in label for kw in keywords):
+                    buckets.setdefault(bucket, set()).add(text)
+                    placed = True
+                    break
+            if not placed:
+                other.setdefault(label or "unlabelled", set()).add(text)
 
     return {
         **{bucket: sorted(values) for bucket, values in buckets.items()},
