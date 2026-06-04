@@ -645,46 +645,85 @@ async def analytics_correlation():
     except Exception:
         return {"donuts": {}, "correlation_actor_technique": {}}
 
-    from collections import Counter
+    from collections import Counter, defaultdict
     actors_c     = Counter()
     malware_c    = Counter()
     industries_c = Counter()
     tech_c       = Counter()
     ttp_c        = Counter()
-    actor_tech: Dict[str, Counter] = {}
+    vuln_c       = Counter()
+
+    actor_ttp:     Dict[str, Counter] = defaultdict(Counter)
+    actor_malware: Dict[str, Counter] = defaultdict(Counter)
+    tech_actor:    Dict[str, Counter] = defaultdict(Counter)
+    tech_vuln:     Dict[str, Counter] = defaultdict(Counter)
+    industry_malware: Dict[str, Counter] = defaultdict(Counter)
+    # actor -> malware -> industry tree for Sankey/Sunburst
+    actor_mal_ind: Dict[str, Dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
 
     for rec in records:
-        ents = rec.get("entities", {})
-        rec_actors = [a for a in (ents.get("threat_actors") or []) if a]
-        rec_ttps   = [t for t in (ents.get("attack_techniques") or []) + (ents.get("mitre_techniques") or []) if t]
+        ents        = rec.get("entities", {})
+        rec_actors  = [a for a in (ents.get("threat_actors") or []) if a]
+        rec_malware = [m for m in (ents.get("malware") or []) if m]
+        rec_inds    = [i for i in (ents.get("industries") or []) if i]
+        rec_techs   = [t for t in (ents.get("technologies") or []) if t]
+        rec_ttps    = [t for t in (ents.get("attack_techniques") or []) + (ents.get("mitre_techniques") or []) if t]
+        rec_vulns   = [v for v in (ents.get("vulnerabilities") or []) if v]
 
         actors_c.update(rec_actors)
-        malware_c.update(ents.get("malware") or [])
-        industries_c.update(ents.get("industries") or [])
-        tech_c.update(ents.get("technologies") or [])
+        malware_c.update(rec_malware)
+        industries_c.update(rec_inds)
+        tech_c.update(rec_techs)
         ttp_c.update(rec_ttps)
+        vuln_c.update(rec_vulns)
 
         for actor in rec_actors:
-            if actor not in actor_tech:
-                actor_tech[actor] = Counter()
-            actor_tech[actor].update(rec_ttps)
+            actor_ttp[actor].update(rec_ttps)
+            actor_malware[actor].update(rec_malware)
+            for mal in rec_malware:
+                for ind in rec_inds:
+                    actor_mal_ind[actor][mal][ind] += 1
+
+        for tech in rec_techs:
+            tech_actor[tech].update(rec_actors)
+            tech_vuln[tech].update(rec_vulns)
+
+        for ind in rec_inds:
+            industry_malware[ind].update(rec_malware)
 
     def top(counter: Counter, n: int = 15) -> Dict[str, int]:
         return dict(counter.most_common(n))
 
+    def top_matrix(d: Dict[str, Counter], top_keys: int = 10, top_vals: int = 10) -> Dict[str, Dict[str, int]]:
+        sorted_keys = sorted(d, key=lambda k: -sum(d[k].values()))[:top_keys]
+        return {k: dict(d[k].most_common(top_vals)) for k in sorted_keys if d[k]}
+
     return {
         "donuts": {
-            "actors":           top(actors_c),
-            "malware":          top(malware_c),
-            "industries":       top(industries_c),
-            "technologies":     top(tech_c),
+            "actors":            top(actors_c),
+            "malware":           top(malware_c),
+            "industries":        top(industries_c),
+            "technologies":      top(tech_c),
             "attack_techniques": top(ttp_c),
+            "vulnerabilities":   top(vuln_c, 20),
         },
-        "correlation_actor_technique": {
-            actor: dict(techs.most_common(10))
-            for actor, techs in sorted(
-                actor_tech.items(), key=lambda x: -sum(x[1].values())
-            )[:10]
+        # Stacked bar correlation matrices
+        "correlation_actor_technique":  top_matrix(actor_ttp),
+        "correlation_actor_malware":    top_matrix(actor_malware),
+        "correlation_tech_actor":       top_matrix(tech_actor),
+        "correlation_tech_vuln":        top_matrix(tech_vuln),
+        "correlation_industry_malware": top_matrix(industry_malware),
+        # Sankey / Sunburst tree: actor -> malware -> industry -> count
+        "actor_malware_industry_tree": {
+            actor: {
+                mal: dict(inds)
+                for mal, inds in list(mals.items())[:5]
+                if inds
+            }
+            for actor, mals in sorted(
+                actor_mal_ind.items(),
+                key=lambda x: -sum(sum(v.values()) for v in x[1].values())
+            )[:8]
         },
     }
 
