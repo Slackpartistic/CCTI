@@ -1273,7 +1273,24 @@ function bind(){
 
   el("prev-btn").addEventListener("click",()=>{ if(state.page>1){ state.page--; loadThreats(); } });
   el("next-btn").addEventListener("click",()=>{ state.page++; loadThreats(); });
-  el("refresh-btn").addEventListener("click", async()=>{ el("refresh-btn").disabled=true; try{ await fetch(`${API()}/admin/reload`,{method:"POST"}); isCategoryDropdownPopulated = false; await Promise.all([loadStats(),loadEntities(),loadThreats()]); const orgId=el("filter-org").value; if (orgId === "analytics") { loadAnalyticsDashboard(); } else if (orgId) { await loadRecommendations(orgId); } }finally{ el("refresh-btn").disabled=false; } });
+  el("refresh-btn").addEventListener("click", async()=>{
+  el("refresh-btn").disabled=true;
+  el("refresh-btn").textContent='↺ Reloading…';
+  try{
+    await fetch(`${API()}/api/v1/admin/reload`,{method:"POST"});
+    isCategoryDropdownPopulated = false;
+    await Promise.all([loadStats(),loadEntities(),loadThreats(),loadPipelineStatus()]);
+    const orgId=el("filter-org").value;
+    if (orgId === "analytics") { loadAnalyticsDashboard(); }
+    else if (orgId) { await loadRecommendations(orgId); }
+    const total=el('stat-total');
+    if(total) el('source-line').textContent=(total.textContent||'').trim()+' IoCs loaded from pipeline cache';
+    el('status-text').textContent='Live';
+  }finally{
+    el("refresh-btn").disabled=false;
+    el("refresh-btn").textContent='↺ Reload cache';
+  }
+});
 }
 async function loadPipelineStatus(){
   try {
