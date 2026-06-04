@@ -516,26 +516,21 @@ class CTIFilter:
 def discover_inputs(repo_root: Path) -> List[Path]:
     """Return every readable MISP-shaped input under ``data/``.
 
-    Raw JSON inputs are preferred. The legacy categorised xlsx export is used
-    only when no JSON inputs are available, which avoids processing the same
-    MISP data twice when both raw and previously categorised files exist.
+    Loads all sources: static JSON feeds, live MISP JSON, and the
+    historical xlsx export. Deduplication inside the filter prevents
+    double-counting if any records overlap.
     """
     data_dir = repo_root / "data"
     if not data_dir.is_dir():
         return []
 
     misp_dir = data_dir / "misp"
-    json_inputs = sorted(data_dir.glob("*.json"))
+    inputs = sorted(data_dir.glob("*.json"))
     if misp_dir.is_dir():
-        json_inputs.extend(sorted(misp_dir.glob("*.json")))
+        inputs.extend(sorted(misp_dir.glob("*.json")))
+        inputs.extend(sorted(misp_dir.glob("*.xlsx")))
 
-    if json_inputs:
-        return json_inputs
-
-    if misp_dir.is_dir():
-        return sorted(misp_dir.glob("*.xlsx"))
-
-    return []
+    return inputs
 
 
 def _input_provenance(repo_root: Path, inputs: List[Path]) -> Dict[str, Any]:
