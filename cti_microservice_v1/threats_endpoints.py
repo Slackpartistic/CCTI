@@ -621,6 +621,74 @@ async def get_org_profile(org_id: str):
 
     raise HTTPException(status_code=404, detail=f"No profile found for org_id='{org_id}'.")
 
+@router.get("/api/v1/analytics/correlation", tags=["Analytics"])
+async def analytics_correlation():
+    """
+    Returns aggregated entity counts and actor-technique correlation matrix
+    for the Global Analytics Dashboard charts.
+
+    Response shape:
+      donuts.actors            — top threat actors by frequency
+      donuts.malware           — top malware families
+      donuts.industries        — targeted industries
+      donuts.technologies      — affected technologies
+      donuts.attack_techniques — top attack techniques
+      correlation_actor_technique — actor -> technique -> count matrix
+    """
+    ner_path = _ner_file()
+    if not ner_path.exists():
+        return {"donuts": {}, "correlation_actor_technique": {}}
+
+    try:
+        with ner_path.open("r", encoding="utf-8") as fh:
+            records = json.load(fh)
+    except Exception:
+        return {"donuts": {}, "correlation_actor_technique": {}}
+
+    from collections import Counter
+    actors_c     = Counter()
+    malware_c    = Counter()
+    industries_c = Counter()
+    tech_c       = Counter()
+    ttp_c        = Counter()
+    actor_tech: Dict[str, Counter] = {}
+
+    for rec in records:
+        ents = rec.get("entities", {})
+        rec_actors = [a for a in (ents.get("threat_actors") or []) if a]
+        rec_ttps   = [t for t in (ents.get("attack_techniques") or []) + (ents.get("mitre_techniques") or []) if t]
+
+        actors_c.update(rec_actors)
+        malware_c.update(ents.get("malware") or [])
+        industries_c.update(ents.get("industries") or [])
+        tech_c.update(ents.get("technologies") or [])
+        ttp_c.update(rec_ttps)
+
+        for actor in rec_actors:
+            if actor not in actor_tech:
+                actor_tech[actor] = Counter()
+            actor_tech[actor].update(rec_ttps)
+
+    def top(counter: Counter, n: int = 15) -> Dict[str, int]:
+        return dict(counter.most_common(n))
+
+    return {
+        "donuts": {
+            "actors":           top(actors_c),
+            "malware":          top(malware_c),
+            "industries":       top(industries_c),
+            "technologies":     top(tech_c),
+            "attack_techniques": top(ttp_c),
+        },
+        "correlation_actor_technique": {
+            actor: dict(techs.most_common(10))
+            for actor, techs in sorted(
+                actor_tech.items(), key=lambda x: -sum(x[1].values())
+            )[:10]
+        },
+    }
+
+
 # --------------------------------------------------------------------------- #
 @router.get("/api/v1/pipeline/status", tags=["System"])
 async def pipeline_status():
