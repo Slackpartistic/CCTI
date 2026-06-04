@@ -25,8 +25,8 @@ Algorithm
     cosine_sim        : TF-IDF vector distance between org doc and CTI event doc
     cpe_boost         : bonus when CTI technology matches an org asset name or CPE fragment,
                         scaled by asset criticality (1-5), capped at 3 hits x 0.25
-    mitre_bonus       : bonus for exact MITRE technique ID overlap (0.30 each) plus
-                        threat actor name overlap (0.45 each), capped at 0.90 total.
+    mitre_bonus       : bonus for exact MITRE technique ID overlap (0.20 each) plus
+                        threat actor name overlap (0.30 each), capped at 0.60 total.
                         Technique extraction handles both bare T-codes ("T1078") and
                         common CTI keywords ("phishing", "ransomware") so the bonus
                         applies whether the NER source was the LLM or spaCy pipeline.
@@ -44,9 +44,12 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
+from collections import Counter
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -91,7 +94,20 @@ _OLLAMA_MODEL = os.getenv("CTI_OLLAMA_MODEL", "deepseek-r1:14b")
 _MIN_SCORE   = float(os.getenv("CTI_REC_MIN_SCORE",   "1.0"))
 _TOP_N       = int(os.getenv("CTI_REC_TOP_N",         "20"))
 _CPE_BOOST   = float(os.getenv("CTI_REC_CPE_BOOST",   "0.25"))
-_MITRE_BOOST = float(os.getenv("CTI_REC_MITRE_BOOST", "0.30"))
+_MITRE_BOOST = float(os.getenv("CTI_REC_MITRE_BOOST", "0.20"))
+_MITRE_CAP   = float(os.getenv("CTI_REC_MITRE_CAP",   "0.60"))
+_SPECIFICITY_FLOOR = float(os.getenv("CTI_REC_SPECIFICITY_FLOOR", "0.35"))
+
+_GENERIC_THREAT_TERMS = {
+    "ransomware",
+    "phishing",
+    "malware",
+    "spear-phishing",
+    "spear-phishing attacks",
+    "watering-hole attacks",
+    "credential theft",
+    "carding",
+}
 
 
 # ============================================================================ #
@@ -211,6 +227,46 @@ _KEYWORD_PATTERNS: List[Tuple[re.Pattern[str], str]] = [
 
 # Regex to extract bare MITRE T-codes (T1078, T1059.001 etc.)
 _MITRE_TCODE_RE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b", re.IGNORECASE)
+
+
+@lru_cache(maxsize=1)
+def _profile_match_frequencies() -> Tuple[Counter[str], Counter[str]]:
+    """Return how common each tracked technique/actor is across org profiles.
+
+    Common entries such as phishing/ransomware are background risk signals;
+    rare entries are stronger evidence that a CTI event is truly specific to
+    one organisation's context.
+    """
+    technique_counts: Counter[str] = Counter()
+    actor_counts: Counter[str] = Counter()
+    if not _PROFILES_DIR.is_dir():
+        return technique_counts, actor_counts
+
+    from crypto_utils import decrypt_json
+    for path in sorted(_PROFILES_DIR.glob("*.json")):
+        try:
+            profile = decrypt_json(path)
+        except Exception:
+            continue
+
+        tracked = profile.get("risk_profile", {}).get("threat_landscape", [])
+        technique_counts.update(extract_techniques(tracked))
+        actor_counts.update(
+            item.lower().strip()
+            for item in tracked
+            if not _MITRE_TCODE_RE.search(str(item))
+            and item.lower().strip() not in _GENERIC_THREAT_TERMS
+        )
+
+    return technique_counts, actor_counts
+
+
+def _specificity_weight(counter: Counter[str], key: str) -> float:
+    """Downweight profile-wide common matches while preserving rare signals."""
+    freq = counter.get(key, 0)
+    if freq <= 1:
+        return 1.0
+    return max(_SPECIFICITY_FLOOR, 1.0 / math.sqrt(freq))
 
 
 # ============================================================================ #
@@ -510,16 +566,19 @@ def compute_mitre_score(
     profile:         Dict[str, Any],
     entities:        Dict[str, Any],
     boost_per_match: float = _MITRE_BOOST,
+    max_bonus:       float = _MITRE_CAP,
 ) -> float:
     """
     Compute an additive MITRE ATT&CK relevance bonus for one CTI event.
 
     Scoring:
-        - Each matched MITRE technique ID   : +boost_per_match (0.30)
-        - Each matched threat actor name    : +boost_per_match x 1.5 (0.45)
+        - Each matched MITRE technique ID   : +boost_per_match (default 0.20)
+        - Each matched threat actor name    : +boost_per_match x 1.5 (default 0.30)
           (actors weighted higher — a named actor match is very specific)
 
-    Total bonus capped at 0.90 (3 technique matches or 2 actor matches).
+    Total bonus capped by CTI_REC_MITRE_CAP (default 0.60). The lower default
+    keeps common techniques such as phishing/ransomware from dominating TF-IDF
+    and asset-context signals across every organisation profile.
 
     The org's threat_landscape field is split into:
         - T-code entries : "T1078 - Valid Accounts", "T1059"
@@ -529,11 +588,16 @@ def compute_mitre_score(
     if not tracked:
         return 0.0
 
-    # Separate T-codes from actor names in the org's threat landscape
+    technique_counts, actor_counts = _profile_match_frequencies()
+
+    # Separate T-codes from actor names in the org's threat landscape.
+    # Generic risk labels are intentionally excluded from actor matching; they
+    # are represented by technique keywords and would otherwise overmatch.
     org_t_codes = extract_techniques(tracked)
     org_actors  = {
         t.lower().strip() for t in tracked
         if not _MITRE_TCODE_RE.search(t)
+        and t.lower().strip() not in _GENERIC_THREAT_TERMS
     }
 
     cti_t_codes = extract_techniques(entities.get("attack_techniques", []))
@@ -546,15 +610,20 @@ def compute_mitre_score(
     # Technique overlap — scaled by the confidence of each matched technique
     for t_code in org_t_codes & cti_t_codes:
         confidence = _get_entity_confidence(entities, "attack_techniques", t_code)
-        score += boost_per_match * confidence
+        score += boost_per_match * confidence * _specificity_weight(technique_counts, t_code)
 
     # Actor overlap — weighted 1.5x; confidence-scaled
     for actor_lower in org_actors & cti_actors:
         original = cti_actors_raw.get(actor_lower, actor_lower)
         confidence = _get_entity_confidence(entities, "threat_actors", original)
-        score += boost_per_match * 1.5 * confidence
+        score += (
+            boost_per_match
+            * 1.5
+            * confidence
+            * _specificity_weight(actor_counts, actor_lower)
+        )
 
-    return min(score, 0.90)
+    return min(score, max_bonus)
 
 
 def explain_mitre_matches(
@@ -575,7 +644,11 @@ def explain_mitre_matches(
         return []
 
     org_t_codes = extract_techniques(tracked)
-    org_actors  = {t.lower().strip() for t in tracked if not _MITRE_TCODE_RE.search(t)}
+    org_actors  = {
+        t.lower().strip() for t in tracked
+        if not _MITRE_TCODE_RE.search(t)
+        and t.lower().strip() not in _GENERIC_THREAT_TERMS
+    }
 
     cti_t_codes = extract_techniques(entities.get("attack_techniques", []))
     cti_actors  = {a.lower().strip() for a in entities.get("threat_actors", [])}

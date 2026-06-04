@@ -17,21 +17,25 @@ Acceptance Criteria
 
 Inputs
 ------
-The module reads from local files committed in the repo:
-  - ``data/*.json``               — MISP event JSON dumps (Feodo, OpenPhish,
-                                     URLHaus, phishtank, Malware Bazaar).
-  - ``data/misp/*.xlsx``          — categorised MISP attribute exports
-                                     (produced by ``spooky/spooky.py``).
+``discover_inputs()`` prefers raw JSON from ``data/*.json`` and
+``data/misp/*.json``. If no JSON input exists, it falls back to legacy
+categorised xlsx exports from ``data/misp/*.xlsx``.
 
-Both formats normalise to the canonical MISP attribute shape used internally
-by this module: ``{id, type, category, value, to_ids, comment, timestamp,
-event_id, event_info, uuid, tags}``.
+All inputs are normalised to the canonical attribute shape:
+``{id, uuid, type, category, value, to_ids, comment, timestamp, event_id,
+event_info, tags}``.
 
 Outputs
 -------
   - ``data/cleaned/misp_filtered_<DATE>.json`` — list of cleaned attributes.
   - ``data/cleaned/misp_filter_stats_<DATE>.json`` — drop-reason counters
     (useful for tuning rules and for the frontend "Reduce Noise" report).
+
+Downstream consumers
+--------------------
+  - ``ner/cti_data_formatting.py`` builds ``ner/cti_ner_input.json``.
+  - ``cti_microservice_v1/threats_endpoints.py`` serves the dashboard feed.
+  - NER, STIX, recommendation and RAG stages depend on the cleaned output.
 
 Design Notes
 ------------
@@ -512,17 +516,55 @@ class CTIFilter:
 def discover_inputs(repo_root: Path) -> List[Path]:
     """Return every readable MISP-shaped input under ``data/``.
 
-    JSON dumps in ``data/`` and xlsx exports in ``data/misp/`` are returned
-    in a stable order (lexicographic).
+    Raw JSON inputs are preferred. The legacy categorised xlsx export is used
+    only when no JSON inputs are available, which avoids processing the same
+    MISP data twice when both raw and previously categorised files exist.
     """
     data_dir = repo_root / "data"
-    inputs: List[Path] = []
-    if data_dir.is_dir():
-        inputs.extend(sorted(data_dir.glob("*.json")))
-        misp_xlsx = data_dir / "misp"
-        if misp_xlsx.is_dir():
-            inputs.extend(sorted(misp_xlsx.glob("*.xlsx")))
-    return inputs
+    if not data_dir.is_dir():
+        return []
+
+    misp_dir = data_dir / "misp"
+    json_inputs = sorted(data_dir.glob("*.json"))
+    if misp_dir.is_dir():
+        json_inputs.extend(sorted(misp_dir.glob("*.json")))
+
+    if json_inputs:
+        return json_inputs
+
+    if misp_dir.is_dir():
+        return sorted(misp_dir.glob("*.xlsx"))
+
+    return []
+
+
+def _input_provenance(repo_root: Path, inputs: List[Path]) -> Dict[str, Any]:
+    """Describe which input path family was selected for this pipeline run."""
+    data_dir = repo_root / "data"
+    misp_dir = data_dir / "misp"
+    legacy_xlsx = sorted(misp_dir.glob("*.xlsx")) if misp_dir.is_dir() else []
+
+    def rel(path: Path) -> str:
+        try:
+            return str(path.relative_to(repo_root))
+        except ValueError:
+            return str(path)
+
+    if not data_dir.is_dir():
+        mode = "no_data_dir"
+    elif not inputs:
+        mode = "no_inputs"
+    elif any(path.suffix.lower() == ".json" for path in inputs):
+        mode = "json_preferred"
+    else:
+        mode = "xlsx_fallback"
+
+    skipped = legacy_xlsx if mode == "json_preferred" else []
+    return {
+        "mode": mode,
+        "used_files": [rel(path) for path in inputs],
+        "skipped_files": [rel(path) for path in skipped],
+    }
 
 
 def _iter_inputs(paths: Iterable[Path]) -> Iterable[Dict[str, Any]]:
@@ -557,6 +599,7 @@ def run_pipeline(
         Tuple of ``(cleaned_json_path, stats_json_path)``.
     """
     inputs = discover_inputs(repo_root)
+    inputs_meta = _input_provenance(repo_root, inputs)
     if not inputs:
         raise FileNotFoundError(f"No MISP-shaped inputs found under {repo_root / 'data'}")
 
@@ -573,7 +616,9 @@ def run_pipeline(
     with cleaned_path.open("w", encoding="utf-8") as fh:
         json.dump(cleaned, fh, ensure_ascii=False, indent=2)
     with stats_path.open("w", encoding="utf-8") as fh:
-        json.dump(cti_filter.stats(), fh, ensure_ascii=False, indent=2)
+        stats = cti_filter.stats()
+        stats["inputs"] = inputs_meta
+        json.dump(stats, fh, ensure_ascii=False, indent=2)
 
     logger.info("Wrote %d cleaned attributes -> %s", len(cleaned), cleaned_path)
     logger.info("Wrote stats -> %s", stats_path)

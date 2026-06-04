@@ -18,6 +18,10 @@ The scoring formula:
 Final Score = (TF-IDF cosine + CPE boost + MITRE bonus) × severity_multiplier × 100
 ```
 
+MITRE matches are confidence-weighted and profile-specificity weighted. Common
+techniques that appear across many organisation profiles, such as phishing and
+ransomware, contribute less than rare techniques or named threat actors.
+
 ---
 
 ## Project structure
@@ -35,8 +39,9 @@ CCTI/
 │
 ├── ner/                          # Named entity recognition pipeline
 │   ├── ner_cti.py                # spaCy + pattern matching extractor
-│   ├── cti_data_formatting.py    # Converts MISP xlsx to NER input JSON
+│   ├── cti_data_formatting.py    # Converts filtered CTI JSON to NER input JSON
 │   ├── cti_ner_input.json        # NER pipeline input
+│   ├── cti_ner_input_stats.json  # NER input inclusion/exclusion stats
 │   ├── ner_results_v3.json       # Raw NER output
 │   └── ner_results_v3_normalised.json  # Normalised NER output used by the recommendation engine
 │
@@ -62,7 +67,7 @@ CCTI/
 │       └── securebank_profile.json         # ORG-SB-99 (Finance sector)
 │
 ├── data/                         # CTI source data
-│   ├── misp/misp_categorized.xlsx          # MISP export
+│   ├── misp/misp_categorized.xlsx          # Legacy MISP export fallback
 │   ├── Feodo.json                          # C2 server feed
 │   ├── Malware Bazaar.json                 # Malware samples feed
 │   ├── OpenPhish.json                      # Phishing URLs feed
@@ -84,14 +89,21 @@ cd filtering
 pip install pandas openpyxl
 python cti_filter.py
 # Output: data/cleaned/misp_filtered_<date>.json
+# Output: data/cleaned/misp_filter_stats_<date>.json
 ```
+
+The filter prefers raw JSON from `data/*.json` and `data/misp/*.json`. If no
+JSON input exists, it falls back to the legacy `data/misp/*.xlsx` exports. The
+stats file records which files were used and which legacy files were skipped.
 
 ### 2. NER pipeline
 ```bash
-cd ner
 pip install spacy
 python -m spacy download en_core_web_sm
-python ner_cti.py
+python ner/cti_data_formatting.py
+python ner/ner_cti.py
+# Output: ner/cti_ner_input.json
+# Output: ner/cti_ner_input_stats.json
 # Output: ner/ner_results_v3.json
 ```
 

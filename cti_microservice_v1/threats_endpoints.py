@@ -1,6 +1,35 @@
 """
 Threats / Display endpoints — DEV-XX
 ====================================
+
+User Story
+----------
+As system developers, we want to display CTI analysis results in a simple
+interface so that users can easily understand the extracted threat
+information.
+
+Acceptance Criteria
+-------------------
+1. CTI data is displayed in a readable format (table or UI).
+2. Extracted entities (threat actors, malware, industries) are visible.
+3. Severity and summary fields are displayed.
+4. Data is loaded from pipeline output (JSON or API).
+
+Module responsibilities
+-----------------------
+This module exposes a thin REST surface that the static frontend consumes:
+
+  - ``GET  /api/v1/threats``         — paged & filtered list of cleaned IoCs.
+  - ``GET  /api/v1/threats/{uuid}``  — single attribute detail.
+  - ``GET  /api/v1/threats/stats``   — counts, drop-reasons, severity histogram.
+  - ``GET  /api/v1/entities``        — extracted entities from the NER pipeline.
+  - ``GET  /``                       — serves the static HTML dashboard.
+
+All endpoints read from the cleaned dataset produced by
+``filtering/cti_filter.py`` (default: ``data/cleaned/misp_filtered_<DATE>.json``)
+and the NER results produced by ``ner/ner_cti.py``. Filenames may be
+overridden by the ``CCTI_CLEANED_DIR`` and ``CCTI_NER_FILE`` environment
+variables.
 """
 
 from __future__ import annotations
@@ -17,40 +46,138 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+
+# --------------------------------------------------------------------------- #
+# Logging — match the api.py convention.
+# --------------------------------------------------------------------------- #
 logger = logging.getLogger("Threats_API")
 
+
+# --------------------------------------------------------------------------- #
+# Path resolution
+# --------------------------------------------------------------------------- #
+# Repo layout (relative to this file):
+#   CCTI/
+#   ├── cti_microservice_v1/threats_endpoints.py  <- this file
+#   ├── cti_microservice_v1/static/index.html
+#   ├── data/cleaned/misp_filtered_<DATE>.json
+#   └── ner/ner_results_v3.json
 _HERE = Path(__file__).resolve().parent
 _REPO_ROOT = _HERE.parent
 _DEFAULT_CLEANED_DIR = _REPO_ROOT / "data" / "cleaned"
+_DEFAULT_NER_FILE = _REPO_ROOT / "ner" / "ner_results_v3.json"
 _STATIC_DIR = _HERE / "static"
 
+_ORG_NAME_OVERRIDES = {
+    "commbank": "CommBank",
+    "electranet": "ElectraNet",
+    "foodfirst": "FoodFirst",
+    "freshmart": "FreshMart",
+    "harboureats": "HarbourEats",
+    "meddata": "MedData",
+    "payswift": "PaySwift",
+    "pharmacoaus": "PharmaCoAus",
+    "powerco": "PowerCo",
+    "royaladelaidehospital": "Royal Adelaide Hospital",
+    "securebank": "SecureBank",
+    "sunpower": "SunPower",
+}
+
+
 def _cleaned_dir() -> Path:
-    env_path = os.getenv("CCTI_CLEANED_DIR")
-    if env_path:
-        p = Path(env_path)
-        if p.is_file() or p.suffix == '.json':
-            return _DEFAULT_CLEANED_DIR
-        return p
-    return _DEFAULT_CLEANED_DIR
+    return Path(os.getenv("CCTI_CLEANED_DIR", str(_DEFAULT_CLEANED_DIR)))
 
-DEFAULT_PAGE_SIZE: int = int(os.getenv("DASHBOARD_DEFAULT_PAGE_SIZE", 50))
-MAX_PAGE_SIZE: int = int(os.getenv("DASHBOARD_MAX_PAGE_SIZE", 500))
-STATS_TOP_TYPES: int = int(os.getenv("DASHBOARD_STATS_TOP_TYPES", 25))
-SIDEBAR_TOP_CATEGORIES: int = int(os.getenv("DASHBOARD_SIDEBAR_TOP_CATEGORIES", 12))
-ENTITIES_PER_BUCKET: int = int(os.getenv("DASHBOARD_ENTITIES_PER_BUCKET", 50))
 
+def _ner_file() -> Path:
+    return Path(os.getenv("CCTI_NER_FILE", str(_DEFAULT_NER_FILE)))
+
+
+def _display_org_name(profile: Dict[str, Any], path: Path) -> str:
+    """Resolve a human-readable organisation name for the dashboard."""
+    metadata = profile.get("metadata", {})
+    for key in ("org_name", "name", "display_name"):
+        value = metadata.get(key)
+        if value:
+            return str(value)
+
+    stem = path.stem.removesuffix("_profile").replace("-", "_").lower()
+    if stem in _ORG_NAME_OVERRIDES:
+        return _ORG_NAME_OVERRIDES[stem]
+
+    return " ".join(part.capitalize() for part in stem.split("_") if part)
+
+
+# --------------------------------------------------------------------------- #
+# Declarative rules (severity heuristic, NER label keywords, UI tunables)
+# --------------------------------------------------------------------------- #
+# We re-use ``filtering/rules.json`` rather than maintaining a second source
+# of truth. Everything UI-tunable lives under the ``ui`` key; severity rules
+# under ``severity``; NER mapping under ``ner_label_keywords``.
+_FILTERING_PKG = _REPO_ROOT / "filtering"
+if str(_FILTERING_PKG) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+try:
+    # ``load_rules()`` already merges hardcoded fallbacks for every key, so
+    # this call is safe even on a fresh clone where rules.json is missing.
+    from filtering.cti_filter import load_rules as _load_filter_rules
+    _RULES: Dict[str, Any] = _load_filter_rules()
+except Exception as exc:  # noqa: BLE001
+    logging.getLogger("Threats_API").warning(
+        "Could not load filtering rules.json (%s); using inline fallbacks.", exc)
+    _RULES = {}
+
+_SEVERITY_RULES = _RULES.get("severity") or {}
+_HIGH_RISK_CATEGORIES = set(_SEVERITY_RULES.get("high_risk_categories") or [
+    "Payload delivery", "Payload installation",
+    "Persistence mechanism", "Financial fraud",
+])
+_MEDIUM_RISK_CATEGORIES = set(_SEVERITY_RULES.get("medium_risk_categories") or [
+    "Network activity", "Artifacts dropped", "Attribution", "Targeting data",
+])
+_HIGH_RISK_TAGS = {t.lower() for t in (_SEVERITY_RULES.get("high_risk_tags")
+                                        or ["tlp:red", "apt", "ransomware"])}
+
+_NER_KEYWORDS: Dict[str, List[str]] = (_RULES.get("ner_label_keywords") or {
+    "threat_actors": ["threat", "actor", "apt"],
+    "malware":       ["malware", "tool"],
+    "industries":    ["industry", "sector"],
+})
+
+_UI = _RULES.get("ui") or {}
+DEFAULT_PAGE_SIZE: int = int(os.getenv("DASHBOARD_DEFAULT_PAGE_SIZE",
+                                       _UI.get("default_page_size", 50)))
+MAX_PAGE_SIZE: int = int(os.getenv("DASHBOARD_MAX_PAGE_SIZE",
+                                   _UI.get("max_page_size", 500)))
+STATS_TOP_TYPES: int = int(os.getenv("DASHBOARD_STATS_TOP_TYPES",
+                                     _UI.get("stats_top_types", 25)))
+SIDEBAR_TOP_CATEGORIES: int = int(os.getenv("DASHBOARD_SIDEBAR_TOP_CATEGORIES",
+                                            _UI.get("sidebar_top_categories", 12)))
+ENTITIES_PER_BUCKET: int = int(os.getenv("DASHBOARD_ENTITIES_PER_BUCKET",
+                                         _UI.get("entities_per_bucket", 50)))
+
+
+# --------------------------------------------------------------------------- #
+# Pydantic response models
+# --------------------------------------------------------------------------- #
 class ThreatRecord(BaseModel):
+    """Public projection of one cleaned MISP attribute.
+
+    Internal MISP fields (event_id, raw event_info) are intentionally
+    excluded from this model to avoid leaking internal identifiers and
+    source metadata through the API.
+    """
     id: str
     uuid: str = ""
     type: str
     category: str
-    value: str 
-    event_info: str = ""
+    value: str
     severity: str = Field(..., description="low | medium | high | critical")
     to_ids: bool = False
     comment: str = ""
     timestamp: str = ""
     tags: List[str] = []
+
 
 class ThreatPage(BaseModel):
     items: List[ThreatRecord]
@@ -58,137 +185,191 @@ class ThreatPage(BaseModel):
     page: int
     page_size: int
 
+
 class StatsResponse(BaseModel):
     total: int
     by_category: Dict[str, int]
     by_severity: Dict[str, int]
     by_type: Dict[str, int]
     drop_reasons: Dict[str, int] = {}
+    inputs: Dict[str, Any] = {}
     source_file: str
 
-class EntityList(BaseModel):
-    technologies: List[str] = []
-    malware: List[str] = []
-    tools: List[str] = []
-    industries: List[str] = []
-    threat_actors: List[str] = []
-    attack_techniques: List[str] = []
-    mitre_techniques: List[str] = []
-    vulnerabilities: List[str] = []
-    ips: List[str] = []
-    domains: List[str] = []
-    urls: List[str] = []
-    emails: List[str] = []
-    md5: List[str] = []
-    sha1: List[str] = []
-    sha256: List[str] = []
 
+class EntityList(BaseModel):
+    threat_actors: List[str] = []
+    malware: List[str] = []
+    industries: List[str] = []
+    other: Dict[str, List[str]] = {}
+
+
+# --------------------------------------------------------------------------- #
+# Severity heuristic — driven by ``filtering/rules.json`` (severity section).
+# Pure function; trivially unit-testable.
+# --------------------------------------------------------------------------- #
+def derive_severity(attr: Dict[str, Any]) -> str:
+    """Project a MISP attribute onto our 4-level severity scale.
+
+    The mapping is intentionally simple — it's a placeholder until the
+    recommendation_engine.py scoring is wired in (DEV-future). Edit
+    ``filtering/rules.json`` (``severity`` block) to tune without code changes.
+    """
+    tags_lower = {str(t).lower() for t in attr.get("tags") or []}
+    if tags_lower & _HIGH_RISK_TAGS:
+        return "critical"
+    cat = attr.get("category", "")
+    if cat in _HIGH_RISK_CATEGORIES:
+        return "high"
+    if cat in _MEDIUM_RISK_CATEGORIES:
+        return "medium"
+    return "low"
+
+
+# --------------------------------------------------------------------------- #
+# Cached loaders — pipeline output rarely changes within a process lifetime,
+# but ``reload_cache()`` lets the UI force a refresh after a new run.
+# --------------------------------------------------------------------------- #
 @lru_cache(maxsize=1)
 def _latest_cleaned_path() -> Optional[Path]:
-    ner_dir = _REPO_ROOT / "ner"
+    """Resolve the most recent ``misp_filtered_*.json`` in the cleaned dir."""
     cleaned_dir = _cleaned_dir()
-    search_dirs = [ner_dir, cleaned_dir]
-    file_names = ["new_v3_results.json", "ner_results_v3.json"]
-    for directory in search_dirs:
-        if not directory.is_dir(): continue
-        for fname in file_names:
-            candidate = directory / fname
-            if candidate.exists(): return candidate
-    if cleaned_dir.is_dir():
-        legacy_candidates = sorted(cleaned_dir.glob("misp_filtered_*.json"))
-        if legacy_candidates: return legacy_candidates[-1]
-    return None
+    if not cleaned_dir.is_dir():
+        return None
+    candidates = sorted(cleaned_dir.glob("misp_filtered_*.json"))
+    return candidates[-1] if candidates else None
+
 
 @lru_cache(maxsize=1)
 def _load_cleaned() -> List[Dict[str, Any]]:
     path = _latest_cleaned_path()
-    if path is None: return []
+    if path is None:
+        logger.warning("No cleaned dataset found under %s", _cleaned_dir())
+        return []
+    logger.info("Loading cleaned dataset: %s", path)
     try:
-        with path.open("r", encoding="utf-8") as fh: data = json.load(fh)
-    except Exception:
-        try:
-            sys.path.insert(0, str(_REPO_ROOT))
-            from crypto_utils import decrypt_json
-            data = decrypt_json(path)
-        except Exception:
-            return []
+        # Use decrypt_json so the loader works whether or not the file
+        # was encrypted by the pipeline (CCTI_ENCRYPTION_KEY controls this).
+        sys.path.insert(0, str(_REPO_ROOT))
+        from crypto_utils import decrypt_json
+        data = decrypt_json(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.error("Failed to load %s: %s", path, exc)
+        return []
 
-    normalized = []
-    for item in data:
-        entities = item.get("entities", {})
-        normalized.append({
-            "id": str(item.get("attr_id", "")),
-            "uuid": str(item.get("event_id", "")),
-            "type": item.get("type", "Unknown"),
-            "category": item.get("category", "Unknown"),
-            "value": item.get("indicator") or item.get("value") or "",
-            "event_info": item.get("title") or item.get("info") or "",
-            "severity": entities.get("severity", "unknown").lower(),
-            "entities": entities
-        })
-    return normalized
+    # Attach a derived ``severity`` once per load — keeps the hot path cheap.
+    for attr in data:
+        attr["severity"] = derive_severity(attr)
+    return data
+
+
+@lru_cache(maxsize=1)
+def _load_stats_file() -> Dict[str, Any]:
+    """Load the companion stats JSON if present (drop-reason counters)."""
+    path = _latest_cleaned_path()
+    if path is None:
+        return {}
+    stats_path = path.with_name(path.name.replace("misp_filtered_", "misp_filter_stats_"))
+    if not stats_path.exists():
+        return {}
+    try:
+        sys.path.insert(0, str(_REPO_ROOT))
+        from crypto_utils import decrypt_json
+        return decrypt_json(stats_path)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("Could not read stats file %s: %s", stats_path, exc)
+        return {}
+
 
 @lru_cache(maxsize=1)
 def _load_entities() -> Dict[str, List[str]]:
-    data = _load_cleaned()
-    res = { "technologies": set(), "malware": set(), "tools": set(), "industries": set(), "threat_actors": set(), "attack_techniques": set(), "mitre_techniques": set(), "vulnerabilities": set(), "ips": set(), "domains": set(), "urls": set(), "emails": set(), "md5": set(), "sha1": set(), "sha256": set() }
-    for item in data:
-        ent = item.get("entities", {})
-        for key in ["technologies", "malware", "tools", "industries", "threat_actors", "attack_techniques", "mitre_techniques", "vulnerabilities"]:
-            res[key].update(ent.get(key) or [])
-        iocs = ent.get("iocs", {})
-        for key in ["ips", "domains", "urls", "emails"]:
-            res[key].update(iocs.get(key) or [])
-        hashes = iocs.get("hashes", {})
-        for key in ["md5", "sha1", "sha256"]:
-            res[key].update(hashes.get(key) or [])
-    return {k: sorted(list(v)) for k, v in res.items()}
+    """Aggregate NER results into entity buckets the UI can render."""
+    path = _ner_file()
+    if not path.exists():
+        return {"threat_actors": [], "malware": [], "industries": [], "other": {}}
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("Could not read NER file %s: %s", path, exc)
+        return {"threat_actors": [], "malware": [], "industries": [], "other": {}}
+
+    # The NER output may be either a flat list of {label, text} pairs or a
+    # nested {filename: [...]} mapping — handle both.
+    flat: List[Dict[str, Any]] = []
+    if isinstance(payload, list):
+        flat = payload
+    elif isinstance(payload, dict):
+        for value in payload.values():
+            if isinstance(value, list):
+                flat.extend(value)
+
+    buckets: Dict[str, set[str]] = {bucket: set() for bucket in _NER_KEYWORDS}
+    other: Dict[str, set[str]] = {}
+    for ent in flat:
+        if not isinstance(ent, dict):
+            continue
+        label = (ent.get("label") or ent.get("type") or "").lower()
+        text = (ent.get("text") or ent.get("entity") or "").strip()
+        if not text:
+            continue
+        # Walk the keyword map from ``rules.json`` and assign on first match;
+        # anything unmatched falls into ``other`` keyed by raw label.
+        placed = False
+        for bucket, keywords in _NER_KEYWORDS.items():
+            if any(kw.lower() in label for kw in keywords):
+                buckets.setdefault(bucket, set()).add(text)
+                placed = True
+                break
+        if not placed:
+            other.setdefault(label or "unlabelled", set()).add(text)
+
+    return {
+        **{bucket: sorted(values) for bucket, values in buckets.items()},
+        "other": {k: sorted(v) for k, v in other.items()},
+    }
+
 
 def reload_cache() -> None:
+    """Drop cached pipeline output — call after re-running the filter."""
     _latest_cleaned_path.cache_clear()
     _load_cleaned.cache_clear()
+    _load_stats_file.cache_clear()
     _load_entities.cache_clear()
 
+
+# --------------------------------------------------------------------------- #
+# Router
+# --------------------------------------------------------------------------- #
 router = APIRouter()
 
-def _matches(attr: Dict[str, Any], q: Optional[str]) -> bool:
-    if not q: return True
-    q_lower = q.lower()
-    return any(q_lower in str(attr.get(field, "")).lower() for field in ("value", "event_info", "type", "category"))
 
-def _matches_entities(attr: Dict[str, Any], entities_filter: Optional[str]) -> bool:
-    if not entities_filter: return True
-    target_entities = [e.strip().lower() for e in entities_filter.split(",")]
-    ent = attr.get("entities", {})
-    def _contains(target: str) -> bool:
-        buckets = ["technologies", "malware", "tools", "industries", "threat_actors", "attack_techniques", "mitre_techniques", "vulnerabilities"]
-        for b in buckets:
-            if any(target in str(v).lower() for v in (ent.get(b) or [])): return True
-        iocs = ent.get("iocs", {})
-        for b in ["ips", "domains", "urls", "emails"]:
-            if any(target in str(v).lower() for v in (iocs.get(b) or [])): return True
-        hashes = iocs.get("hashes", {})
-        for b in ["md5", "sha1", "sha256"]:
-            if any(target in str(v).lower() for v in (hashes.get(b) or [])): return True
-        return False
-    return all(_contains(target) for target in target_entities)
+def _matches(attr: Dict[str, Any], q: Optional[str]) -> bool:
+    if not q:
+        return True
+    q_lower = q.lower()
+    return any(q_lower in str(attr.get(field, "")).lower()
+               for field in ("value", "comment", "event_info", "type", "category"))
+
 
 @router.get("/api/v1/threats", response_model=ThreatPage, tags=["Threat Intelligence"])
 async def list_threats(
     page: int = Query(1, ge=1),
     page_size: int = Query(DEFAULT_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     category: Optional[str] = None,
-    severity: Optional[str] = Query(None, pattern="^(low|medium|high|critical|unknown)$"),
+    severity: Optional[str] = Query(None, pattern="^(low|medium|high|critical)$"),
     type_: Optional[str] = Query(None, alias="type"),
-    entities: Optional[str] = Query(None, description="Comma-separated list of NER entities to filter by (AND logic)."),
-    q: Optional[str] = None,
+    q: Optional[str] = Query(None, description="Free-text search across value/comment/event."),
 ):
+    """Return a filtered & paginated slice of the cleaned dataset."""
     data = _load_cleaned()
+
     def keep(attr: Dict[str, Any]) -> bool:
-        if category and attr.get("category", "").lower() != category.lower(): return False
-        if severity and attr.get("severity") != severity: return False
-        if type_ and attr.get("type") != type_: return False
-        if not _matches_entities(attr, entities): return False
+        if category and attr.get("category") != category:
+            return False
+        if severity and attr.get("severity") != severity:
+            return False
+        if type_ and attr.get("type") != type_:
+            return False
         return _matches(attr, q)
 
     filtered = [a for a in data if keep(a)]
@@ -196,223 +377,60 @@ async def list_threats(
     items = filtered[start:start + page_size]
     return ThreatPage(items=items, total=len(filtered), page=page, page_size=page_size)
 
+
 @router.get("/api/v1/threats/stats", response_model=StatsResponse, tags=["Threat Intelligence"])
-async def threats_stats(category: Optional[str] = None, severity: Optional[str] = None, entities: Optional[str] = None, q: Optional[str] = None):
+async def threats_stats():
+    """Aggregate counts plus drop-reason breakdown from the last filter run."""
     data = _load_cleaned()
-    def keep(attr: Dict[str, Any]) -> bool:
-        if category and attr.get("category", "").lower() != category.lower(): return False
-        if severity and attr.get("severity") != severity: return False
-        if not _matches_entities(attr, entities): return False
-        return _matches(attr, q)
-        
-    filtered = [a for a in data if keep(a)]
-    by_category, by_severity, by_type = {}, {"low": 0, "medium": 0, "high": 0, "critical": 0, "unknown": 0}, {}
-    for a in filtered:
-        cat = a.get("category", "Unknown")
-        by_category[cat] = by_category.get(cat, 0) + 1
-        sev = a.get("severity", "unknown")
-        if sev in by_severity: by_severity[sev] += 1
-        t_type = a.get("type", "Unknown")
-        by_type[t_type] = by_type.get(t_type, 0) + 1
-        
+    stats = _load_stats_file()
+    by_category: Dict[str, int] = {}
+    by_severity: Dict[str, int] = {"low": 0, "medium": 0, "high": 0, "critical": 0}
+    by_type: Dict[str, int] = {}
+    for a in data:
+        by_category[a["category"]] = by_category.get(a["category"], 0) + 1
+        by_severity[a["severity"]] = by_severity.get(a["severity"], 0) + 1
+        by_type[a["type"]] = by_type.get(a["type"], 0) + 1
     source = _latest_cleaned_path()
     return StatsResponse(
-        total=len(filtered),
+        total=len(data),
         by_category=dict(sorted(by_category.items(), key=lambda kv: -kv[1])),
         by_severity=by_severity,
         by_type=dict(sorted(by_type.items(), key=lambda kv: -kv[1])[:STATS_TOP_TYPES]),
+        drop_reasons=stats.get("drop_reasons", {}),
+        inputs=stats.get("inputs", {}),
         source_file=str(source) if source else "",
     )
 
+
+@router.get("/api/v1/threats/{uuid}", response_model=ThreatRecord, tags=["Threat Intelligence"])
+async def get_threat(uuid: str):
+    """Fetch one cleaned attribute by UUID."""
+    for attr in _load_cleaned():
+        if attr.get("uuid") == uuid or attr.get("id") == uuid:
+            return ThreatRecord(**attr)
+    raise HTTPException(status_code=404, detail=f"No threat found with uuid={uuid}")
+
+
 @router.get("/api/v1/entities", response_model=EntityList, tags=["Threat Intelligence"])
 async def list_entities():
+    """Entities (threat actors, malware, industries) extracted by NER."""
     return EntityList(**_load_entities())
 
-# =========================================================================== #
-# ANALYTICS DASHBOARD ENDPOINT
-# =========================================================================== #
-@router.get("/api/v1/analytics/correlation", tags=["Threat Intelligence"])
-async def get_correlation_analytics():
-    """Aggregates metrics for the Chart.js/Plotly Global Analytics view."""
-    data = _load_cleaned()
-    
-    actors_count, malware_count, industries_count, tech_count = {}, {}, {}, {}
-    vuln_count, atk_tech_count = {}, {}
-    
-    matrix_industry_malware = {}
-    matrix_tech_actor = {}
-    matrix_tech_vuln = {}
-    matrix_actor_technique = {}
-    matrix_actor_malware = {}
-    actor_malware_industry = {}
-
-    for record in data:
-        entities = record.get("entities", {})
-        
-        record_actors = entities.get("threat_actors") or []
-        record_malware = entities.get("malware") or []
-        record_industries = entities.get("industries") or []
-        record_tech = entities.get("technologies") or []
-        record_vulns = entities.get("vulnerabilities") or []
-        record_techs = entities.get("attack_techniques") or []
-
-        # Populate flat entity counts
-        for a in record_actors: actors_count[a] = actors_count.get(a, 0) + 1
-        for m in record_malware: malware_count[m] = malware_count.get(m, 0) + 1
-        for i in record_industries: industries_count[i] = industries_count.get(i, 0) + 1
-        for t in record_tech: tech_count[t] = tech_count.get(t, 0) + 1
-        for v in record_vulns: vuln_count[v] = vuln_count.get(v, 0) + 1
-        for atk in record_techs: atk_tech_count[atk] = atk_tech_count.get(atk, 0) + 1
-
-        for ind in record_industries:
-            if ind not in matrix_industry_malware: matrix_industry_malware[ind] = {}
-            for mal in record_malware:
-                matrix_industry_malware[ind][mal] = matrix_industry_malware[ind].get(mal, 0) + 1
-
-        for tech in record_tech:
-            if tech not in matrix_tech_actor: matrix_tech_actor[tech] = {}
-            for actor in record_actors:
-                matrix_tech_actor[tech][actor] = matrix_tech_actor[tech].get(actor, 0) + 1
-
-        for tech in record_tech:
-            if tech not in matrix_tech_vuln: matrix_tech_vuln[tech] = {}
-            for vuln in record_vulns:
-                matrix_tech_vuln[tech][vuln] = matrix_tech_vuln[tech].get(vuln, 0) + 1
-
-        for actor in record_actors:
-            if actor not in matrix_actor_technique: matrix_actor_technique[actor] = {}
-            for atk in record_techs:
-                matrix_actor_technique[actor][atk] = matrix_actor_technique[actor].get(atk, 0) + 1
-                
-        for actor in record_actors:
-            if actor not in matrix_actor_malware: matrix_actor_malware[actor] = {}
-            for mal in record_malware:
-                matrix_actor_malware[actor][mal] = matrix_actor_malware[actor].get(mal, 0) + 1
-
-        for a in (record_actors if record_actors else ["Unattributed"]):
-            if a not in actor_malware_industry: actor_malware_industry[a] = {}
-            for m in (record_malware if record_malware else ["Generic Payload"]):
-                if m not in actor_malware_industry[a]: actor_malware_industry[a][m] = {}
-                for ind in (record_industries if record_industries else ["Untargeted"]):
-                    actor_malware_industry[a][m][ind] = actor_malware_industry[a][m].get(ind, 0) + 1
-
-    def sort_dict(d, limit=10):
-        return dict(sorted(d.items(), key=lambda item: item[1], reverse=True)[:limit])
-
-    top_actors = sort_dict(actors_count)
-    top_malware = sort_dict(malware_count)
-    top_industries = sort_dict(industries_count)
-    top_tech = sort_dict(tech_count)
-    top_vulns = sort_dict(vuln_count, 30)
-    top_techs = sort_dict(atk_tech_count, 50)
-    
-    top_ind_keys, top_mal_keys = set(top_industries.keys()), set(top_malware.keys())
-    top_tech_keys, top_act_keys = set(top_tech.keys()), set(top_actors.keys())
-
-    def filter_matrix(matrix, primary_keys, secondary_limit=10):
-        res = {}
-        for p_key, s_dict in matrix.items():
-            if p_key in primary_keys:
-                filtered_s_dict = sort_dict(s_dict, secondary_limit)
-                if filtered_s_dict:
-                    res[p_key] = filtered_s_dict
-        return res
-
-    top_8_actors = list(sort_dict(actors_count, 8).keys())
-    capped_tree = {k: v for k, v in actor_malware_industry.items() if k in top_8_actors and k != "Unattributed"}
-
-    return {
-        "donuts": {
-            "actors": top_actors,
-            "malware": top_malware,
-            "industries": top_industries,
-            "technologies": top_tech,
-            "vulnerabilities": top_vulns,
-            "attack_techniques": top_techs
-        },
-        "correlation_industry_malware": filter_matrix(matrix_industry_malware, top_ind_keys),
-        "correlation_tech_actor": filter_matrix(matrix_tech_actor, top_tech_keys),
-        "correlation_tech_vuln": filter_matrix(matrix_tech_vuln, top_tech_keys),
-        "correlation_actor_technique": filter_matrix(matrix_actor_technique, top_act_keys),
-        "correlation_actor_malware": filter_matrix(matrix_actor_malware, top_act_keys),
-        "actor_malware_industry_tree": capped_tree
-    }
-
-# =========================================================================== #
-# GRAPH PIVOT ENDPOINT
-# =========================================================================== #
-@router.get("/api/v1/graph/pivot", tags=["Threat Intelligence"])
-async def graph_pivot(node_id: str):
-    """Seed-and-expand pivot endpoint. Returns 1st-degree connections for the requested node."""
-    data = _load_cleaned()
-    new_nodes = {}
-    new_links = []
-    
-    node_lower = node_id.lower()
-    
-    # NEW: Cap the maximum number of threats returned for a single entity pivot
-    MAX_EXPANSION = 40 
-    expansion_count = 0
-    
-    for attr in data:
-        threat_id = str(attr.get("id", ""))
-        threat_title = attr.get("event_info", f"Threat {threat_id}")
-        
-        is_threat_match = (threat_id.lower() == node_lower)
-        
-        entities = attr.get("entities", {})
-        record_entities = []
-        
-        for b in ["threat_actors", "malware", "tools", "technologies", "industries", "attack_techniques", "mitre_techniques", "vulnerabilities"]:
-            for v in (entities.get(b) or []):
-                record_entities.append({"id": str(v), "label": str(v), "group": b})
-                
-        iocs = entities.get("iocs", {})
-        for b in ["ips", "domains", "urls", "emails"]:
-            for v in (iocs.get(b) or []):
-                record_entities.append({"id": str(v), "label": str(v), "group": "ioc"})
-                
-        hashes = iocs.get("hashes", {})
-        for b in ["md5", "sha1", "sha256"]:
-            for v in (hashes.get(b) or []):
-                record_entities.append({"id": str(v), "label": str(v), "group": "ioc"})
-                
-        entity_match = any(node_lower == e["id"].lower() for e in record_entities)
-        
-        if is_threat_match or entity_match:
-            # NEW: Apply the cap if we are expanding an entity into multiple threats
-            if entity_match and not is_threat_match:
-                if expansion_count >= MAX_EXPANSION:
-                    continue
-                expansion_count += 1
-
-            if threat_id not in new_nodes and threat_id.lower() != node_lower:
-                new_nodes[threat_id] = {"id": threat_id, "label": threat_title, "group": 0}
-            
-            if is_threat_match:
-                for e in record_entities:
-                    if e["id"] not in new_nodes and e["id"].lower() != node_lower:
-                        grp = 1 if "actor" in e["group"] else 2 if "malware" in e["group"] else 3 if "indust" in e["group"] else 4 if "tech" in e["group"] else 5
-                        new_nodes[e["id"]] = {"id": e["id"], "label": e["label"], "group": grp}
-                    
-                    link = {"source": threat_id, "target": e["id"]}
-                    if link not in new_links:
-                        new_links.append(link)
-            
-            elif entity_match:
-                link = {"source": node_id, "target": threat_id}
-                if link not in new_links:
-                    new_links.append(link)
-                
-    return {"nodes": list(new_nodes.values()), "links": new_links}
 
 @router.post("/api/v1/admin/reload", tags=["System"])
 async def reload_pipeline_cache():
+    """Force a re-read of pipeline outputs (useful after a fresh filter run)."""
     reload_cache()
     return {"status": "ok", "message": "Pipeline output cache cleared."}
 
+
 @router.get("/api/v1/config", tags=["System"])
 async def ui_config():
+    """Surface UI tunables so the dashboard isn't shipped with magic numbers.
+
+    Frontend fetches this on startup; falls back to its own defaults if the
+    request fails. All values are env-var or rules.json-overridable on the server.
+    """
     return {
         "apiBase": "/api/v1",
         "pageSize": DEFAULT_PAGE_SIZE,
@@ -422,92 +440,164 @@ async def ui_config():
         "severities": ["critical", "high", "medium", "low"],
     }
 
-# =========================================================================== #
-# ORG PROFILE ENDPOINTS
-# =========================================================================== #
 @router.get("/api/v1/recommendations/{org_id}", tags=["Recommendations"])
 async def get_org_recommendations(org_id: str):
+    """
+    Fetch the latest curated recommendations for a specific organization profile.
+    Reads the most recent JSON output generated by the recommendation engine pipeline.
+    """
     rec_dir = _REPO_ROOT / "data" / "recommendations"
-    if not rec_dir.exists(): raise HTTPException(status_code=404, detail="Recommendations directory not found.")
+    
+    if not rec_dir.exists():
+        raise HTTPException(status_code=404, detail="Recommendations directory not found. Run the pipeline first.")
+    
+    # Find all recommendation files matching the requested org_id
     candidates = sorted(rec_dir.glob(f"recommendations_{org_id}_*.json"))
-    if not candidates: raise HTTPException(status_code=404, detail=f"No recommendations found for '{org_id}'.")
+    
+    if not candidates:
+        raise HTTPException(
+            status_code=404, 
+            detail=f"No recommendations found for profile '{org_id}'. Ensure the profile exists and the pipeline was run."
+        )
+        
+    # Grab the most recently generated file (due to timestamp sorting)
+    latest_file = candidates[-1]
+    logger.info(f"Serving recommendations for {org_id} from {latest_file.name}")
+    
     try:
-        with candidates[-1].open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+        sys.path.insert(0, str(_REPO_ROOT))
+        from crypto_utils import decrypt_json
+        return decrypt_json(latest_file)
     except Exception as exc:
+        logger.error(f"Failed to read recommendation file {latest_file}: {exc}")
         raise HTTPException(status_code=500, detail="Internal server error reading recommendation data.")
 
 @router.get("/api/v1/profiles", tags=["System"])
 async def get_all_profiles():
+    """
+    Returns all organisation profiles with full sidebar data:
+      org_id, industry_sector, risk_profile (level string),
+      tech_stack (list of asset names), mitre_landscape (list of TTPs/actors)
+    """
     profiles_dir = _REPO_ROOT / "Profiling" / "Instances"
-    if not profiles_dir.is_dir(): return []
+    if not profiles_dir.is_dir():
+        return []
+
     sys.path.insert(0, str(_REPO_ROOT))
-    try: from crypto_utils import decrypt_json
-    except ImportError: decrypt_json = None
+    from crypto_utils import decrypt_json
 
     results = []
     for path in sorted(profiles_dir.glob("*.json")):
-        try: 
-            if decrypt_json: profile = decrypt_json(path)
-            else:
-                with path.open("r", encoding="utf-8") as fh: profile = json.load(fh)
-        except Exception: continue
-            
+        try:
+            profile = decrypt_json(path)
+        except Exception:
+            continue
+
         assets = profile.get("technology_stack", {}).get("assets", [])
         threat_landscape = profile.get("risk_profile", {}).get("threat_landscape", [])
-        _GENERIC = {"ransomware", "phishing", "malware", "spear-phishing attacks", "watering-hole attacks", "credential theft", "carding", "spear-phishing"}
-        named_actors = [t for t in threat_landscape if not t.upper().startswith("T1") and t.lower() not in _GENERIC]
-        
-        n = len(named_actors)
-        risk_level = "Critical" if n >= 4 else "High" if n >= 2 else "Medium" if n >= 1 else "Low"
 
+        # Risk level based on named threat actors targeting the org.
+        # Generic terms (ransomware, phishing) don't count — only named groups/APTs.
+        _GENERIC = {"ransomware", "phishing", "malware", "spear-phishing attacks",
+                    "watering-hole attacks", "credential theft", "carding", "spear-phishing"}
+        named_actors = [
+            t for t in threat_landscape
+            if not t.upper().startswith("T1") and t.lower() not in _GENERIC
+        ]
+        n = len(named_actors)
+        if n >= 4:
+            risk_level = "Critical"
+        elif n >= 2:
+            risk_level = "High"
+        elif n >= 1:
+            risk_level = "Medium"
+        else:
+            risk_level = "Low"
+
+        org_name = _display_org_name(profile, path)
+        industry = profile.get("organizational_context", {}).get("industry_sector", "Unknown")
         results.append({
-            "org_id": profile.get("metadata", {}).get("org_id", path.stem),
-            "org_name": profile.get("metadata", {}).get("org_id", path.stem),
-            "industry_sector": profile.get("organizational_context", {}).get("industry_sector", "Unknown"),
-            "risk_profile": risk_level,
-            "tech_stack": [a.get("asset_name", "") for a in assets],
+            "org_id":          profile.get("metadata", {}).get("org_id", path.stem),
+            "org_name":        org_name,
+            "profile_label":   f"{org_name} — {industry}",
+            "industry_sector": industry,
+            "risk_profile":    risk_level,
+            "tech_stack":      [a.get("asset_name", "") for a in assets],
             "mitre_landscape": profile.get("risk_profile", {}).get("threat_landscape", []),
         })
+
     return results
+
 
 @router.get("/api/v1/profiles/{org_id}", tags=["System"])
 async def get_org_profile(org_id: str):
+    """
+    Returns the full organisation profile for a given org_id, including:
+      - risk_profile (critical assets, threat landscape, risk level)
+      - technology_stack (CPE assets with criticality scores)
+      - organizational_context (sector, geography)
+
+    Used by the dashboard left panel to populate Risk Profile,
+    Technology Assets, and MITRE Threat Landscape sections.
+    """
     profiles_dir = _REPO_ROOT / "Profiling" / "Instances"
-    if not profiles_dir.is_dir(): raise HTTPException(status_code=404, detail="Profiles directory not found.")
+    if not profiles_dir.is_dir():
+        raise HTTPException(status_code=404, detail="Profiles directory not found.")
+
     sys.path.insert(0, str(_REPO_ROOT))
-    try: from crypto_utils import decrypt_json
-    except ImportError: decrypt_json = None
+    from crypto_utils import decrypt_json
 
     for path in sorted(profiles_dir.glob("*.json")):
-        try: 
-            if decrypt_json: profile = decrypt_json(path)
-            else:
-                with path.open("r", encoding="utf-8") as fh: profile = json.load(fh)
-        except Exception: continue
-            
+        try:
+            profile = decrypt_json(path)
+        except Exception:
+            continue
         if profile.get("metadata", {}).get("org_id") == org_id:
-            tech_assets = [{"name": asset.get("asset_name", ""), "cpe": asset.get("cpe", ""), "criticality": asset.get("criticality", 0)} for asset in profile.get("technology_stack", {}).get("assets", [])]
+            # Build a clean response the frontend can consume directly
+            tech_assets = [
+                {
+                    "name":        asset.get("asset_name", ""),
+                    "cpe":         asset.get("cpe", ""),
+                    "criticality": asset.get("criticality", 0),
+                }
+                for asset in profile.get("technology_stack", {}).get("assets", [])
+            ]
+
             risk = profile.get("risk_profile", {})
-            critical_assets = risk.get("critical_assets", [])
-            threat_landscape = risk.get("threat_landscape", [])
-            _GENERIC = {"ransomware", "phishing", "malware", "spear-phishing attacks", "watering-hole attacks", "credential theft", "carding", "spear-phishing"}
-            named_actors = [t for t in threat_landscape if not t.upper().startswith("T1") and t.lower() not in _GENERIC]
-            
+            critical_assets   = risk.get("critical_assets", [])
+            threat_landscape  = risk.get("threat_landscape", [])
+
+            # Risk level based on named threat actors targeting the org
+            _GENERIC = {"ransomware", "phishing", "malware", "spear-phishing attacks",
+                        "watering-hole attacks", "credential theft", "carding", "spear-phishing"}
+            named_actors = [
+                t for t in threat_landscape
+                if not t.upper().startswith("T1") and t.lower() not in _GENERIC
+            ]
             n = len(named_actors)
-            risk_level = "Critical" if n >= 4 else "High" if n >= 2 else "Medium" if n >= 1 else "Low"
+            if n >= 4:
+                risk_level = "Critical"
+            elif n >= 2:
+                risk_level = "High"
+            elif n >= 1:
+                risk_level = "Medium"
+            else:
+                risk_level = "Low"
 
             return {
-                "org_id": org_id,
-                "industry_sector": profile.get("organizational_context", {}).get("industry_sector", ""),
+                "org_id":              org_id,
+                "org_name":            _display_org_name(profile, path),
+                "industry_sector":     profile.get("organizational_context", {}).get("industry_sector", ""),
                 "geographic_location": profile.get("organizational_context", {}).get("geographic_location", []),
-                "risk_level": risk_level,
-                "critical_assets": critical_assets,
-                "threat_landscape": threat_landscape,
-                "technology_assets": tech_assets,
+                "risk_level":          risk_level,
+                "critical_assets":     critical_assets,
+                "threat_landscape":    threat_landscape,
+                "technology_assets":   tech_assets,
             }
+
     raise HTTPException(status_code=404, detail=f"No profile found for org_id='{org_id}'.")
 
+# --------------------------------------------------------------------------- #
 @router.get("/api/v1/pipeline/status", tags=["System"])
 async def pipeline_status():
     """
@@ -515,61 +605,29 @@ async def pipeline_status():
     whether the expected output file for that step exists on disk.
     Used by the dashboard to dynamically update pipeline step indicators.
     """
-    rec_dir  = _REPO_ROOT / "data" / "recommendations"
-    vs_dir   = _REPO_ROOT / "cti_microservice_v1" / "vector_store"
+    rec_dir = _REPO_ROOT / "data" / "recommendations"
+    vs_dir  = _REPO_ROOT / "cti_microservice_v1" / "vector_store"
 
     steps = [
-        {
-            "id":    "fetch",
-            "label": "Fetch",
-            "done":  (_REPO_ROOT / "data" / "misp" / "misp_raw_events.json").exists(),
-        },
-        {
-            "id":    "filter",
-            "label": "Filter",
-            "done":  any((_REPO_ROOT / "data" / "cleaned").glob("misp_filtered_*.json")),
-        },
-        {
-            "id":    "format",
-            "label": "Format",
-            "done":  (_REPO_ROOT / "ner" / "cti_ner_input.json").exists(),
-        },
-        {
-            "id":    "ner",
-            "label": "NER",
-            "done":  (_REPO_ROOT / "ner" / "ner_results_v3.json").exists(),
-        },
-        {
-            "id":    "normalise",
-            "label": "Normalise",
-            "done":  (_REPO_ROOT / "ner" / "ner_results_v3_normalised.json").exists(),
-        },
-        {
-            "id":    "stix",
-            "label": "STIX",
-            "done":  (_REPO_ROOT / "cti_microservice_v1" / "curated_threats_stix3.json").exists(),
-        },
-        {
-            "id":    "recommend",
-            "label": "Recommend",
-            "done":  any(rec_dir.glob("recommendations_*.json")) if rec_dir.exists() else False,
-        },
-        {
-            "id":    "evaluate",
-            "label": "Evaluate",
-            "done":  any(rec_dir.glob("evaluation_report_*.json")) if rec_dir.exists() else False,
-        },
-        {
-            "id":    "ingest",
-            "label": "Vector DB",
-            "done":  (vs_dir / "chroma.sqlite3").exists(),
-        },
+        {"id": "fetch",     "label": "Fetch",     "done": (_REPO_ROOT / "data" / "misp" / "misp_raw_events.json").exists()},
+        {"id": "filter",    "label": "Filter",    "done": any((_REPO_ROOT / "data" / "cleaned").glob("misp_filtered_*.json"))},
+        {"id": "format",    "label": "Format",    "done": (_REPO_ROOT / "ner" / "cti_ner_input.json").exists()},
+        {"id": "ner",       "label": "NER",       "done": (_REPO_ROOT / "ner" / "ner_results_v3.json").exists()},
+        {"id": "normalise", "label": "Normalise", "done": (_REPO_ROOT / "ner" / "ner_results_v3_normalised.json").exists()},
+        {"id": "stix",      "label": "STIX",      "done": (_REPO_ROOT / "cti_microservice_v1" / "curated_threats_stix3.json").exists()},
+        {"id": "recommend", "label": "Recommend", "done": any(rec_dir.glob("recommendations_*.json")) if rec_dir.exists() else False},
+        {"id": "evaluate",  "label": "Evaluate",  "done": any(rec_dir.glob("evaluation_report_*.json")) if rec_dir.exists() else False},
+        {"id": "ingest",    "label": "Vector DB",  "done": (vs_dir / "chroma.sqlite3").exists()},
     ]
     return {"steps": steps}
 
 
+# Static frontend
+# --------------------------------------------------------------------------- #
 @router.get("/", include_in_schema=False)
 async def index():
+    """Serve the dashboard HTML at the root path."""
     index_path = _STATIC_DIR / "index.html"
-    if not index_path.exists(): raise HTTPException(status_code=404, detail="Dashboard not deployed.")
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail="Dashboard not deployed.")
     return FileResponse(index_path)
