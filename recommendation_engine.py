@@ -37,6 +37,7 @@ _CPE_BOOST         = float(os.getenv("CTI_REC_CPE_BOOST",   "0.25"))
 _MITRE_BOOST       = float(os.getenv("CTI_REC_MITRE_BOOST", "0.20"))
 _MITRE_CAP         = float(os.getenv("CTI_REC_MITRE_CAP",   "0.60"))
 _SPECIFICITY_FLOOR = float(os.getenv("CTI_REC_SPECIFICITY_FLOOR", "0.35"))
+_KEEP_RECOMMENDATION_RUNS = int(os.getenv("CTI_REC_KEEP_RUNS", "10"))
 
 _GENERIC_THREAT_TERMS = {
     "ransomware", "phishing", "malware", "spear-phishing",
@@ -346,7 +347,10 @@ def compute_recommendations(profile: Dict[str, Any], cti_events: List[Dict[str, 
             "cosine_sim": round(base_sim, 4), "cpe_boost": round(cpe_boost, 4),
             "mitre_bonus": round(mitre_bonus, 4), "severity": severity,
             "severity_multiplier": multiplier, "event_id": event.get("event_id", ""),
-            "title": event.get("title", ""), "entities": entities,
+            "title": event.get("title", ""),
+            "description": event.get("description", ""),
+            "raw_text": event.get("raw_text", ""),
+            "entities": entities,
             "mitre_matches": explain_mitre_matches(profile, entities),
             "llm_explanation": "",
         })
@@ -437,7 +441,21 @@ def save_recommendations(profile: Dict[str, Any], recommendations: List[Dict[str
             "recommendations": recommendations,
         }, fh, indent=2, ensure_ascii=False)
     logger.info("Saved recommendations to %s", out_path)
+    prune_old_recommendations(org_id, output_dir)
     return out_path
+
+
+def prune_old_recommendations(org_id: str, output_dir: Path = _OUTPUT_DIR,
+                              keep: int = _KEEP_RECOMMENDATION_RUNS) -> None:
+    if keep <= 0:
+        return
+    files = sorted(output_dir.glob(f"recommendations_{org_id}_*.json"), key=lambda p: p.name)
+    for old_file in files[:-keep]:
+        try:
+            old_file.unlink()
+            logger.info("Removed old recommendation file: %s", old_file)
+        except OSError as exc:
+            logger.warning("Could not remove old recommendation file %s: %s", old_file, exc)
 
 
 def run_recommendation_engine(org_id: str, use_llm: bool = True, top_n: int = _TOP_N,
@@ -460,8 +478,29 @@ def run_recommendation_engine(org_id: str, use_llm: bool = True, top_n: int = _T
 
 
 def _safe_str(text: str, max_len: int = 0) -> str:
-    """Strip non-ASCII for Windows cp1252 console output."""
-    out = text.encode("ascii", errors="replace").decode("ascii")
+    """Prepare titles for compact console output without losing UTF-8 text."""
+    out = str(text)
+    replacements = {
+        "â€œ": '"',
+        "â€�": '"',
+        "â€": '"',
+        "â€˜": "'",
+        "â€™": "'",
+        "â€TM": "'",
+        "â€“": "-",
+        "â€”": "-",
+        "â€¦": "...",
+        "Ã©": "é",
+        "Ã¨": "è",
+        "Ã ": "à",
+        "Ã¡": "á",
+        "Ã¢": "â",
+        "Ã±": "ñ",
+        "Ã¶": "ö",
+        "Ã¼": "ü",
+    }
+    for bad, good in replacements.items():
+        out = out.replace(bad, good)
     return out[:max_len] if max_len else out
 
 

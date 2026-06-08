@@ -250,12 +250,10 @@ Expected response:
 ```json
 {
   "status": "operational",
-  "service": "CCTI Dashboard",
-  "rag_loaded": false
+  "service": "CTI RAG Microservice",
+  "rag_available": true
 }
 ```
-
-The current deployment runs in dashboard-only mode by default. In this mode, the RAG query service is not loaded. Natural-language CTI querying is available only when the API is started in full RAG mode with `APP_MODULE=cti_microservice_v1.api:app`.
 
 ## 7. Deployment Overview
 

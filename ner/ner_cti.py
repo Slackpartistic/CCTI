@@ -81,7 +81,8 @@ def run_secbert_ner(text: str, entities: dict) -> None:
 nlp = spacy.load("en_core_web_sm")
 
 threat_actor_terms = [
-    "APT29", "APT28", "Turla", "Sofacy", "Lazarus", "Black Vine", "Packrat"
+    "APT29", "APT28", "Turla", "Sofacy", "Lazarus", "Black Vine", "Packrat",
+    "FIN7", "Cobalt Group", "Carbanak"
 ]
 
 malware_terms = [
@@ -93,13 +94,33 @@ tool_terms = [
     "HammerToss", "EternalBlue"
 ]
 
+technology_terms = [
+    "SWIFT Gateway", "SWIFT Alliance Gateway", "Alliance Gateway",
+    "Oracle Database", "Oracle Database Server", "Oracle WebLogic", "Apache Solr",
+    "IBM Mainframe z15", "SAP Banking Core", "Palo Alto Firewall",
+    "Microsoft Active Directory", "Siemens WinCC", "Power Grid Controller",
+    "Rockwell Automation PLC", "SAP ERP", "Microsoft Windows Server",
+    "Siemens S7 PLC", "NCR POS System", "SAP Retail", "Cisco Meraki Network",
+    "Microsoft Azure", "Toast POS System", "Oracle MICROS POS",
+    "Windows 10 Workstation", "Lightspeed Inventory", "Cerner EHR Platform",
+    "MySQL Database", "VMware vSphere", "Splunk SIEM",
+    "Stripe Payment Gateway", "PostgreSQL Database", "AWS Cloud Infrastructure",
+    "Node.js API Server", "Siemens MES", "Microsoft SQL Server",
+    "GE Grid Solutions EMS", "OSIsoft PI Historian", "Cisco Industrial Switch",
+    "Epic EHR System", "Philips Patient Monitoring", "Microsoft Windows 10",
+    "Cisco Network Switch", "SMA Solar Inverter", "Schneider Electric SCADA",
+    "SCADA", "PLC", "Windows Server", "SQL Server", "Active Directory",
+    "AWS", "Azure", "VMware", "Cisco", "Siemens", "SAP"
+]
+
 industry_terms = [
     "government", "healthcare", "finance", "energy", "aerospace", "military"
 ]
 
 attack_terms = [
     "phishing", "ransomware", "watering hole", "backdoor",
-    "malware injection", "privilege escalation", "credential dumping"
+    "malware injection", "privilege escalation", "credential dumping",
+    "brute force", "credential access", "password spraying", "credential stuffing"
 ]
 
 matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
@@ -113,6 +134,7 @@ def add_patterns(label, terms):
 add_patterns("THREAT_ACTOR", threat_actor_terms)
 add_patterns("MALWARE", malware_terms)
 add_patterns("TOOL", tool_terms)
+add_patterns("TECHNOLOGY", technology_terms)
 add_patterns("INDUSTRY", industry_terms)
 add_patterns("ATTACK_TECHNIQUE", attack_terms)
 
@@ -303,6 +325,8 @@ allowed_spacy_labels = {"ORG", "PRODUCT"}
 
 for item in data:
     text = item["raw_text"]
+    title = item.get("title") or item.get("event_info") or text
+    description = item.get("description", "")
     attr_type = item.get("type", "").strip().lower()
     indicator = item.get("indicator", "").strip()
     category = item.get("category", "").strip()
@@ -384,6 +408,8 @@ for item in data:
         elif label == "TOOL":
             add_entity(structured_entities, "tools", text_clean, "dictionary", 0.90)
             add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.85)
+        elif label == "TECHNOLOGY":
+            add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.90)
         elif label == "INDUSTRY":
             add_entity(structured_entities, "industries", text_clean, "dictionary", 0.90)
         elif label == "ATTACK_TECHNIQUE":
@@ -485,7 +511,9 @@ for item in data:
         "category": category,
         "type": attr_type,
         "indicator": indicator,
-        "title": text,
+        "title": title,
+        "description": description,
+        "embedding_text": item.get("embedding_text", text),
         "raw_text": text,
         "entities": structured_entities
     })

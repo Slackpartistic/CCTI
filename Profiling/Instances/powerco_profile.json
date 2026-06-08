@@ -16,7 +16,25 @@
     ]
   },
   "risk_profile": {
-    "critical_assets": ["Distribution Control Systems", "Outage Management System", "Customer Billing Data"],
-    "threat_landscape": ["T1078 - Valid Accounts", "T1486 - Data Encrypted for Impact", "Turla", "APT28", "ransomware", "phishing"]
+    "critical_assets": [
+      "Distribution Control Systems",
+      "Outage Management System",
+      "Customer Billing Data",
+      "Energy Management System",
+      "Industrial Control Network"
+    ],
+    "threat_landscape": [
+      "T1078 - Valid Accounts",
+      "T1486 - Data Encrypted for Impact",
+      "T1566 - Phishing",
+      "T1190 - Exploit Public-Facing Application",
+      "T1046 - Network Service Discovery",
+      "Turla",
+      "APT28",
+      "APT33",
+      "ICS malware",
+      "SCADA compromise",
+      "ransomware"
+    ]
   }
 }
