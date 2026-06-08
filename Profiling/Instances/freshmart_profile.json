@@ -17,7 +17,23 @@
     ]
   },
   "risk_profile": {
-    "critical_assets": ["Payment Card Data", "Cold Chain Monitoring Systems", "Inventory Management"],
-    "threat_landscape": ["T1566 - Phishing", "T1486 - Data Encrypted for Impact", "FIN7", "ransomware", "phishing"]
+    "critical_assets": [
+      "Payment Card Data",
+      "Cold Chain Monitoring Systems",
+      "Inventory Management",
+      "POS Payment Terminals",
+      "Customer Loyalty Database"
+    ],
+    "threat_landscape": [
+      "T1566 - Phishing",
+      "T1486 - Data Encrypted for Impact",
+      "T1190 - Exploit Public-Facing Application",
+      "T1110 - Brute Force",
+      "FIN7",
+      "POS malware",
+      "payment card theft",
+      "retail phishing",
+      "supply chain compromise"
+    ]
   }
 }

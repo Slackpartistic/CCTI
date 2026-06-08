@@ -38,6 +38,35 @@ logger = logging.getLogger("Evaluation")
 _REPORT_DIR = _OUTPUT_DIR
 
 
+def _name_from_profile_filename(filename: str) -> str:
+    """Convert profile filenames into report-friendly organisation names."""
+    stem = Path(filename).stem.replace("_profile", "")
+    known_names = {
+        "commbank": "CommBank",
+        "electranet": "ElectraNet",
+        "foodfirst": "FoodFirst",
+        "freshmart": "FreshMart",
+        "harboureats": "HarbourEats",
+        "meddata": "MedData",
+        "payswift": "PaySwift",
+        "pharmacoaus": "PharmaCoAus",
+        "powerco": "PowerCo",
+        "royaladelaidehospital": "Royal Adelaide Hospital",
+        "securebank": "SecureBank",
+        "sunpower": "SunPower",
+    }
+    return known_names.get(stem, stem.replace("_", " ").title())
+
+
+def _org_label(org_id: str, metrics: Dict[str, Any]) -> str:
+    """Build a readable label without changing the stable organisation ID."""
+    name = metrics.get(org_id, {}).get("org_name") or org_id
+    industry = metrics.get(org_id, {}).get("industry", "")
+    if name == org_id:
+        return f"{org_id} ({industry})" if industry else org_id
+    return f"{name} ({org_id}, {industry})" if industry else f"{name} ({org_id})"
+
+
 def score_with_breakdown(profile: Dict[str, Any], cti_events: List[Dict[str, Any]],
                           top_n: int = 20, min_score: float = 0.0) -> List[Dict[str, Any]]:
     """Score all CTI events against an org profile, returning per-component breakdowns."""
@@ -167,15 +196,14 @@ def build_text_report(org_ids: List[str], cti_event_count: int, top_n: int,
         "=" * 70,
         f"  CTI Recommendation Engine — Evaluation Report",
         f"  Generated      : {stamp}",
-        f"  Organisations  : {', '.join(org_ids)}",
+        f"  Organisations  : {', '.join(_org_label(org_id, metrics) for org_id in org_ids)}",
         f"  CTI events     : {cti_event_count}  |  Top-N: {top_n}",
         "=" * 70,
-        "", "SECTION 1 — Top-10 recommendations per organisation", "-" * 70,
+        "", f"SECTION 1 — Top-{min(10, top_n)} recommendations per organisation", "-" * 70,
     ]
 
     for org_id, results in profile_results.items():
-        industry = metrics[org_id].get("industry", "")
-        lines += [f"\n  {org_id}  ({industry})", ""]
+        lines += [f"\n  {_org_label(org_id, metrics)}", ""]
         rows = [[str(r["rank"]), f"{r['score_with_mitre']:.1f}", r["severity"],
                  "yes" if r["mitre_bonus"] > 0 else "-", r["title"][:30]] for r in results[:10]]
         lines.append(_fmt_table(["Rank", "Score", "Severity", "MITRE", "Title"], rows, col_width=14))
@@ -186,7 +214,8 @@ def build_text_report(org_ids: List[str], cti_event_count: int, top_n: int,
             a, b = pair.split("_vs_")
             judgment = "PASS — engine differentiates well" if overlap < 0.3 \
                 else "WARN — high overlap, profiles may need more distinct terms"
-            lines += [f"  {a}  vs  {b}", f"    Overlap@10 : {overlap:.2%}  [{judgment}]", ""]
+            lines += [f"  {_org_label(a, metrics)}  vs  {_org_label(b, metrics)}",
+                      f"    Overlap@10 : {overlap:.2%}  [{judgment}]", ""]
     else:
         lines.append("  (Need 2+ organisations to compute overlap)")
 
@@ -195,7 +224,7 @@ def build_text_report(org_ids: List[str], cti_event_count: int, top_n: int,
         lift    = m.get("score_lift",        {})
         contrib = m.get("component_contrib", {})
         cov     = m.get("mitre_coverage",    {})
-        lines.append(f"  {org_id}  ({m.get('industry', '')})")
+        lines.append(f"  {_org_label(org_id, metrics)}")
         if lift.get("events_lifted", 0) > 0:
             lines += [
                 f"    Events improved : {lift['events_lifted']} / {m.get('total_results', 0)}",
@@ -210,23 +239,24 @@ def build_text_report(org_ids: List[str], cti_event_count: int, top_n: int,
 
     lines += ["SECTION 4 — Severity distribution", "-" * 70, ""]
     sev_rows = [
-        [org_id] + [str(severity_distribution(r).get(s, 0)) for s in ["critical", "high", "medium", "low", "unknown"]]
+        [_org_label(org_id, metrics)] + [str(severity_distribution(r).get(s, 0)) for s in ["critical", "high", "medium", "low", "unknown"]]
         for org_id, r in profile_results.items()
     ]
-    lines.append(_fmt_table(["Org ID", "Critical", "High", "Medium", "Low", "Unknown"], sev_rows, col_width=14))
+    lines.append(_fmt_table(["Organisation", "Critical", "High", "Medium", "Low", "Unknown"], sev_rows, col_width=32))
 
     lines += ["", "SECTION 5 — Key findings", "-" * 70, ""]
     for pair, overlap in overlap_matrix.items():
         a, b = pair.split("_vs_")
         tag  = "PASS" if overlap < 0.3 else "WARN"
-        lines.append(f"  [{tag}] Differentiation: top-10 overlap between {a} and {b} is {overlap:.0%}. "
+        lines.append(f"  [{tag}] Differentiation: top-10 overlap between {_org_label(a, metrics)} "
+                     f"and {_org_label(b, metrics)} is {overlap:.0%}. "
                      + ("The engine produces sector-specific results." if overlap < 0.3
                         else "Consider adding more sector-specific terms to org profiles."))
     for org_id, m in metrics.items():
         lift = m.get("score_lift", {})
         cov  = m.get("mitre_coverage", {})
         if lift.get("events_lifted", 0) > 0:
-            lines.append(f"  [PASS] MITRE matching ({org_id}): improved {lift['events_lifted']} events, "
+            lines.append(f"  [PASS] MITRE matching ({_org_label(org_id, metrics)}): improved {lift['events_lifted']} events, "
                          f"max lift +{lift['max_lift']} pts, {cov.get('coverage_pct', 0)}% of top-N matched.")
         else:
             lines.append(f"  [NOTE] MITRE matching ({org_id}): no bonus applied. Review threat_landscape entries.")
@@ -244,6 +274,7 @@ def run_evaluation(org_ids: Optional[List[str]] = None, top_n: int = 20,
             print("No organisation profiles found in Profiling/Instances/")
             return {}
         org_ids = [p["org_id"] for p in available]
+    profile_summaries = {p["org_id"]: p for p in list_available_profiles()}
 
     print(f"\n{'='*65}\n  CTI Evaluation — {len(org_ids)} org(s)\n{'='*65}\n")
 
@@ -266,8 +297,16 @@ def run_evaluation(org_ids: Optional[List[str]] = None, top_n: int = 20,
             continue
         results  = score_with_breakdown(profile, cti_events, top_n=top_n, min_score=min_score)
         industry = profile.get("organizational_context", {}).get("industry_sector", "")
+        summary = profile_summaries.get(org_id, {})
+        org_name = (
+            profile.get("metadata", {}).get("org_name")
+            or profile.get("metadata", {}).get("organisation_name")
+            or summary.get("organisation_name")
+            or _name_from_profile_filename(summary.get("filename", ""))
+        )
         profile_results[org_id] = results
         metrics[org_id] = {
+            "org_name":          org_name,
             "industry":          industry,
             "total_results":     len(results),
             "severity_dist":     severity_distribution(results),

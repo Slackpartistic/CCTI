@@ -138,8 +138,43 @@ df["description"] = df["description"].fillna("not available")
 df["tags"] = df["tags"].fillna("none")
 df["event_info"] = df["event_info"].fillna("")
 
+
+def repair_mojibake(text):
+    text = str(text)
+    replacements = {
+        "â€œ": '"',
+        "â€�": '"',
+        "â€": '"',
+        "â€˜": "'",
+        "â€™": "'",
+        "â€TM": "'",
+        "â€“": "-",
+        "â€”": "-",
+        "â€¦": "...",
+        "Ã©": "é",
+        "Ã¨": "è",
+        "Ã ": "à",
+        "Ã¡": "á",
+        "Ã¢": "â",
+        "Ã±": "ñ",
+        "Ã¶": "ö",
+        "Ã¼": "ü",
+    }
+    for bad, good in replacements.items():
+        text = text.replace(bad, good)
+    if "â" not in text and "Ã" not in text:
+        return text
+    try:
+        repaired = text.encode("cp1252", errors="ignore").decode("utf-8", errors="ignore")
+    except UnicodeError:
+        repaired = text
+    bad_before = text.count("â") + text.count("Ã")
+    bad_after = repaired.count("â") + repaired.count("Ã")
+    return repaired if bad_after < bad_before else text
+
+
 def clean_text(text):
-    text = str(text).strip()
+    text = repair_mojibake(text).strip()
     text = text.replace("\n", " ")
     text = text.replace("\r", " ")
     text = re.sub(r"\s+", " ", text)
@@ -147,7 +182,35 @@ def clean_text(text):
         return ""
     return text
 
+
+def shorten_text(text, max_length=140):
+    text = clean_text(text)
+    if len(text) <= max_length:
+        return text
+
+    sentence = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0]
+    if 20 <= len(sentence) <= max_length:
+        return sentence
+
+    return text[: max_length - 3].rstrip() + "..."
+
+
+def build_title(row):
+    event_info = clean_text(row.get("event_info", ""))
+    if event_info:
+        return shorten_text(event_info)
+
+    category = clean_text(row.get("category", "")) or "CTI"
+    indicator = shorten_text(row.get("indicator", ""), max_length=90)
+    if indicator:
+        return f"{category} indicator: {indicator}"
+
+    attr_type = clean_text(row.get("type", "")) or "record"
+    return f"{category} {attr_type} record"
+
+
 # Apply cleaning to text columns
+df["indicator"] = df["indicator"].apply(clean_text)
 df["description"] = df["description"].apply(clean_text)
 df["tags"] = df["tags"].apply(clean_text)
 df["event_info"] = df["event_info"].apply(clean_text)
@@ -180,6 +243,7 @@ for _, row in df.iterrows():
         text_parts.append(f"Tags: {row['tags']}")
 
     raw_text = " | ".join(text_parts)
+    title = build_title(row)
 
     ner_input.append({
         "event_id": str(row["event_id"]),
@@ -187,6 +251,9 @@ for _, row in df.iterrows():
         "category": str(row["category"]),
         "type": str(row["type"]),
         "indicator": str(row["indicator"]),
+        "title": title,
+        "description": str(row["description"]),
+        "embedding_text": raw_text,
         "raw_text": raw_text
     })
 

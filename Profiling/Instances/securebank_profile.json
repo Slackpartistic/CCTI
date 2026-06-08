@@ -15,7 +15,24 @@
     ]
   },
   "risk_profile": {
-    "critical_assets": ["Customer Financial Records", "Transaction Processing"],
-    "threat_landscape": ["T1110 - Brute Force", "FIN7"]
+    "critical_assets": [
+      "Customer Financial Records",
+      "Transaction Processing",
+      "SWIFT Payment Operations",
+      "Online Banking Authentication"
+    ],
+    "threat_landscape": [
+      "T1110 - Brute Force",
+      "T1078 - Valid Accounts",
+      "T1003 - Credential Dumping",
+      "T1190 - Exploit Public-Facing Application",
+      "T1566 - Phishing",
+      "FIN7",
+      "Carbanak",
+      "Cobalt Group",
+      "banking trojan",
+      "credential access",
+      "financial fraud"
+    ]
   }
 }

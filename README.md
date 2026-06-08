@@ -31,7 +31,7 @@ Entity confidence scores from the NER step are propagated into the scoring — r
 
 Before running anything, you need:
 
-1. **A MISP instance** — the pipeline fetches live threat data from a MISP REST API. The project is configured to use `misp.cti-lab.me` (Adelaide University lab). To use your own instance, set `MISP_BASE_URL` in `.env`.
+1. **A MISP instance** — the pipeline fetches live threat data from a cloud-hosted MISP instance that we deployed and configured based on the official MISP guidelines. In this project, `misp.cti-lab.me` is used as the CTI data source. To use your own instance, set `MISP_BASE_URL` in `.env`.
 
 2. **MISP API key** — set `MISP_API_KEY` in your `.env` file (copy from `.env.example`).
    - Open `https://misp.cti-lab.me`.
@@ -73,8 +73,6 @@ To start the API and dashboard with existing pipeline data:
 docker compose up -d api
 ```
 
-See `DEPLOYMENT.md` for full Digital Ocean deployment instructions.
-
 ### Local (development)
 ```bash
 cp .env.example .env
@@ -99,6 +97,33 @@ pytest filtering/tests/
 pytest cti_microservice_v1/tests/
 pytest tests/
 ```
+
+### Moving to another server or local machine
+
+The project is portable as long as configuration and generated runtime data are moved deliberately:
+
+1. Clone the repository on the new machine.
+2. Copy `.env.example` to `.env` and set the required values again. Do not commit or copy old secrets through Git.
+3. If you want to keep the current demo data, copy these generated folders/files from the old server:
+   - `data/misp/`
+   - `data/cleaned/`
+   - `data/recommendations/`
+   - `ner/ner_results_v3.json`
+   - `ner/ner_results_v3_normalised.json`
+   - `cti_microservice_v1/curated_threats_stix3.json`
+   - `cti_microservice_v1/vector_store/`
+4. If encrypted files are being reused, copy the same `CCTI_ENCRYPTION_KEY` into the new `.env`. Without the original key, encrypted JSON files cannot be read.
+5. Rebuild and start the services:
+   ```bash
+   docker compose build
+   docker compose up -d api
+   ```
+6. If you do not copy generated data, run a fresh pipeline instead:
+   ```bash
+   ./deploy.sh
+   ```
+
+For cloud migration, also update DNS, firewall rules, HTTPS reverse proxy settings, and any external MISP/Groq keys that are tied to the old host.
 
 ---
 

@@ -17,7 +17,24 @@
     ]
   },
   "risk_profile": {
-    "critical_assets": ["Patient Health Records", "Medical Imaging Systems", "ICU Monitoring Network"],
-    "threat_landscape": ["T1486 - Data Encrypted for Impact", "T1566 - Phishing", "Black Vine", "ransomware", "phishing"]
+    "critical_assets": [
+      "Patient Health Records",
+      "Medical Imaging Systems",
+      "ICU Monitoring Network",
+      "Electronic Health Records",
+      "Clinical Workstations"
+    ],
+    "threat_landscape": [
+      "T1486 - Data Encrypted for Impact",
+      "T1566 - Phishing",
+      "T1078 - Valid Accounts",
+      "T1190 - Exploit Public-Facing Application",
+      "T1003 - Credential Dumping",
+      "Black Vine",
+      "Orangeworm",
+      "ransomware",
+      "medical data theft",
+      "healthcare phishing"
+    ]
   }
 }
