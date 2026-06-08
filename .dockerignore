@@ -17,6 +17,7 @@ vector_store/
 cti_microservice_v1/vector_store/
 data/cleaned/
 data/misp/misp_raw_events.json
+backups/
 Docs/
 *.docx
 *.pdf
