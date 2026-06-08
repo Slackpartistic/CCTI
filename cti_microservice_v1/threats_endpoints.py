@@ -801,10 +801,20 @@ async def pipeline_running():
 async def pipeline_status():
     rec_dir = _REPO_ROOT / "data" / "recommendations"
     vs_dir  = _REPO_ROOT / "cti_microservice_v1" / "vector_store"
+    misp_dir = _REPO_ROOT / "data" / "misp"
+    cleaned_dir = _REPO_ROOT / "data" / "cleaned"
+
+    filter_done = (
+        cleaned_dir.exists()
+        and (
+            any(cleaned_dir.glob("misp_filtered_*.json"))
+            or any(cleaned_dir.glob("misp_filter_stats_*.json"))
+        )
+    )
 
     steps = [
-        {"id": "fetch",     "label": "Fetch",     "done": (_REPO_ROOT / "data" / "misp" / "misp_raw_events.json").exists()},
-        {"id": "filter",    "label": "Filter",    "done": any((_REPO_ROOT / "data" / "cleaned").glob("misp_filtered_*.json"))},
+        {"id": "fetch",     "label": "Fetch",     "done": any(misp_dir.glob("misp_raw_events*.json")) if misp_dir.exists() else False},
+        {"id": "filter",    "label": "Filter",    "done": filter_done},
         {"id": "format",    "label": "Format",    "done": (_REPO_ROOT / "ner" / "cti_ner_input.json").exists()},
         {"id": "ner",       "label": "NER",       "done": (_REPO_ROOT / "ner" / "ner_results_v3.json").exists()},
         {"id": "normalise", "label": "Normalise", "done": (_REPO_ROOT / "ner" / "ner_results_v3_normalised.json").exists()},

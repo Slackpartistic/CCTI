@@ -68,7 +68,7 @@ def step_fetch() -> bool:
         r = requests.post(
             f"{MISP_BASE}/events/restSearch", headers=HEADERS,
             json={"limit": EVENT_LIMIT, "returnFormat": "json", "includeContext": True},
-            verify=MISP_SSL_VERIFY, timeout=30,
+            verify=MISP_SSL_VERIFY, timeout=180,
         )
         r.raise_for_status()
         events = r.json().get("response", [])

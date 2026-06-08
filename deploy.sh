@@ -12,6 +12,7 @@ HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:${API_PORT}/api/v1/health}"
 SKIP_PULL="${SKIP_PULL:-0}"
 SKIP_PIPELINE="${SKIP_PIPELINE:-0}"
 SKIP_BUILD="${SKIP_BUILD:-0}"
+PIPELINE_ARGS="${PIPELINE_ARGS:-}"
 ALLOW_DIRTY="${DEPLOY_ALLOW_DIRTY:-0}"
 BACKUP_BEFORE_DEPLOY="${BACKUP_BEFORE_DEPLOY:-1}"
 BACKUP_DIR="${BACKUP_DIR:-backups}"
@@ -42,6 +43,7 @@ Environment overrides:
   SKIP_PULL=1             Do not run git pull
   SKIP_BUILD=1            Do not rebuild Docker image
   SKIP_PIPELINE=1         Do not run the pipeline job
+  PIPELINE_ARGS="..."     Optional arguments passed to pipeline.py, e.g. "--use-secbert"
   API_PORT=8000           Port used for local health check
   HEALTH_URL=http://...   Override health check URL
   DEPLOY_ALLOW_DIRTY=1    Allow deployment with local uncommitted changes
@@ -162,8 +164,8 @@ else
 fi
 
 if [[ "$SKIP_PIPELINE" != "1" ]]; then
-  log "Running CTI pipeline"
-  $COMPOSE --profile jobs run --rm pipeline
+  log "Running CTI pipeline: python pipeline.py ${PIPELINE_ARGS}"
+  $COMPOSE --profile jobs run --rm pipeline python pipeline.py $PIPELINE_ARGS
 else
   log "Skipping pipeline run"
 fi

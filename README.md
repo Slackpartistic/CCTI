@@ -8,8 +8,8 @@ Organisations drown in threat intelligence that mostly doesn't apply to them. CC
 
 The system runs as a nine-step pipeline:
 
-1. **Fetch** — Pull up to 200 live events from the MISP REST API (7 feeds including Feodo, URLHaus, PhishTank, MalwareBazaar, OpenPhish)
-2. **Filter** — Strip duplicates, raw indicators, and low-signal noise. 881,507 raw attributes → 669,274 clean ones
+1. **Fetch** — Pull live events from the MISP REST API
+2. **Filter** — Strip duplicates, raw indicators, and low-signal noise from the available CTI datasets
 3. **Format** — Convert filtered attributes into NER-ready text records
 4. **NER** — Extract named entities using a hybrid spaCy + SecBERT pipeline. Entities: threat actors, malware, attack techniques, technologies, industries, CVEs, IOCs
 5. **Normalise** — Map free-text MITRE technique names to official T-codes
@@ -31,17 +31,24 @@ Entity confidence scores from the NER step are propagated into the scoring — r
 
 Before running anything, you need:
 
-1. **A MISP instance** — the pipeline fetches live threat data from a MISP REST API. The project is configured to use `misp.cti-lab.me` (University of Adelaide lab). To use your own instance, set `MISP_BASE_URL` in `.env`.
+1. **A MISP instance** — the pipeline fetches live threat data from a MISP REST API. The project is configured to use `misp.cti-lab.me` (Adelaide University lab). To use your own instance, set `MISP_BASE_URL` in `.env`.
 
 2. **MISP API key** — set `MISP_API_KEY` in your `.env` file (copy from `.env.example`).
+   - Open `https://misp.cti-lab.me`.
+   - Log in with the admin credentials provided by the course or lab supervisor.
+   - Go to **Admin → Auth keys → Add authentication key**.
+   - Copy the generated key into `.env`:
+     ```
+     MISP_API_KEY=replace-with-your-misp-api-key
+     ```
 
 3. **SecBERT model weights** — `model.safetensors` (331MB) is excluded from the repository due to size. To use `--use-secbert`, either retrain the model or obtain the weights file and place it in `Machine learning/secbert_cti_model_final/`. The pipeline runs fine without it using spaCy only.
 
-4. **Groq API key** *(optional — enables the SOC AI Chat feature)* — The dashboard's AI chat panel is powered by Groq's LLM inference API. Without a key the dashboard still works fully; only the chat tab is disabled.
-   - Sign up for free at [console.groq.com](https://console.groq.com) — no credit card required.
+4. **Groq API key** *(optional — enables SOC AI Chat)* — The dashboard includes a RAG-powered SOC AI Chat panel backed by Groq. Without a key the dashboard still works; only the chat panel is disabled.
+   - Create an API key at [console.groq.com](https://console.groq.com).
    - Create an API key and add it to your `.env`:
      ```
-     GROQ_API_KEY=gsk_your_key_here
+     GROQ_API_KEY=replace-with-your-groq-api-key
      ```
    - Groq was chosen over self-hosted models (e.g. Ollama) so that `docker compose up` requires no large model downloads, keeping the deployment lightweight and accessible for any client machine.
 
@@ -56,7 +63,12 @@ cp .env.example .env    # fill in MISP_API_KEY
 # → http://localhost:8000
 ```
 
-To start the dashboard only (using existing pipeline data):
+To enable the optional SecBERT extraction layer during deployment:
+```bash
+PIPELINE_ARGS="--use-secbert" ./deploy.sh
+```
+
+To start the API and dashboard with existing pipeline data:
 ```bash
 docker compose up -d api
 ```
@@ -75,8 +87,8 @@ python pipeline.py --skip-recommend   # steps 1-5 only
 python pipeline.py --use-secbert      # enable SecBERT NER layer
 
 cd cti_microservice_v1
-python dashboard_only.py              # dashboard only (fast startup)
-python api.py                         # full mode with RAG Q&A
+python dashboard_only.py              # dashboard and REST endpoints, fast startup
+python api.py                         # dashboard, REST endpoints, and RAG Q&A
 # → http://localhost:8000
 ```
 
@@ -156,18 +168,14 @@ CCTI/
 
 ## Evaluation results
 
-Evaluated against 12 organisation profiles across Finance, Healthcare, Energy, and Food sectors using 745 CTI events.
+Evaluation output is generated during Step 8 and written to:
 
-| Metric | Result |
-|--------|--------|
-| Organisations | 12 (Finance, Healthcare, Energy, Other) |
-| CTI events scored | 745 |
-| MITRE matching | All 12 orgs PASS, 100% top-N matched |
-| Max MITRE lift | +108 points (ORG-EN-001) |
-| Cross-org differentiation | Energy vs Healthcare overlap: 0% |
-| IoCs processed | 669,274 |
-| NER-enriched records | 5,085 |
-| ChromaDB chunks ingested | 1,254 (STIX + recommendations) |
+```text
+data/recommendations/evaluation_report_<timestamp>.json
+data/recommendations/evaluation_report_<timestamp>.txt
+```
+
+The exact counts vary with the latest MISP fetch, filtering output, NER results, and available recommendation files. Use the newest timestamped report for the current run.
 
 ---
 
@@ -223,4 +231,4 @@ SecBERT (`jackaduma/SecBERT`) was fine-tuned on a combined dataset of 4,856 sent
 | Jiarui Li | Organisation profiling, frontend |
 | Freshin Francis | Recommendation engine, similarity matching, frontend development |
 
-Supervisor: Prof. Mamello Thinyane, University of Adelaide
+Supervisor: Prof. Mamello Thinyane, Adelaide University

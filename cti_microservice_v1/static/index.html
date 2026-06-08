@@ -261,7 +261,7 @@ input[type=text]{width:220px}
   <header class="topbar">
     <div class="topbar-logo">
       <div class="logo-chip">CCTI</div>
-      <div class="logo-name">Curated Threat Intelligence <span>University of Adelaide</span></div>
+      <div class="logo-name">Curated Threat Intelligence <span>Adelaide University</span></div>
     </div>
     <div class="topbar-divider"></div>
     <div class="topbar-meta">supervisor: mamello.thinyane@adelaide.edu.au</div>
@@ -1178,11 +1178,48 @@ async function loadOrgDropdown(){
   try{
     const profiles = await getJSON(`${API()}/profiles`);
     const select = el("filter-org");
-    let html = '<option value="">⬡ Global View — Raw Intelligence Feed</option><option value="analytics">⬡ Global Analytics Dashboard</option>';
-    profiles.forEach(p=>{ 
-      DYNAMIC_PROFILES[p.org_id] = { name: p.org_name || p.org_id, industry: p.industry_sector || 'Unknown Industry', risk: p.risk_profile || 'Unknown', riskColor: p.risk_profile === 'Critical' ? 'color:var(--red)' : 'color:var(--amber)', assets: p.tech_stack || [], mitre: p.mitre_landscape || [] };
-      html+=`<option value="${p.org_id}">${p.org_id} — ${p.industry_sector}</option>`; 
+    const grouped = {};
+    let html = [
+      '<option value="">⬡ Global View — Raw Intelligence Feed</option>',
+      '<option value="analytics">⬡ Global Analytics Dashboard</option>',
+      '<option value="chat">⬡ SOC AI Chat</option>'
+    ].join("");
+
+    profiles.forEach(p=>{
+      const industry = p.industry_sector || "Other";
+      DYNAMIC_PROFILES[p.org_id] = {
+        name: p.org_name || p.org_id,
+        industry,
+        risk: p.risk_profile || "Unknown",
+        riskColor: p.risk_profile === "Critical" ? "color:var(--red)" : "color:var(--amber)",
+        assets: p.tech_stack || [],
+        mitre: p.mitre_landscape || []
+      };
+      if (!grouped[industry]) grouped[industry] = [];
+      grouped[industry].push(p);
     });
+
+    const industryOrder = [
+      "Energy",
+      "Finance",
+      "Healthcare",
+      "Other",
+      ...Object.keys(grouped).filter(industry => !["Energy", "Finance", "Healthcare", "Other"].includes(industry)).sort()
+    ];
+    industryOrder
+      .filter(industry => grouped[industry])
+      .forEach(industry => {
+        html += `<optgroup label="${esc(industry)}">`;
+        grouped[industry]
+          .sort((a, b) => (a.org_name || a.org_id).localeCompare(b.org_name || b.org_id))
+          .forEach(p => {
+            const name = p.org_name || p.org_id;
+            const risk = p.risk_profile || "Unknown Risk";
+            html += `<option value="${esc(p.org_id)}">${esc(name)} — ${esc(risk)} (${esc(p.org_id)})</option>`;
+          });
+        html += "</optgroup>";
+      });
+
     select.innerHTML = html;
   }catch(e){ console.error("Failed to load profiles:", e); }
 }
