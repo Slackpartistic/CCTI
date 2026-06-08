@@ -1,179 +1,80 @@
 import logging
-import torch
-import os
-from typing import Dict, Any, List
+from typing import Dict, Any
 
-# LangChain components
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.llms import Ollama
-from langchain.chains import RetrievalQA
-from langchain.prompts import PromptTemplate
+from langchain_groq import ChatGroq
+from langchain_core.messages import HumanMessage, SystemMessage
 
-# Import centralized configuration
 from config import Config
 
-# --- Logging Setup ---
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger("RAG_Engine")
+
+_SYSTEM_PROMPT = """You are a Level 3 SOC Analyst AI assistant with access to curated threat intelligence.
+
+The context contains two types of data:
+1. GLOBAL THREATS: STIX 2.1 indicators and CVEs.
+2. ORGANIZATION SPECIFIC ADVICE: AI-curated threat recommendations ranked by relevance score.
+
+RULES:
+- Answer directly using the provided context. Do NOT ask for information the user already gave.
+- If the user named a specific org ID, summarize ALL the ranked threats for that org from the context.
+- Present threats in order of Threat Rank / Relevance Score — highest relevance first.
+- For each threat include: what it is, why it matters to the org, and a concrete action to take.
+- If the context contains no data for the named org, say so clearly and suggest running the pipeline.
+- Do not hallucinate. Only use what is in the context."""
 
 
 class ThreatIntelRAG:
-    """
-    Advanced RAG orchestrator for CCTI.
-    Bypasses simsimd conflicts and optimizes inference speed for local hardware.
-    """
-
     def __init__(self):
-        logger.info("Initializing Stable Threat Intelligence RAG Engine...")
-        
-        # 1. Determine Hardware Acceleration
-        self.device = self._get_device()
-        logger.info(f"Using compute device: {self.device}")
+        if not Config.GROQ_API_KEY:
+            raise RuntimeError("GROQ_API_KEY is not set — RAG chat unavailable.")
 
-        # 2. Initialize Vector Database & Retriever
+        logger.info("Initializing RAG Engine...")
         self.retriever = self._initialize_retriever()
-
-        # 3. Initialize Generative LLM
-        self.llm = self._initialize_llm()
-
-        # 4. Construct the SOC Analyst Prompt Template
-        self.prompt = self._build_prompt_template()
-
-        # 5. Build the LangChain Orchestrator
-        logger.info("Constructing LangChain RetrievalQA Pipeline...")
-        self.qa_chain = RetrievalQA.from_chain_type(
-            llm=self.llm,
-            chain_type="stuff", 
-            retriever=self.retriever,
-            return_source_documents=True,
-            chain_type_kwargs={"prompt": self.prompt}
+        self.llm = ChatGroq(
+            model=Config.GROQ_MODEL,
+            api_key=Config.GROQ_API_KEY,
+            temperature=0.1,
+            max_tokens=1024,
         )
-        logger.info("[+] RAG Engine Boot Sequence Complete.")
-
-    def _get_device(self) -> str:
-        """Optimized for MacBook Air (MPS) or CPU."""
-        if torch.backends.mps.is_available():
-            return "mps"
-        elif torch.cuda.is_available():
-            return "cuda"
-        return "cpu"
+        logger.info("RAG Engine ready.")
 
     def _initialize_retriever(self):
-        """Connects to ChromaDB using standard similarity to avoid simsimd bugs."""
-        logger.info(f"Connecting to Vector Store at {Config.CHROMA_PERSIST_DIR}...")
-        try:
-            embeddings = HuggingFaceEmbeddings(
-                model_name=Config.EMBEDDING_MODEL_NAME,
-                model_kwargs={'device': self.device}
-            )
-            
-            vector_store = Chroma(
-                collection_name=Config.COLLECTION_NAME,
-                embedding_function=embeddings,
-                persist_directory=Config.CHROMA_PERSIST_DIR
-            )
-            
-            # Use 'similarity' search instead of 'mmr' to bypass DistancesTensor errors.
-            # Reduced k to 3 to decrease token pressure on the 14B model.
-            return vector_store.as_retriever(
-                search_type="similarity",
-                search_kwargs={"k": 3}
-            )
-        except Exception as e:
-            logger.error(f"Failed to initialize ChromaDB retriever: {e}")
-            raise
-
-    def _initialize_llm(self):
-        model_name = "deepseek-r1:14b"
-        logger.info(f"Loading Generative LLM: {model_name}...")
-        try:
-            return Ollama(
-                model=model_name,
-                temperature=0.1,
-                timeout=300  
-            )
-        except Exception as e:
-            logger.error(f"Failed to connect to Ollama: {e}")
-            raise
-
-    def _build_prompt_template(self) -> PromptTemplate:
-        """Advanced prompt for dual-source intelligence and clarifying questions."""
-        template = """
-        You are an elite Level 3 SOC Analyst AI assistant. 
-        Your task is to answer the user's threat intelligence query using ONLY the provided Context.
-        
-        The context contains two types of data:
-        1. GLOBAL THREATS: STIX 2.1 data containing general IoCs and CVEs.
-        2. ORGANIZATION SPECIFIC ADVICE: AI-curated recommendations for specific Org IDs (e.g., ORG-EN-001).
-
-        RULES:
-        - If the user asks about a specific organization, prioritize the "ORGANIZATION SPECIFIC ADVICE".
-        - [CRITICAL] If the query is broad (e.g., "What are the threats?") and the context contains data for multiple organizations, provide a high-level summary and then EXPLICITLY ASK the user for their Organization ID or Industry.
-        - Do not hallucinate. If the answer is not in the context, state that clearly.
-
-        --- THREAT CONTEXT ---
-        {context}
-        ---------------------------
-
-        ANALYST QUERY: {question}
-
-        SUMMARY RESPONSE:
-        """
-        return PromptTemplate(template=template, input_variables=["context", "question"])
+        logger.info("Connecting to vector store at %s...", Config.CHROMA_PERSIST_DIR)
+        embeddings = HuggingFaceEmbeddings(model_name=Config.EMBEDDING_MODEL_NAME)
+        vector_store = Chroma(
+            collection_name=Config.COLLECTION_NAME,
+            embedding_function=embeddings,
+            persist_directory=Config.CHROMA_PERSIST_DIR
+        )
+        return vector_store.as_retriever(search_type="mmr", search_kwargs={"k": Config.RETRIEVER_K, "fetch_k": Config.RETRIEVER_K * 5})
 
     def query(self, user_query: str) -> Dict[str, Any]:
-        """Executes the RAG pipeline and labels sources for the UI."""
-        logger.info(f"Executing RAG Query: '{user_query}'")
+        logger.info("RAG query: '%s'", user_query)
         try:
-            response = self.qa_chain.invoke({"query": user_query})
-            answer = response.get('result', '').strip()
-            
-            source_docs = response.get('source_documents', [])
+            docs = self.retriever.invoke(user_query)
+            context = "\n\n---\n\n".join(d.page_content for d in docs)
+
+            response = self.llm.invoke([
+                SystemMessage(content=_SYSTEM_PROMPT),
+                HumanMessage(content=f"--- THREAT CONTEXT ---\n{context}\n----------------------\n\nANALYST QUERY: {user_query}")
+            ])
+
             formatted_sources = []
-            
-            for doc in source_docs:
+            for doc in docs:
                 meta = doc.metadata
                 s_type = meta.get("source_type", "unknown")
-                
-                if s_type == "curated_recommendation":
-                    label = f"[AI ADVICE] Org: {meta.get('org_id')} | Score: {meta.get('relevance_score')}"
-                else:
-                    label = f"[GLOBAL STIX] {meta.get('threat_type', 'Indicator')}"
+                label = (
+                    f"[AI ADVICE] Org: {meta.get('org_id')} | Score: {meta.get('relevance_score')}"
+                    if s_type == "curated_recommendation"
+                    else f"[GLOBAL STIX] {meta.get('threat_type', 'Indicator')}"
+                )
+                formatted_sources.append({"label": label, "content": doc.page_content, "metadata": meta})
 
-                formatted_sources.append({
-                    "label": label,
-                    "content": doc.page_content,
-                    "metadata": meta
-                })
-                
-            return {
-                "status": "success",
-                "answer": answer,
-                "sources": formatted_sources
-            }
-            
+            return {"status": "success", "answer": response.content, "sources": formatted_sources}
+
         except Exception as e:
-            logger.error(f"Error during RAG query execution: {e}")
-            return {
-                "status": "error",
-                "answer": f"System Error: Connection to LLM timed out or failed. {e}",
-                "sources": []
-            }
-
-if __name__ == "__main__":
-    print("\n" + "="*60)
-    print(" CCTI SOC Assistant (Stable RAG Mode)")
-    print("="*60)
-    
-    try:
-        rag = ThreatIntelRAG()
-        test_q = "tell me about electranet"
-        print(f"\n[QUERY]: {test_q}\n")
-        result = rag.query(test_q)
-        print(f"[AI Assistant]:\n{result['answer']}\n")
-    except Exception as err:
-        print(f"\n[!] Initialization Failed: {err}")
+            logger.error("RAG query failed: %s", e)
+            return {"status": "error", "answer": f"Query failed: {e}", "sources": []}

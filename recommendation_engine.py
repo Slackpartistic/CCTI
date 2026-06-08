@@ -1,8 +1,5 @@
 """
 CTI Recommendation Engine
-Scores CTI events against organisation profiles using TF-IDF cosine similarity,
-CPE asset matching, and MITRE ATT&CK technique/actor overlap.
-
 Score = (cosine_sim + cpe_boost + mitre_bonus) x severity_multiplier x 100
 """
 from __future__ import annotations
@@ -27,7 +24,7 @@ logger = logging.getLogger("RecommendationEngine")
 
 _HERE = Path(__file__).resolve().parent
 
-_LLM_NER_FILE              = _HERE / "Machine learning" / "cti_ner_results_v2.json"
+_LLM_NER_FILE              = _HERE / "Machine learning" / "cti_ner_results_v2.json"  # optional LLM NER output; not present by default
 _SPACY_NER_FILE            = _HERE / "ner" / "ner_results_v3.json"
 _SPACY_NER_FILE_NORMALISED = _HERE / "ner" / "ner_results_v3_normalised.json"
 _PROFILES_DIR              = _HERE / "Profiling" / "Instances"
@@ -50,8 +47,7 @@ SEVERITY_WEIGHTS: Dict[str, float] = {
     "critical": 1.5, "high": 1.2, "medium": 1.0, "low": 0.8, "unknown": 0.5,
 }
 
-# Maps common CTI keyword phrases to their MITRE ATT&CK technique IDs.
-# Sorted longest-first at compile time to prevent shorter strings matching before more specific ones.
+# Sorted longest-first so shorter substrings don't match before more specific ones.
 _KEYWORD_TO_TECHNIQUE: Dict[str, str] = {
     "phishing": "T1566", "spearphishing": "T1566.001", "spear phishing": "T1566.001",
     "watering hole": "T1189", "drive-by": "T1189", "drive by": "T1189",
@@ -90,7 +86,6 @@ _MITRE_TCODE_RE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b", re.IGNORECASE)
 
 @lru_cache(maxsize=1)
 def _profile_match_frequencies() -> Tuple[Counter[str], Counter[str]]:
-    """Count how often each technique/actor appears across all org profiles (for specificity weighting)."""
     technique_counts: Counter[str] = Counter()
     actor_counts: Counter[str] = Counter()
     if not _PROFILES_DIR.is_dir():
@@ -112,15 +107,11 @@ def _profile_match_frequencies() -> Tuple[Counter[str], Counter[str]]:
 
 
 def _specificity_weight(counter: Counter[str], key: str) -> float:
-    """Return 1.0 for rare matches; reduce weight for entries common across many profiles."""
     freq = counter.get(key, 0)
     return 1.0 if freq <= 1 else max(_SPECIFICITY_FLOOR, 1.0 / math.sqrt(freq))
 
 
-# --- Profile loading ---
-
 def load_org_profile(org_id: str) -> Dict[str, Any]:
-    """Load and validate an org profile from Profiling/Instances/ by org_id."""
     if not _PROFILES_DIR.is_dir():
         raise FileNotFoundError(f"Profiles directory not found: {_PROFILES_DIR}")
     from crypto_utils import decrypt_json
@@ -141,7 +132,6 @@ def load_org_profile(org_id: str) -> Dict[str, Any]:
 
 
 def list_available_profiles() -> List[Dict[str, str]]:
-    """Return summary list of all org profiles."""
     if not _PROFILES_DIR.is_dir():
         return []
     from crypto_utils import decrypt_json
@@ -165,18 +155,15 @@ def _validate_profile(profile: Dict[str, Any]) -> None:
             raise ValueError(f"Organisation profile missing required field: '{key}'")
 
 
-# --- NER result loader ---
-
 def load_cti_events(
     llm_ner_path:   Path = _LLM_NER_FILE,
     spacy_ner_path: Path = _SPACY_NER_FILE,
 ) -> List[Dict[str, Any]]:
-    """Load and merge NER results from both pipelines. LLM results take priority on conflict."""
     events_by_id: Dict[str, Dict[str, Any]] = {}
 
     effective_spacy = _SPACY_NER_FILE_NORMALISED if _SPACY_NER_FILE_NORMALISED.exists() else spacy_ner_path
     if effective_spacy != spacy_ner_path:
-        logger.info("Using normalised spaCy NER file (run normalise_techniques.py to update)")
+        logger.info("Using normalised spaCy NER file")
 
     for path, label in [(effective_spacy, "spaCy"), (llm_ner_path, "LLM")]:
         if path.exists():
@@ -202,10 +189,8 @@ def load_cti_events(
     return merged
 
 
-# --- TF-IDF document builders ---
-
 def _profile_to_document(profile: Dict[str, Any]) -> str:
-    """Convert an org profile to a TF-IDF document. Industry repeated 3x for higher weight."""
+    """Industry repeated 3x for higher TF-IDF weight."""
     ctx      = profile.get("organizational_context", {})
     stack    = profile.get("technology_stack", {})
     risk     = profile.get("risk_profile", {})
@@ -217,7 +202,6 @@ def _profile_to_document(profile: Dict[str, Any]) -> str:
 
 
 def _cti_event_to_document(entities: Dict[str, Any]) -> str:
-    """Convert a CTI event's NER entities to a TF-IDF document."""
     parts = (
         entities.get("technologies",      []),
         entities.get("industries",        []),
@@ -227,10 +211,7 @@ def _cti_event_to_document(entities: Dict[str, Any]) -> str:
     return " ".join(w for group in parts for w in group).lower()
 
 
-# --- Scoring helpers ---
-
 def _get_entity_confidence(entities: Dict[str, Any], bucket: str, text: str) -> float:
-    """Return the NER confidence score for an entity, defaulting to 0.7."""
     text_lower = text.lower()
     for detail in entities.get("entity_details", []):
         if detail.get("bucket") == bucket and detail.get("text", "").lower() == text_lower:
@@ -240,7 +221,6 @@ def _get_entity_confidence(entities: Dict[str, Any], bucket: str, text: str) -> 
 
 def _compute_cpe_boost(profile: Dict[str, Any], entities: Dict[str, Any],
                        boost_per_match: float = _CPE_BOOST) -> float:
-    """Additive bonus when CTI technologies match org assets. Capped at 3 hits."""
     assets = profile.get("technology_stack", {}).get("assets", [])
     cti_techs_map = {t.lower(): t for t in entities.get("technologies", [])}
     if not assets or not cti_techs_map:
@@ -269,7 +249,6 @@ def _compute_cpe_boost(profile: Dict[str, Any], entities: Dict[str, Any],
 
 
 def extract_techniques(text_or_list: str | List[str]) -> Set[str]:
-    """Extract normalised MITRE T-codes from free text or a list of strings."""
     combined = " | ".join(str(x) for x in text_or_list) if isinstance(text_or_list, list) else str(text_or_list)
     techniques: Set[str] = set()
     for match in _MITRE_TCODE_RE.finditer(combined):
@@ -283,7 +262,6 @@ def extract_techniques(text_or_list: str | List[str]) -> Set[str]:
 def compute_mitre_score(profile: Dict[str, Any], entities: Dict[str, Any],
                         boost_per_match: float = _MITRE_BOOST,
                         max_bonus: float = _MITRE_CAP) -> float:
-    """MITRE ATT&CK bonus: +0.20 per matched technique, +0.30 per matched actor. Capped."""
     tracked = profile.get("risk_profile", {}).get("threat_landscape", [])
     if not tracked:
         return 0.0
@@ -311,7 +289,6 @@ def compute_mitre_score(profile: Dict[str, Any], entities: Dict[str, Any],
 
 
 def explain_mitre_matches(profile: Dict[str, Any], entities: Dict[str, Any]) -> List[Dict[str, str]]:
-    """Return which techniques and actors matched between the org profile and a CTI event."""
     tracked = profile.get("risk_profile", {}).get("threat_landscape", [])
     if not tracked:
         return []
@@ -331,11 +308,8 @@ def explain_mitre_matches(profile: Dict[str, Any], entities: Dict[str, Any]) -> 
     return matches
 
 
-# --- Core algorithm ---
-
 def compute_recommendations(profile: Dict[str, Any], cti_events: List[Dict[str, Any]],
                              min_score: float = _MIN_SCORE, top_n: int = _TOP_N) -> List[Dict[str, Any]]:
-    """Rank all CTI events by relevance to the org profile and return the top N."""
     org_id = profile.get("metadata", {}).get("org_id", "unknown")
     logger.info("Scoring %d events for org_id='%s'", len(cti_events), org_id)
 
@@ -386,8 +360,6 @@ def compute_recommendations(profile: Dict[str, Any], cti_events: List[Dict[str, 
     return result
 
 
-# --- LLM enrichment (optional) ---
-
 _EXPLANATION_PROMPT = """\
 You are a concise cybersecurity analyst.
 Given the following threat intelligence match for an organisation, write ONE short paragraph \
@@ -415,7 +387,6 @@ Write only the paragraph. No bullet points. No headers.\
 
 def generate_llm_explanations(profile: Dict[str, Any], recommendations: List[Dict[str, Any]],
                                top_n_explain: int = 5) -> List[Dict[str, Any]]:
-    """Enrich top N recommendations with a plain-English LLM explanation. Skips gracefully if Ollama unavailable."""
     try:
         import ollama as _ollama
     except ImportError:
@@ -451,11 +422,8 @@ def generate_llm_explanations(profile: Dict[str, Any], recommendations: List[Dic
     return recommendations
 
 
-# --- Output ---
-
 def save_recommendations(profile: Dict[str, Any], recommendations: List[Dict[str, Any]],
                          output_dir: Path = _OUTPUT_DIR) -> Path:
-    """Save ranked recommendations to a timestamped JSON file."""
     output_dir.mkdir(parents=True, exist_ok=True)
     org_id   = profile.get("metadata", {}).get("org_id", "unknown")
     industry = profile.get("organizational_context", {}).get("industry_sector", "unknown")
@@ -475,7 +443,6 @@ def save_recommendations(profile: Dict[str, Any], recommendations: List[Dict[str
 def run_recommendation_engine(org_id: str, use_llm: bool = True, top_n: int = _TOP_N,
                                top_n_explain: int = 5, min_score: float = _MIN_SCORE,
                                save_output: bool = True) -> Dict[str, Any]:
-    """Run the full recommendation pipeline for one org: load → score → explain → save."""
     profile    = load_org_profile(org_id)
     cti_events = load_cti_events()
     recs       = compute_recommendations(profile, cti_events, min_score=min_score, top_n=top_n)
@@ -493,7 +460,7 @@ def run_recommendation_engine(org_id: str, use_llm: bool = True, top_n: int = _T
 
 
 def _safe_str(text: str, max_len: int = 0) -> str:
-    """Strip non-ASCII characters for Windows cp1252 console output."""
+    """Strip non-ASCII for Windows cp1252 console output."""
     out = text.encode("ascii", errors="replace").decode("ascii")
     return out[:max_len] if max_len else out
 
@@ -511,8 +478,6 @@ def _print_summary(profile: Dict[str, Any], recommendations: List[Dict[str, Any]
         mitre = " [MITRE]" if rec.get("mitre_bonus", 0) > 0 else ""
         print(f"  #{rec['rank']:02d} {level} {score:.1f}  {rec['severity'].upper()}{mitre}  {_safe_str(rec['title'], 60)}")
 
-
-# --- CLI ---
 
 if __name__ == "__main__":
     import argparse

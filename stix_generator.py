@@ -3,24 +3,20 @@ import uuid
 from datetime import datetime, timezone
 import logging
 
-# --- Setup Logging ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger("STIX_Generator")
 
+
 def generate_stix_bundle(input_path, output_path):
-    """
-    Transforms normalised NER results into a standard STIX 2.1 Bundle.
-    """
-    logger.info(f"Reading normalised intelligence from {input_path}...")
-    
+    """Transform normalised NER results into a STIX 2.1 Bundle."""
+    logger.info("Reading intelligence from %s...", input_path)
     try:
         with open(input_path, 'r') as f:
             events = json.load(f)
     except Exception as e:
-        logger.error(f"Failed to load input: {e}")
+        logger.error("Failed to load input: %s", e)
         return
 
-    # 1. Create the Identity Object (The 'Author' of this intel)
     identity_id = f"identity--{uuid.uuid4()}"
     identity = {
         "type": "identity",
@@ -34,19 +30,29 @@ def generate_stix_bundle(input_path, output_path):
     }
 
     stix_objects = [identity]
-    
-    # 2. Transform each event into STIX Objects
+
     for event in events:
         timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         entities = event.get("entities", {})
-        
-        # Determine patterns for Indicators (IPs/URLs/Hashes)
-        # Note: If pattern extraction isn't in your JSON yet, we use a placeholder 
-        # or map it from raw_text if available.
         raw_text = event.get("raw_text", "")
-        
-        # Create Indicator Object
-        indicator = {
+        iocs = entities.get("iocs", {})
+
+        ips    = iocs.get("ips", [])
+        hashes = iocs.get("hashes", {})
+        urls   = iocs.get("urls", [])
+
+        if ips:
+            pattern = f"[network-traffic:dst_ref.type = 'ipv4-addr' AND network-traffic:dst_ref.value = '{ips[0]}']"
+        elif hashes.get("sha256"):
+            pattern = f"[file:hashes.'SHA-256' = '{hashes['sha256'][0]}']"
+        elif hashes.get("md5"):
+            pattern = f"[file:hashes.'MD5' = '{hashes['md5'][0]}']"
+        elif urls:
+            pattern = f"[url:value = '{urls[0].replace(chr(39), chr(92) + chr(39))}']"
+        else:
+            pattern = "[network-traffic:dst_ref.type = 'ipv4-addr']"
+
+        stix_objects.append({
             "type": "indicator",
             "spec_version": "2.1",
             "id": f"indicator--{uuid.uuid4()}",
@@ -54,20 +60,17 @@ def generate_stix_bundle(input_path, output_path):
             "created": timestamp,
             "modified": timestamp,
             "name": event.get("title", "Threat Intelligence Entry"),
-            "description": entities.get("summary", "No AI summary provided."),
+            "description": entities.get("summary", "No summary available."),
             "indicator_types": ["malicious-activity"],
-            "pattern": f"[file:hashes.'MD5' = 'PLACEHOLDER']" if "hash" not in raw_text else "extracted_pattern", # Placeholder
+            "pattern": pattern,
             "pattern_type": "stix",
             "pattern_version": "2.1",
             "valid_from": timestamp,
             "labels": entities.get("technologies", []) + entities.get("industries", []) + entities.get("attack_techniques", [])
-        }
-        
-        stix_objects.append(indicator)
+        })
 
-        # Create Vulnerability Objects if CVEs are mentioned
         if "CVE-" in raw_text:
-            vuln = {
+            stix_objects.append({
                 "type": "vulnerability",
                 "spec_version": "2.1",
                 "id": f"vulnerability--{uuid.uuid4()}",
@@ -76,25 +79,22 @@ def generate_stix_bundle(input_path, output_path):
                 "modified": timestamp,
                 "name": "Extracted CVE Reference",
                 "description": f"Vulnerability detected in event: {event.get('event_id')}"
-            }
-            stix_objects.append(vuln)
+            })
 
-    # 3. Create the Final Bundle
     bundle = {
         "type": "bundle",
         "id": f"bundle--{uuid.uuid4()}",
         "objects": stix_objects
     }
 
-    # 4. Save to Disk
     with open(output_path, 'w') as f:
         json.dump(bundle, f, indent=4)
-    
-    logger.info(f"Successfully generated STIX bundle with {len(stix_objects)} objects -> {output_path}")
+
+    logger.info("STIX bundle with %d objects -> %s", len(stix_objects), output_path)
+
 
 if __name__ == "__main__":
-    # Point to your NEWEST normalised file from Step 4 of the pipeline
-    INPUT_FILE = "ner/ner_results_v3_normalised.json" 
-    OUTPUT_FILE = "cti_microservice_v1/curated_threats_stix3.json"
-    
-    generate_stix_bundle(INPUT_FILE, OUTPUT_FILE)
+    generate_stix_bundle(
+        "ner/ner_results_v3_normalised.json",
+        "cti_microservice_v1/curated_threats_stix3.json"
+    )

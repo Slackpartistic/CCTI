@@ -9,9 +9,21 @@
 # Large cleaned data outputs (regenerate with filtering/cti_filter.py)
 data/cleaned/*.json
 data/misp/misp_raw_events.json
+
+# Recommendations (regenerate by running pipeline.py)
 data/recommendations/recommendations_*.json
 data/recommendations/evaluation_report_*.json
 data/recommendations/evaluation_report_*.txt
+
+# Legacy MISP export — may contain sensitive threat data
+data/misp/misp_categorized.xlsx
+
+# NER pipeline outputs (regenerate with ner/ner_cti.py)
+ner/ner_results_v3.json
+ner/ner_results_v3_normalised.json
+ner/cti_ner_input.json
+ner/cti_ner_input_stats.json
+ner/clean_cti_dataset.csv
 
 # Python cache
 __pycache__/

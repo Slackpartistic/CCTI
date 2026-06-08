@@ -16,6 +16,7 @@ import argparse
 import copy
 import json
 import logging
+import os
 import re
 import time
 from pathlib import Path
@@ -27,7 +28,7 @@ logger = logging.getLogger("TechniqueNormaliser")
 _HERE         = Path(__file__).resolve().parent
 _INPUT_FILE   = _HERE / "ner" / "ner_results_v3.json"
 _OUTPUT_FILE  = _HERE / "ner" / "ner_results_v3_normalised.json"
-_OLLAMA_MODEL = "deepseek-r1:14b"
+_OLLAMA_MODEL = os.getenv("CTI_OLLAMA_MODEL", "deepseek-r1:14b")
 _TCODE_RE     = re.compile(r"\bT\d{4}(?:\.\d{3})?\b", re.IGNORECASE)
 
 # Use keyword map from recommendation_engine if available; otherwise use a smaller inline copy
@@ -49,7 +50,6 @@ except ImportError:
 
 
 def _static_normalise(technique: str) -> Optional[str]:
-    """Return a T-code for a technique label using the static map, or None if not found."""
     if _TCODE_RE.match(technique.strip()):
         return technique.strip().upper()
     t = technique.strip().lower()
@@ -57,7 +57,6 @@ def _static_normalise(technique: str) -> Optional[str]:
 
 
 def _static_normalise_list(techniques: List[str]) -> List[str]:
-    """Apply static normalisation to a list, preserving unmapped labels."""
     return [(_static_normalise(t) or t) for t in techniques]
 
 
@@ -79,7 +78,6 @@ Output JSON array only:"""
 
 
 def _llm_normalise_batch(techniques: List[str], ollama_client: Any) -> List[str]:
-    """Send a batch of technique labels to the LLM. Falls back to static on failure."""
     if not techniques:
         return []
     prompt = _LLM_PROMPT.format(techniques=json.dumps(techniques, ensure_ascii=False))
@@ -104,7 +102,6 @@ def _llm_normalise_batch(techniques: List[str], ollama_client: Any) -> List[str]
 
 
 def normalise_event(event: Dict, ollama_client: Optional[Any], stats: Dict) -> Dict:
-    """Normalise attack_techniques in one NER event: T-codes kept, keywords mapped via LLM then static."""
     event = copy.deepcopy(event)
     raw_techniques: List[str] = event.get("entities", {}).get("attack_techniques", [])
     if not raw_techniques:
@@ -152,7 +149,6 @@ def normalise_event(event: Dict, ollama_client: Optional[Any], stats: Dict) -> D
 
 
 def run_normalisation(dry_run: bool = False, batch_size: int = 50) -> None:
-    """Load NER results, normalise technique labels, and save to ner_results_v3_normalised.json."""
     if not _INPUT_FILE.exists():
         logger.error("Input not found: %s — run ner/ner_cti.py first.", _INPUT_FILE)
         return

@@ -37,6 +37,14 @@ Before running anything, you need:
 
 3. **SecBERT model weights** — `model.safetensors` (331MB) is excluded from the repository due to size. To use `--use-secbert`, either retrain the model or obtain the weights file and place it in `Machine learning/secbert_cti_model_final/`. The pipeline runs fine without it using spaCy only.
 
+4. **Groq API key** *(optional — enables the SOC AI Chat feature)* — The dashboard's AI chat panel is powered by Groq's LLM inference API. Without a key the dashboard still works fully; only the chat tab is disabled.
+   - Sign up for free at [console.groq.com](https://console.groq.com) — no credit card required.
+   - Create an API key and add it to your `.env`:
+     ```
+     GROQ_API_KEY=gsk_your_key_here
+     ```
+   - Groq was chosen over self-hosted models (e.g. Ollama) so that `docker compose up` requires no large model downloads, keeping the deployment lightweight and accessible for any client machine.
+
 ---
 
 ## Running the pipeline
@@ -197,7 +205,7 @@ SecBERT (`jackaduma/SecBERT`) was fine-tuned on a combined dataset of 4,856 sent
 | Encryption | cryptography (Fernet) |
 | Threat format | STIX 2.1 |
 | Vector DB | ChromaDB + all-MiniLM-L6-v2 |
-| RAG | LangChain + Flan-T5 / DeepSeek R1:14B |
+| RAG | LangChain + Groq (Llama 3.1) |
 | API | FastAPI + Uvicorn |
 | Frontend | Vanilla JS, Chart.js, Plotly |
 | Deployment | Docker, Digital Ocean |

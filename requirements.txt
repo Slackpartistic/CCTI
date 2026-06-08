@@ -13,10 +13,11 @@ langchain
 langchain-community
 langchain-core
 langchain-text-splitters
+langchain-groq
 chromadb
 sentence-transformers
 stix2
 pydantic
-ollama
+groq
 transformers
 torch

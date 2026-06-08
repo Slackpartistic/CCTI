@@ -1,54 +1,10 @@
 """
-CTI Noise-Reduction (Filtering) Module — DEV-XX
-================================================
+CTI noise-reduction filter. Strips irrelevant/duplicate MISP attributes,
+normalises text fields, and writes a clean JSON dataset for downstream use.
 
-User Story
-----------
-As system developers, we want to reduce noise in CTI data by filtering
-irrelevant or low-value attributes so that the data used downstream
-(NER, RAG, recommendation engine) is cleaner and more meaningful.
-
-Acceptance Criteria
--------------------
-1. Irrelevant CTI records (e.g. whois, email, contact data) are filtered out.
-2. Duplicate or low-quality entries are removed.
-3. Text fields are cleaned and normalised.
-4. Cleaned dataset is generated and saved successfully.
-
-Inputs
-------
-``discover_inputs()`` prefers raw JSON from ``data/*.json`` and
-``data/misp/*.json``. If no JSON input exists, it falls back to legacy
-categorised xlsx exports from ``data/misp/*.xlsx``.
-
-All inputs are normalised to the canonical attribute shape:
-``{id, uuid, type, category, value, to_ids, comment, timestamp, event_id,
-event_info, tags}``.
-
-Outputs
--------
-  - ``data/cleaned/misp_filtered_<DATE>.json`` — list of cleaned attributes.
-  - ``data/cleaned/misp_filter_stats_<DATE>.json`` — drop-reason counters
-    (useful for tuning rules and for the frontend "Reduce Noise" report).
-
-Downstream consumers
---------------------
-  - ``ner/cti_data_formatting.py`` builds ``ner/cti_ner_input.json``.
-  - ``cti_microservice_v1/threats_endpoints.py`` serves the dashboard feed.
-  - NER, STIX, recommendation and RAG stages depend on the cleaned output.
-
-Design Notes
-------------
-- The filter is split into small, individually testable rule functions
-  (``_drop_*``) so that each acceptance criterion is verifiable in
-  isolation by ``pytest``.
-- ``FilterConfig`` is a frozen dataclass — production runs receive an
-  immutable rule set; experimentation overrides specific fields.
-- Sources are intentionally pluggable: ``_load_misp_event_json`` and
-  ``_load_misp_xlsx`` return the same canonical shape so adding a new
-  loader (e.g. STIX bundles) is purely additive.
-- We never mutate the original input dictionaries; every transform
-  returns a new dict.
+Inputs:  data/*.json, data/misp/*.json, data/misp/*.xlsx (all loaded together)
+Outputs: data/cleaned/misp_filtered_<DATE>.json
+         data/cleaned/misp_filter_stats_<DATE>.json
 """
 
 from __future__ import annotations
@@ -69,9 +25,6 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 
-# --------------------------------------------------------------------------- #
-# Logging
-# --------------------------------------------------------------------------- #
 logging.basicConfig(
     level=os.getenv("CTI_FILTER_LOG_LEVEL", "INFO"),
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -79,13 +32,6 @@ logging.basicConfig(
 logger = logging.getLogger("CTI_Filter")
 
 
-# --------------------------------------------------------------------------- #
-# Configuration loader
-# --------------------------------------------------------------------------- #
-# All tunable rules live in ``filtering/rules.json`` so they can be edited
-# without code changes. Hardcoded fallbacks below are used only when the
-# rules file is missing/unreadable (defensive — keeps tests + dev clones
-# functional even before someone customises rules).
 RULES_PATH = Path(
     os.getenv("CTI_FILTER_RULES_PATH", str(Path(__file__).with_name("rules.json")))
 )
@@ -120,11 +66,7 @@ _FALLBACK_RULES: Dict[str, Any] = {
 
 
 def load_rules(path: Optional[Path] = None) -> Dict[str, Any]:
-    """Read ``rules.json``; return fallbacks merged in for any missing keys.
-
-    Public so callers (tests, the API microservice) can re-use the same
-    declarative rule file for severity / NER mapping.
-    """
+    """Read rules.json; merge in fallbacks for any missing keys."""
     target = path or RULES_PATH
     if target.is_file():
         try:
@@ -132,7 +74,6 @@ def load_rules(path: Optional[Path] = None) -> Dict[str, Any]:
                 user_rules = json.load(fh)
             merged = {**_FALLBACK_RULES, **{k: v for k, v in user_rules.items()
                                             if not k.startswith("_")}}
-            # Ensure nested filter_defaults still has every key.
             merged["filter_defaults"] = {
                 **_FALLBACK_RULES["filter_defaults"],
                 **(user_rules.get("filter_defaults") or {}),
@@ -148,9 +89,6 @@ def load_rules(path: Optional[Path] = None) -> Dict[str, Any]:
 
 _RULES = load_rules()
 
-
-# Module-level constants exposed for backward compatibility with anything
-# that imported them directly. Tests + tooling continue to work.
 DEFAULT_NOISE_CATEGORIES: frozenset[str] = frozenset(_RULES["noise_categories"])
 DEFAULT_NOISE_TYPE_PREFIXES: frozenset[str] = frozenset(_RULES["noise_type_prefixes"])
 IP_TYPES: frozenset[str] = frozenset(_RULES["ip_types"])
@@ -162,11 +100,6 @@ _filter_defaults = _RULES["filter_defaults"]
 
 @dataclass(frozen=True)
 class FilterConfig:
-    """Immutable configuration for one pipeline run.
-
-    Defaults are sourced from ``filtering/rules.json`` at import time.
-    Pass explicit kwargs (or use the CLI flags) to override per-run.
-    """
     noise_categories: frozenset[str] = DEFAULT_NOISE_CATEGORIES
     noise_type_prefixes: frozenset[str] = DEFAULT_NOISE_TYPE_PREFIXES
     require_to_ids: bool = _filter_defaults["require_to_ids"]
@@ -176,11 +109,7 @@ class FilterConfig:
     dedup_strategy: str = _filter_defaults["dedup_strategy"]
 
 
-# --------------------------------------------------------------------------- #
-# Regex / helpers
-# --------------------------------------------------------------------------- #
 def _compile_defang_patterns(spec: List[Dict[str, Any]]) -> List[Tuple[re.Pattern[str], str]]:
-    """Compile the defang rule list from ``rules.json`` into (regex, repl) pairs."""
     compiled: List[Tuple[re.Pattern[str], str]] = []
     for rule in spec:
         flags = re.IGNORECASE if rule.get("ignore_case") else 0
@@ -200,14 +129,12 @@ _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b-\x0c\x0e-\x1f]")
 
 
 def _refang(text: str) -> str:
-    """Convert defanged URL/domain/IP patterns back to canonical form."""
     for pat, repl in _DEFANG_PATTERNS:
         text = pat.sub(repl, text)
     return text
 
 
 def _normalise_text(text: str) -> str:
-    """Unicode-normalise, strip control chars, collapse whitespace."""
     if text is None:
         return ""
     text = unicodedata.normalize("NFKC", str(text))
@@ -216,7 +143,6 @@ def _normalise_text(text: str) -> str:
 
 
 def _is_private_ip(value: str) -> bool:
-    """True if ``value`` parses as a private/loopback/link-local IP."""
     candidate = value.split("|", 1)[0]  # strip "|port" suffix if present
     try:
         ip = ipaddress.ip_address(candidate)
@@ -235,7 +161,7 @@ def _is_valid_ip(value: str) -> bool:
 
 
 def _is_valid_hash(value: str, hash_type: str) -> bool:
-    """Length-based sanity check; not cryptographic verification."""
+    """Length-based check only — not cryptographic verification."""
     expected_lengths = {
         "md5": 32, "sha1": 40, "sha224": 56, "sha256": 64,
         "sha384": 96, "sha512": 128,
@@ -246,12 +172,7 @@ def _is_valid_hash(value: str, hash_type: str) -> bool:
     return len(value) == expected and bool(re.fullmatch(r"[A-Fa-f0-9]+", value))
 
 
-# --------------------------------------------------------------------------- #
-# Loaders — produce the canonical attribute shape regardless of source
-# --------------------------------------------------------------------------- #
 def _canonical(attr: Dict[str, Any], event: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Project a raw MISP attribute (with optional event context) into the
-    canonical shape used throughout the filter pipeline."""
     event = event or attr.get("Event") or {}
     tags = attr.get("Tag") or []
     return {
@@ -270,7 +191,6 @@ def _canonical(attr: Dict[str, Any], event: Optional[Dict[str, Any]] = None) -> 
 
 
 def _load_misp_event_json(path: Path) -> Iterable[Dict[str, Any]]:
-    """Yield canonical attributes from a MISP event JSON dump file."""
     logger.info("Loading MISP event JSON: %s", path)
     try:
         with path.open("r", encoding="utf-8") as fh:
@@ -291,8 +211,6 @@ def _load_misp_event_json(path: Path) -> Iterable[Dict[str, Any]]:
 
 
 def _load_misp_xlsx(path: Path) -> Iterable[Dict[str, Any]]:
-    """Yield canonical attributes from a categorised xlsx
-    (the format produced by ``spooky.py``)."""
     logger.info("Loading MISP xlsx: %s", path)
     try:
         from openpyxl import load_workbook
@@ -301,7 +219,6 @@ def _load_misp_xlsx(path: Path) -> Iterable[Dict[str, Any]]:
         return
 
     wb = load_workbook(path, read_only=True, data_only=True)
-    # Skip the Summary tab — it's stats only, not raw attributes.
     sheet_names = [name for name in wb.sheetnames if name != "Summary"]
     expected_headers = ["ID", "Type", "Value", "UUID", "To IDs", "Comment",
                         "Timestamp", "Event ID", "Event Info", "Tags"]
@@ -315,7 +232,7 @@ def _load_misp_xlsx(path: Path) -> Iterable[Dict[str, Any]]:
         if list(headers)[: len(expected_headers)] != expected_headers:
             logger.warning("Sheet %s headers don't match expected layout; skipping.", name)
             continue
-        category = name  # the sheet name IS the MISP category
+        category = name
         for row in rows:
             if not row or all(cell is None for cell in row):
                 continue
@@ -337,11 +254,6 @@ def _load_misp_xlsx(path: Path) -> Iterable[Dict[str, Any]]:
     wb.close()
 
 
-# --------------------------------------------------------------------------- #
-# Rule functions (each returns ``None`` if the attr passes, or a drop-reason
-# string if the attr should be removed). Keeping reasons explicit makes the
-# stats output useful for auditing and PR-review.
-# --------------------------------------------------------------------------- #
 def _empty_value(attr: Dict[str, Any], cfg: FilterConfig) -> Optional[str]:
     if not attr["value"] or len(attr["value"]) < cfg.min_value_length:
         return "empty_or_short_value"
@@ -380,8 +292,6 @@ def _bad_hash(attr: Dict[str, Any], _cfg: FilterConfig) -> Optional[str]:
 
 
 def _is_deleted(attr: Dict[str, Any], _cfg: FilterConfig) -> Optional[str]:
-    # MISP marks soft-deleted attrs; the canonical shape preserves the flag
-    # if present in the source dict (older xlsx exports won't carry it).
     return "deleted_in_misp" if attr.get("deleted") is True else None
 
 
@@ -389,12 +299,7 @@ _RULES = (_empty_value, _category_blocked, _type_is_noisy,
           _to_ids_required, _bad_ip, _bad_hash, _is_deleted)
 
 
-# --------------------------------------------------------------------------- #
-# Normalisation
-# --------------------------------------------------------------------------- #
 def _normalise_value(attr: Dict[str, Any]) -> Dict[str, Any]:
-    """Normalise the attribute's ``value`` and free-text fields in place
-    on a *copy* of ``attr``. Returns the cleaned dict."""
     out = dict(attr)
     out["value"] = _normalise_text(attr["value"])
     out["comment"] = _normalise_text(attr["comment"])
@@ -410,17 +315,11 @@ def _normalise_value(attr: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _dedup_key(attr: Dict[str, Any]) -> str:
-    """Stable hash for (type, normalised value) — collisions across types
-    are intentional collisions on identical IoC content."""
     raw = f"{attr['type'].lower()}|{attr['value']}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()
 
 
-# --------------------------------------------------------------------------- #
-# Public API
-# --------------------------------------------------------------------------- #
 class CTIFilter:
-    """Apply noise-reduction rules and produce a cleaned attribute list."""
 
     def __init__(self, cfg: Optional[FilterConfig] = None) -> None:
         self.cfg = cfg or FilterConfig()
@@ -428,26 +327,14 @@ class CTIFilter:
         self.kept: int = 0
         self.seen: int = 0
 
-    # -- rule application ---------------------------------------------------
     def _evaluate(self, attr: Dict[str, Any]) -> Optional[str]:
-        """Return drop-reason or ``None`` if the attribute is kept."""
         for rule in _RULES:
             reason = rule(attr, self.cfg)
             if reason is not None:
                 return reason
         return None
 
-    # -- main pipeline ------------------------------------------------------
     def filter_attributes(self, attrs: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Run every rule on each attribute, normalise survivors, then dedup.
-
-        Args:
-            attrs: an iterable of canonical attribute dicts.
-
-        Returns:
-            List of cleaned, deduplicated attribute dicts ordered by
-            (timestamp DESC, id ASC).
-        """
         survivors: Dict[str, Dict[str, Any]] = {}
 
         for attr in attrs:
@@ -459,8 +346,7 @@ class CTIFilter:
 
             cleaned = _normalise_value(attr)
 
-            # Re-check after normalisation — some rules depend on the
-            # cleaned value (e.g. an empty refang result).
+            # Re-check after normalisation — a refang can produce an empty value
             post_reason = _empty_value(cleaned, self.cfg)
             if post_reason is not None:
                 self.drop_counts[post_reason] += 1
@@ -472,11 +358,9 @@ class CTIFilter:
                 survivors[key] = cleaned
             else:
                 self.drop_counts["duplicate"] += 1
-                # Preserve the chosen record according to dedup_strategy.
                 if self.cfg.dedup_strategy == "latest":
                     if cleaned["timestamp"] > existing["timestamp"]:
                         survivors[key] = cleaned
-                # "first" strategy: keep ``existing`` (no-op).
 
         out = sorted(
             survivors.values(),
@@ -488,13 +372,7 @@ class CTIFilter:
                     self.seen, self.kept, self.seen - self.kept)
         return out
 
-    # -- stats --------------------------------------------------------------
     def stats(self) -> Dict[str, Any]:
-        """Return drop-reason counts plus aggregate totals.
-
-        Useful for the frontend's "Reduce Noise" dashboard tab and for
-        auditing rule effectiveness over time.
-        """
         return {
             "seen": self.seen,
             "kept": self.kept,
@@ -510,16 +388,7 @@ class CTIFilter:
         }
 
 
-# --------------------------------------------------------------------------- #
-# Pipeline runner — wires loaders -> filter -> output writer
-# --------------------------------------------------------------------------- #
 def discover_inputs(repo_root: Path) -> List[Path]:
-    """Return every readable MISP-shaped input under ``data/``.
-
-    Loads all sources: static JSON feeds, live MISP JSON, and the
-    historical xlsx export. Deduplication inside the filter prevents
-    double-counting if any records overlap.
-    """
     data_dir = repo_root / "data"
     if not data_dir.is_dir():
         return []
@@ -534,7 +403,6 @@ def discover_inputs(repo_root: Path) -> List[Path]:
 
 
 def _input_provenance(repo_root: Path, inputs: List[Path]) -> Dict[str, Any]:
-    """Describe which input path family was selected for this pipeline run."""
     data_dir = repo_root / "data"
     misp_dir = data_dir / "misp"
     legacy_xlsx = sorted(misp_dir.glob("*.xlsx")) if misp_dir.is_dir() else []
@@ -563,7 +431,6 @@ def _input_provenance(repo_root: Path, inputs: List[Path]) -> Dict[str, Any]:
 
 
 def _iter_inputs(paths: Iterable[Path]) -> Iterable[Dict[str, Any]]:
-    """Dispatch each input file to the right loader and yield canonical attrs."""
     for path in paths:
         try:
             if path.suffix.lower() == ".json":
@@ -572,7 +439,7 @@ def _iter_inputs(paths: Iterable[Path]) -> Iterable[Dict[str, Any]]:
                 yield from _load_misp_xlsx(path)
             else:
                 logger.warning("Unsupported input type: %s", path)
-        except Exception:  # noqa: BLE001 - log and continue on bad file
+        except Exception:
             logger.exception("Failed to read %s — continuing.", path)
 
 
@@ -582,17 +449,6 @@ def run_pipeline(
     cfg: Optional[FilterConfig] = None,
     today: Optional[date] = None,
 ) -> Tuple[Path, Path]:
-    """Discover inputs, filter, and write cleaned output + stats.
-
-    Args:
-        repo_root: directory containing the ``data/`` folder.
-        output_dir: where to write outputs (default: ``repo_root/data/cleaned``).
-        cfg: ``FilterConfig`` override (default: production defaults).
-        today: date stamp used in filenames (default: ``datetime.now`` UTC).
-
-    Returns:
-        Tuple of ``(cleaned_json_path, stats_json_path)``.
-    """
     inputs = discover_inputs(repo_root)
     inputs_meta = _input_provenance(repo_root, inputs)
     if not inputs:
@@ -620,9 +476,6 @@ def run_pipeline(
     return cleaned_path, stats_path
 
 
-# --------------------------------------------------------------------------- #
-# CLI
-# --------------------------------------------------------------------------- #
 def _build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="cti_filter",
@@ -671,7 +524,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     except FileNotFoundError as exc:
         logger.error("%s", exc)
         return 2
-    except Exception:  # noqa: BLE001
+    except Exception:
         logger.exception("Unhandled error during pipeline run.")
         return 1
     return 0

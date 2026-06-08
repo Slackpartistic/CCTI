@@ -19,4 +19,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "uvicorn ${APP_MODULE:-cti_microservice_v1.dashboard_only:app} --host 0.0.0.0 --port ${API_PORT:-8000}"]
+CMD ["sh", "-c", "uvicorn ${APP_MODULE:-cti_microservice_v1.api:app} --host 0.0.0.0 --port ${API_PORT:-8000}"]
