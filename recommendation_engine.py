@@ -260,15 +260,33 @@ def extract_techniques(text_or_list: str | List[str]) -> Set[str]:
     return techniques
 
 
+# Industry-sector fallback techniques — used when an org's explicit threat_landscape
+# produces zero matches against the current CTI dataset. Keeps scoring meaningful
+# regardless of which events were fetched, without hard-coding dataset-specific values.
+_INDUSTRY_FALLBACK_TECHNIQUES: Dict[str, Set[str]] = {
+    "finance":     {"T1566", "T1486", "T1078", "T1190", "T1505"},
+    "healthcare":  {"T1566", "T1486", "T1078", "T1505", "T1068"},
+    "energy":      {"T1566", "T1486", "T1190", "T1505", "T1068"},
+    "other":       {"T1566", "T1486", "T1078"},
+}
+
+
+def _industry_fallback(profile: Dict[str, Any]) -> Set[str]:
+    """Return baseline T-codes for the org's sector when explicit landscape has no matches."""
+    sector = profile.get("organizational_context", {}).get("industry_sector", "").lower()
+    for key in _INDUSTRY_FALLBACK_TECHNIQUES:
+        if key in sector:
+            return _INDUSTRY_FALLBACK_TECHNIQUES[key]
+    return _INDUSTRY_FALLBACK_TECHNIQUES["other"]
+
+
 def compute_mitre_score(profile: Dict[str, Any], entities: Dict[str, Any],
                         boost_per_match: float = _MITRE_BOOST,
                         max_bonus: float = _MITRE_CAP) -> float:
     tracked = profile.get("risk_profile", {}).get("threat_landscape", [])
-    if not tracked:
-        return 0.0
 
     technique_counts, actor_counts = _profile_match_frequencies()
-    org_t_codes = extract_techniques(tracked)
+    org_t_codes = extract_techniques(tracked) if tracked else set()
     org_actors  = {
         t.lower().strip() for t in tracked
         if not _MITRE_TCODE_RE.search(t) and t.lower().strip() not in _GENERIC_THREAT_TERMS
@@ -285,6 +303,14 @@ def compute_mitre_score(profile: Dict[str, Any], entities: Dict[str, Any],
         original = cti_actors_raw.get(actor_lower, actor_lower)
         conf = _get_entity_confidence(entities, "threat_actors", original)
         score += boost_per_match * 1.5 * conf * _specificity_weight(actor_counts, actor_lower)
+
+    # If explicit profile produced no matches, fall back to industry-sector baseline
+    # so scoring stays meaningful regardless of which events the dataset contains.
+    if score == 0.0 and cti_t_codes:
+        fallback = _industry_fallback(profile)
+        for t_code in fallback & cti_t_codes:
+            conf = _get_entity_confidence(entities, "attack_techniques", t_code)
+            score += (boost_per_match * 0.5) * conf * _specificity_weight(technique_counts, t_code)
 
     return min(score, max_bonus)
 

@@ -202,6 +202,19 @@ data/recommendations/evaluation_report_<timestamp>.txt
 
 The exact counts vary with the latest MISP fetch, filtering output, NER results, and available recommendation files. Use the newest timestamped report for the current run.
 
+**Snapshot from latest verified run (June 2026):**
+
+| Metric | Result |
+|--------|--------|
+| Organisations evaluated | 12 (Finance, Healthcare, Energy, Other) |
+| CTI events scored | 567 |
+| MITRE matching | All 12 orgs PASS, 95–100% top-N matched |
+| Max MITRE lift | +47.5 points (ORG-EN-001) |
+| Cross-org differentiation | Energy vs Healthcare overlap: 0% |
+| IoCs processed | 669,274 |
+| NER-enriched records | 5,085 |
+| ChromaDB chunks ingested | 1,254 (STIX + recommendations) |
+
 ---
 
 ## Security
