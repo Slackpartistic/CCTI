@@ -301,8 +301,6 @@ def merge_llm_entities(entities, llm_result):
             if len(text) < 2:
                 continue
             add_entity(entities, bucket, text, "llm", 0.70)
-            if bucket in {"malware", "tools"}:
-                add_entity(entities, "technologies", text, "llm", 0.65)
             if bucket == "mitre_techniques":
                 add_entity(entities, "attack_techniques", text, "llm", 0.70)
 
@@ -404,10 +402,8 @@ for item in data:
             add_entity(structured_entities, "threat_actors", text_clean, "dictionary", 0.90)
         elif label == "MALWARE":
             add_entity(structured_entities, "malware", text_clean, "dictionary", 0.90)
-            add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.85)
         elif label == "TOOL":
             add_entity(structured_entities, "tools", text_clean, "dictionary", 0.90)
-            add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.85)
         elif label == "TECHNOLOGY":
             add_entity(structured_entities, "technologies", text_clean, "dictionary", 0.90)
         elif label == "INDUSTRY":

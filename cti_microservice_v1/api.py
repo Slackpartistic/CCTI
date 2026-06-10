@@ -46,11 +46,12 @@ app.add_middleware(
 
 
 class QueryRequest(BaseModel):
-    query: str = Field(..., min_length=3, max_length=500)
+    query: str = Field(..., min_length=3, max_length=2000)
 
 class SourceDocument(BaseModel):
     content: str
-    metadata: Dict[str, Any]
+    label: str = ""
+    metadata: Dict[str, Any] = {}
 
 class QueryResponse(BaseModel):
     status: str
