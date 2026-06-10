@@ -185,7 +185,6 @@ CCTI/
 ├── docker-compose.yml            # Two services: api (24/7) + pipeline (one-shot)
 ├── deploy.sh                     # Digital Ocean deployment script
 ├── .env.example                  # Environment variable template
-├── DEPLOYMENT.md                 # Full cloud deployment guide
 └── requirements.txt              # Python dependencies
 ```
 

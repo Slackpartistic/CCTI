@@ -133,7 +133,7 @@ class StatsResponse(BaseModel):
     drop_reasons: Dict[str, int] = {}
     inputs: Dict[str, Any] = {}
     source_file: str
-    raw_ioc_count: int = 0   # total IoCs kept by the noise-reduction filter
+    raw_ioc_count: int = 0   # filtered attributes kept by the noise-reduction filter
 
 
 class EntityList(BaseModel):

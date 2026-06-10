@@ -100,7 +100,7 @@ Enable JavaScript in the browser to use the dashboard.
 
 ### 3.3 Login / Access Information
 
-The current deployment provides dashboard access through the public CCTI URL. Authentication and role-based access control are not enabled in the default dashboard-only deployment.
+The current deployment provides dashboard access through the public CCTI URL. Authentication and role-based access control are not enabled in the default full API deployment.
 
 For production use, enable user authentication and role-based access control before exposing sensitive CTI data.
 
@@ -112,7 +112,8 @@ The dashboard provides a browser-based interface for viewing processed CTI data 
 
 The dashboard displays:
 
-- Total IoC count loaded from the latest pipeline cache.
+- NER-enriched CTI records loaded from the latest pipeline cache.
+- Filtered attribute count from the noise-reduction stage.
 - Severity counts for critical, high, medium, and low records.
 - Top CTI categories.
 - Threat actor and malware entity lists extracted by the NER pipeline.
@@ -245,7 +246,7 @@ Health check example:
 curl https://ccti.cti-lab.me/api/v1/health
 ```
 
-Expected response:
+Example response when RAG is available:
 
 ```json
 {
@@ -254,6 +255,8 @@ Expected response:
   "rag_available": true
 }
 ```
+
+The default Docker deployment starts the full FastAPI service. The dashboard and REST endpoints work without a Groq API key. Natural-language RAG chat is available only when `GROQ_API_KEY` is configured and the ChromaDB vector store has been generated.
 
 ## 7. Deployment Overview
 
@@ -269,6 +272,25 @@ The deployment includes:
 - Apache web server.
 - HTTPS certificate.
 - CCTI source code in `/opt/CCTI`.
+- Host-installed MISP under `/var/www/MISP`.
+- MariaDB, Redis, and Supervisor for the MISP service.
+
+MISP and CCTI are deployed as separate services on the same cloud server. MISP is the upstream CTI platform, while CCTI connects to MISP through the REST API. CCTI does not directly access the MISP database.
+
+The production layout is:
+
+```text
+https://misp.cti-lab.me
+  -> Apache HTTPS virtual host
+  -> host-installed MISP service
+
+https://ccti.cti-lab.me
+  -> Apache HTTPS reverse proxy
+  -> http://127.0.0.1:8000
+  -> Docker container: ccti-api-1
+```
+
+In this deployment, MISP is a host-installed service managed by Apache/PHP, MariaDB, Redis, and Supervisor. CCTI is deployed separately from `/opt/CCTI` using Docker Compose. This keeps the CTI source platform and the recommendation dashboard independent while allowing CCTI to fetch live data from MISP over HTTPS.
 
 ### 7.2 Docker Deployment
 
@@ -296,6 +318,8 @@ Start the API:
 docker compose up -d api
 ```
 
+By default, this starts the full API module (`cti_microservice_v1.api:app`). To run the lightweight dashboard-only service instead, set `APP_MODULE=cti_microservice_v1.dashboard_only:app` in the environment before starting the container.
+
 Check service status:
 
 ```bash
@@ -306,6 +330,24 @@ View API logs:
 
 ```bash
 docker compose logs -f api
+```
+
+The deployment script can be used to run the standard cloud deployment workflow:
+
+```bash
+cd /opt/CCTI
+./deploy.sh
+```
+
+The script checks the environment, backs up `.env` and generated runtime data, pulls the latest code when enabled, rebuilds the Docker image, runs the pipeline job, starts the API service, and checks the health endpoint.
+
+Useful deployment options include:
+
+```bash
+SKIP_PIPELINE=1 ./deploy.sh              # restart API without rerunning the pipeline
+PIPELINE_ARGS="--use-secbert" ./deploy.sh # enable optional SecBERT extraction
+BRANCH=main ./deploy.sh                  # deploy a specific branch
+DEPLOY_ALLOW_DIRTY=1 ./deploy.sh          # deploy even when local generated files are modified
 ```
 
 ### 7.3 Reverse Proxy and HTTPS
@@ -325,6 +367,60 @@ http://127.0.0.1:8000
 ```
 
 This avoids exposing the raw Docker port directly to the internet and provides encrypted HTTPS access for users.
+
+The MISP domain is also served by Apache with a separate HTTPS virtual host:
+
+```text
+https://misp.cti-lab.me
+```
+
+CCTI retrieves data from this MISP instance using:
+
+```text
+MISP_BASE_URL=https://misp.cti-lab.me
+MISP_API_KEY=<configured in .env>
+MISP_EVENT_LIMIT=200
+```
+
+The API key should be created in MISP from the administration authentication key page and then stored only in the server `.env` file. Do not commit real MISP keys, Groq keys, encryption keys, passwords, or private certificates to the repository.
+
+### 7.4 Automated Cloud Updates
+
+The cloud server can update CTI data automatically using cron. The current deployment pattern is:
+
+```cron
+0 */6 * * * cd /opt/CCTI && docker compose --profile jobs run --rm pipeline >> /var/log/ccti-pipeline.log 2>&1 && docker compose restart api
+```
+
+This scheduled job runs the pipeline, writes the pipeline log to `/var/log/ccti-pipeline.log`, and restarts the API container so the dashboard loads the latest generated files.
+
+### 7.5 Server Migration
+
+To move CCTI to another server or restore it locally:
+
+1. Clone the repository on the target machine.
+2. Copy `.env.example` to `.env` and set the required values again. Do not commit `.env`.
+3. Configure the new server to reach the MISP API. This can be the existing cloud MISP instance or a new local/cloud MISP instance.
+4. If reusing generated demo data, copy these runtime paths from the old server:
+   - `data/misp/`
+   - `data/cleaned/`
+   - `data/recommendations/`
+   - `ner/ner_results_v3.json`
+   - `ner/ner_results_v3_normalised.json`
+   - `cti_microservice_v1/curated_threats_stix3.json`
+   - `cti_microservice_v1/vector_store/`
+5. If encrypted runtime files are reused, copy the same `CCTI_ENCRYPTION_KEY` into the new `.env`.
+6. Rebuild and start the API:
+   ```bash
+   docker compose build
+   docker compose up -d api
+   ```
+7. If generated data is not copied, run a fresh pipeline:
+   ```bash
+   ./deploy.sh
+   ```
+
+For a cloud migration, also update DNS records, Apache virtual host settings, HTTPS certificates, firewall rules, and any external MISP or Groq API keys tied to the previous host.
 
 ## 8. Troubleshooting
 

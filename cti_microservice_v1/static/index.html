@@ -173,12 +173,11 @@ input[type=text]{width:220px}
 .rec-title span{color:var(--text-muted);font-size:12px;font-weight:400;margin-left:8px}
 .overlap-pill{font-family:var(--font-mono);font-size:10px;background:var(--green-dim);border:1px solid rgba(34,197,94,.3);color:var(--green);border-radius:20px;padding:3px 12px}
 .rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
-.rec-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px 26px;position:relative;transition:border-color .2s,transform .15s;cursor:pointer;user-select:none;}
-.rec-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(58,134,255,0.15);}
-.rec-card::after{content:"▸ View Details";position:absolute;bottom:8px;right:14px;font-size:9px;font-family:var(--font-mono);color:var(--accent);opacity:0;transition:opacity .2s;pointer-events:none;}
-.rec-card:hover::after{opacity:1;}
-
-.rec-top{position:relative;}
+.rec-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px 42px;position:relative;overflow:hidden;transition:border-color .2s,transform .15s,box-shadow .2s;cursor:pointer;user-select:none}
+.rec-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(58,134,255,0.15)}
+.rec-card:focus{outline:1px solid var(--accent);outline-offset:2px}
+.rec-detail-btn{position:absolute;right:18px;bottom:14px;font-family:var(--font-mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;background:var(--bg3);border:1px solid var(--border-hi);color:var(--accent);border-radius:var(--r);padding:5px 9px;cursor:pointer;transition:all .15s}
+.rec-detail-btn:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--text-primary)}
 .rec-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative;z-index:1}
 .rec-rank-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:600;flex-shrink:0}
 .rank-critical{background:var(--red-dim);color:var(--red)}
@@ -201,6 +200,32 @@ input[type=text]{width:220px}
 .ent-actor{background:var(--red-dim);border-color:rgba(239,68,68,.25);color:var(--red)}
 .ent-tech{background:rgba(88,166,255,.08);border-color:rgba(88,166,255,.2);color:#58a6ff}
 .ent-attack{background:var(--amber-dim);border-color:rgba(245,158,11,.25);color:var(--amber)}
+
+.detail-overlay{position:fixed;inset:0;background:rgba(4,9,18,.78);z-index:1200;display:none;align-items:center;justify-content:center;padding:24px}
+.detail-overlay.open{display:flex}
+.detail-modal{width:min(1320px,96vw);max-height:88vh;background:var(--bg1);border:1px solid var(--border-hi);border-radius:var(--r-lg);box-shadow:0 20px 70px rgba(0,0,0,.65);display:flex;flex-direction:column;overflow:hidden}
+.detail-head{display:flex;align-items:flex-start;gap:14px;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.detail-kicker{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.detail-title{font-size:18px;font-weight:600;color:var(--text-primary);line-height:1.35}
+.detail-close{background:var(--bg3);border:1px solid var(--border-hi);color:var(--text-secondary);border-radius:var(--r);width:32px;height:32px;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
+.detail-close:hover{color:var(--text-primary);border-color:var(--accent)}
+.detail-body{overflow-y:auto;padding:20px 22px;display:grid;gap:16px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.detail-grid-summary{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.detail-metric{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:11px 12px}
+.detail-label{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.detail-value{font-family:var(--font-mono);font-size:13px;color:var(--text-primary);word-break:break-word}
+.detail-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.detail-section-title{font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.detail-list{display:flex;flex-wrap:wrap;gap:6px}
+.detail-text{font-size:12px;color:var(--text-secondary);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.detail-code{font-family:var(--font-mono);font-size:11px;background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:12px;max-height:180px;overflow:auto;color:var(--text-secondary);white-space:pre-wrap;word-break:break-word}
+.detail-match{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:10px;color:var(--text-secondary)}
+.detail-match:last-child{border-bottom:none}
+.detail-match-type{color:var(--accent);text-transform:uppercase;letter-spacing:.8px}
+.detail-empty{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);font-style:italic}
+.entity-group-title{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.detail-help{cursor:default;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 
 /* MITRE Heatmap Styles */
 .mitre-col { flex: 1; display: flex; flex-direction: column; gap: 4px; }
@@ -359,7 +384,7 @@ input[type=text]{width:220px}
         <div class="panel">
           <div class="panel-head">Global Overview</div>
           <div class="panel-body" style="padding:8px 14px">
-            <div class="stat-row"><span class="stat-label">Total IoCs</span><span class="stat-val" id="stat-total">–</span></div>
+            <div class="stat-row"><span class="stat-label">NER Records</span><span class="stat-val" id="stat-total">–</span></div>
             <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-critical"></div>Critical</span><span class="stat-val" id="sev-critical" style="color:var(--red)">–</span></div>
             <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-high"></div>High</span><span class="stat-val" id="sev-high" style="color:var(--amber)">–</span></div>
             <div class="stat-row"><span class="stat-label"><div class="sev-dot dot-medium"></div>Medium</span><span class="stat-val" id="sev-medium" style="color:#eab308">–</span></div>
@@ -580,7 +605,7 @@ input[type=text]{width:220px}
         <div id="recommendations-panel" class="hidden">
           <div class="rec-header">
             <div class="rec-title" id="rec-title">Curated Threats</div>
-            <div class="overlap-pill" id="overlap-pill">Overlap@10: –</div>
+            <div class="overlap-pill" id="overlap-pill">Recommendations: –</div>
           </div>
 
           <div id="org-analytics-grid-row-1" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
@@ -622,7 +647,7 @@ input[type=text]{width:220px}
           <div id="org-analytics-grid-row-3" style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-bottom: 24px;">
             <div class="chart-card" style="background: var(--bg1); border: 1px solid var(--border); padding: 16px; border-radius: var(--r-lg);">
               <h4 style="color: var(--text-primary); margin-bottom: 4px; font-family: 'Space Grotesk'; font-size: 14px;">Actor Tactics Hierarchy</h4>
-              <div style="color: var(--text-secondary); font-size: 11px; margin-bottom: 12px; font-family: var(--font-mono);">Interactive Sunburst: Adversary → Techniques</div>
+              <div style="color: var(--text-secondary); font-size: 11px; margin-bottom: 12px; font-family: var(--font-mono);">Interactive Sunburst: Adversary → Observed techniques</div>
               <div id="org-sunburst" style="width: 100%; height: 300px; overflow: hidden; border-radius: var(--r);"></div>
             </div>
 
@@ -707,6 +732,9 @@ let CURRENT_RECS = []; // populated each time loadRecommendations renders cards
 let ALL_ENTITIES = {}; 
 let DYNAMIC_PROFILES = {}; 
 let isCategoryDropdownPopulated = false;
+let CURRENT_RECOMMENDATIONS = [];
+let CURRENT_ORG_ID = "";
+let CURRENT_ORG_INDUSTRY = "";
 
 // Chart state
 let chartInstances = {};
@@ -718,6 +746,168 @@ const borderMutedColor = '#1c2d4a';
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function listChips(values, cls="ent-tech", limit=24) {
+  const arr = Array.isArray(values) ? values.filter(Boolean) : [];
+  if (!arr.length) return `<div class="detail-empty">None detected</div>`;
+  return `<div class="detail-list">${arr.slice(0, limit).map(v=>`<span class="ent-chip ${cls}">${esc(v)}</span>`).join("")}</div>`;
+}
+
+const DETAIL_GLOSSARY = {
+  "Score": "Final recommendation score after similarity, asset, MITRE, and severity weighting.",
+  "Severity": "Rule-based risk level derived from extracted CTI entities and severity multiplier.",
+  "Sector": "Industry sector of the selected organisation profile.",
+  "Event ID": "Source event identifier used to group related CTI attributes.",
+  "Category": "Original CTI/MISP category for the selected record.",
+  "Type": "Original CTI/MISP attribute type, such as vulnerability, text, or snort.",
+  "Score Breakdown": "Components that contributed to the final recommendation score.",
+  "Cosine similarity": "Text similarity between the organisation profile and the CTI record.",
+  "CPE asset boost": "Extra score when CTI entities match technologies in the organisation profile.",
+  "MITRE bonus": "Extra score when CTI techniques or actors match the organisation threat landscape.",
+  "Severity multiplier": "Multiplier applied to raise higher-severity records in the ranking.",
+  "Extracted CTI Summary": "Short summary generated from the entities extracted during NER.",
+  "MITRE Matches": "Profile threat landscape items that matched entities found in this CTI record.",
+  "Extracted Entities": "Cybersecurity entities detected by regex, dictionaries, spaCy, and optional SecBERT.",
+  "Threat Actors": "Adversary groups or campaigns identified in the CTI record.",
+  "Malware / Tools": "Malware families or attacker tools identified in the CTI record.",
+  "Technologies": "Products, platforms, or systems mentioned in the CTI record.",
+  "Techniques / Vulnerabilities": "MITRE ATT&CK techniques and CVE/vulnerability references found in the record.",
+  "IoCs / Indicators": "Observable indicators such as IPs, domains, URLs, emails, filenames, or hashes.",
+  "Source Context": "Original CTI text and metadata kept for analyst review and traceability.",
+  "Raw CTI Text": "Original CTI text used by NER, semantic scoring, and RAG retrieval.",
+};
+
+function tipText(label) {
+  return DETAIL_GLOSSARY[label] || "";
+}
+
+function helpLabel(label, cls="detail-label") {
+  const tip = tipText(label);
+  return `<div class="${cls}${tip ? " detail-help" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(label)}</div>`;
+}
+
+function flattenIocs(iocs = {}) {
+  const hashes = iocs.hashes || {};
+  return [
+    ...(iocs.ips || []),
+    ...(iocs.domains || []),
+    ...(iocs.urls || []),
+    ...(iocs.emails || []),
+    ...(hashes.md5 || []),
+    ...(hashes.sha1 || []),
+    ...(hashes.sha256 || [])
+  ];
+}
+
+function metricBox(label, value) {
+  return `<div class="detail-metric">${helpLabel(label)}<div class="detail-value">${esc(value)}</div></div>`;
+}
+
+function renderMitreMatches(matches = []) {
+  if (!Array.isArray(matches) || !matches.length) return `<div class="detail-empty">No direct MITRE match for this recommendation.</div>`;
+  const seen = new Set();
+  return matches.slice(0, 12).map(m => {
+    const type = m.match_type || m.type || "match";
+    const value = m.cti_technique || m.technique || m.org_technique || m.profile_technique || m.profile || "-";
+    const key = `${type}:${value}`.toLowerCase();
+    if (seen.has(key)) return "";
+    seen.add(key);
+    return `<div class="detail-match"><span class="detail-match-type">${esc(type)} match:</span><span>${esc(value)}</span></div>`;
+  }).join("") || `<div class="detail-empty">No direct MITRE match for this recommendation.</div>`;
+}
+
+function parseSourceFields(rawText = "") {
+  const result = {};
+  const parts = String(rawText || "").split("|").map(part => part.trim());
+  parts.forEach(part => {
+    const idx = part.indexOf(":");
+    if (idx === -1) return;
+    const key = part.slice(0, idx).trim().toLowerCase();
+    const value = part.slice(idx + 1).trim();
+    if (key === "category") result.category = value;
+    if (key === "type") result.type = value;
+    if (key === "indicator") result.indicator = value;
+  });
+  return result;
+}
+
+window.openRecommendationDetail = function(index) {
+  const rec = CURRENT_RECOMMENDATIONS[index];
+  if (!rec) return;
+
+  const entities = rec.entities || {};
+  const iocs = flattenIocs(entities.iocs);
+  const s = (rec.severity || "low").toLowerCase();
+  const org = DYNAMIC_PROFILES[CURRENT_ORG_ID]?.name || CURRENT_ORG_ID || "Selected organisation";
+  const score = Number(rec.score || 0).toFixed(1);
+  const sourceText = rec.description || rec.raw_text || rec.embedding_text || "";
+  const parsedSource = parseSourceFields(rec.raw_text || rec.embedding_text || "");
+  const category = rec.category || parsedSource.category || "-";
+  const attrType = rec.type || parsedSource.type || "-";
+
+  el("detail-modal-title").textContent = rec.title || "Recommendation detail";
+  el("detail-modal-kicker").textContent = `${org} · Rank #${rec.rank || index + 1} · Event ${rec.event_id || "unknown"}`;
+  el("detail-modal-body").innerHTML = `
+    <div class="detail-grid detail-grid-summary">
+      ${metricBox("Score", `${score} pts`)}
+      ${metricBox("Severity", rec.severity || "unknown")}
+      ${metricBox("Sector", CURRENT_ORG_INDUSTRY || "-")}
+      ${metricBox("Event ID", rec.event_id || "-")}
+      ${metricBox("Category", category)}
+      ${metricBox("Type", attrType)}
+    </div>
+
+    <div class="detail-section">
+      ${helpLabel("Score Breakdown", "detail-section-title")}
+      <div class="detail-grid">
+        ${metricBox("Cosine similarity", Number(rec.cosine_sim || 0).toFixed(3))}
+        ${metricBox("CPE asset boost", `+${Number(rec.cpe_boost || 0).toFixed(3)}`)}
+        ${metricBox("MITRE bonus", `+${Number(rec.mitre_bonus || 0).toFixed(3)}`)}
+        ${metricBox("Severity multiplier", `×${rec.severity_multiplier || 1}`)}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      ${helpLabel("Extracted CTI Summary", "detail-section-title")}
+      <div class="detail-text">${esc(entities.summary || "This recommendation matched the selected organisation profile through semantic similarity, asset context, MITRE overlap, or severity weighting.")}</div>
+    </div>
+
+    <div class="detail-section">
+      ${helpLabel("MITRE Matches", "detail-section-title")}
+      ${renderMitreMatches(rec.mitre_matches || [])}
+    </div>
+
+    <div class="detail-section">
+      ${helpLabel("Extracted Entities", "detail-section-title")}
+      <div class="detail-grid">
+        <div>${helpLabel("Threat Actors", "entity-group-title")}${listChips(entities.threat_actors, "ent-actor")}</div>
+        <div>${helpLabel("Malware / Tools", "entity-group-title")}${listChips([...(entities.malware || []), ...(entities.tools || [])], "ent-attack")}</div>
+        <div>${helpLabel("Technologies", "entity-group-title")}${listChips(entities.technologies, "ent-tech")}</div>
+        <div>${helpLabel("Techniques / Vulnerabilities", "entity-group-title")}${listChips([...(entities.attack_techniques || []), ...(entities.vulnerabilities || [])], "ent-attack")}</div>
+      </div>
+      <div style="margin-top:10px">${helpLabel("IoCs / Indicators", "entity-group-title")}${listChips(iocs, "ent-tech", 18)}</div>
+    </div>
+
+    <div class="detail-section">
+      ${helpLabel("Source Context", "detail-section-title")}
+      ${helpLabel("Raw CTI Text", "entity-group-title")}
+      <div class="detail-code">${esc(sourceText || "No source text available for this recommendation.")}</div>
+    </div>
+  `;
+  el("recommendation-detail-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+};
+
+window.closeRecommendationDetail = function() {
+  el("recommendation-detail-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+};
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && el("recommendation-detail-overlay")?.classList.contains("open")) {
+    closeRecommendationDetail();
+  }
+});
 
 function sevBadge(sev){
   const s = (sev||'unknown').toLowerCase();
@@ -1108,9 +1298,9 @@ async function loadStats(){
   try{
     const s = await getJSON(`${API()}/threats/stats${qs}`);
     el("stat-total").textContent = s.total.toLocaleString();
-    // Show raw IoC count in header alongside NER record count
+    // Show filtered attribute count in header alongside NER record count.
     if (s.raw_ioc_count && s.raw_ioc_count > 0) {
-      el('source-line').textContent = `${s.raw_ioc_count.toLocaleString()} IoCs processed  |  ${s.total.toLocaleString()} NER-enriched threat records`;
+      el('source-line').textContent = `${s.raw_ioc_count.toLocaleString()} filtered attributes  |  ${s.total.toLocaleString()} NER-enriched records`;
     }
     el("sev-critical").textContent = (s.by_severity.critical??0).toLocaleString();
     el("sev-high").textContent     = (s.by_severity.high??0).toLocaleString();
@@ -1279,7 +1469,7 @@ function renderAdvancedOrgCharts(recs) {
     let actorMap = {};
     recs.forEach(r => {
         let acts = (r.entities?.threat_actors?.length) ? r.entities.threat_actors : ["Unknown Adversary"];
-        let techs = (r.entities?.attack_techniques?.length) ? r.entities.attack_techniques : ["Unknown Vector"];
+        let techs = (r.entities?.attack_techniques?.length) ? r.entities.attack_techniques : ["Technique not observed"];
         acts.forEach(actor => {
             if (!actorMap[actor]) actorMap[actor] = { count: 0, techs: {} };
             actorMap[actor].count++;
@@ -1510,12 +1700,18 @@ async function loadRecommendations(orgId){
   try{
     const data = await getJSON(`${API()}/recommendations/${orgId}`);
     el('rec-title').innerHTML = `Curated Threats <span>Sector: ${esc(data.industry)}</span>`;
-    if(data.overlap_score != null) el('overlap-pill').textContent = `Overlap@10: ${(data.overlap_score*100).toFixed(0)}%`;
+    el('overlap-pill').textContent = data.overlap_score != null
+      ? `Overlap@10: ${(data.overlap_score*100).toFixed(0)}%`
+      : `${data.total_recommendations || data.recommendations?.length || 0} recommendations`;
     if(!data.recommendations?.length){ el('recommendation-container').innerHTML=`<div class="loading-state">No recommendations returned.</div>`; return; }
+
+    CURRENT_RECOMMENDATIONS = data.recommendations;
+    CURRENT_ORG_ID = orgId;
+    CURRENT_ORG_INDUSTRY = data.industry || "";
 
     renderOrgCharts(data.recommendations);
 
-    el('recommendation-container').innerHTML = data.recommendations.map(rec => {
+    el('recommendation-container').innerHTML = data.recommendations.map((rec, index) => {
       const totalRaw = rec.cosine_sim + rec.cpe_boost + rec.mitre_bonus;
       const cPct = totalRaw>0 ? (rec.cosine_sim/totalRaw)*100 : 0, pPct = totalRaw>0 ? (rec.cpe_boost/totalRaw)*100 : 0, mPct = totalRaw>0 ? (rec.mitre_bonus/totalRaw)*100 : 0;
       const s = (rec.severity||'low').toLowerCase();
@@ -1525,12 +1721,13 @@ async function loadRecommendations(orgId){
 
       const idx = CURRENT_RECS.length;
       CURRENT_RECS.push(rec);
-      return `<div class="rec-card" data-rec-idx="${idx}">
+      return `<div class="rec-card" data-rec-idx="${idx}" tabindex="0" role="button" aria-label="Open threat details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openThreatModal(${idx});}">
         <div class="rec-top"><div class="rec-rank-badge rank-${s}">#${rec.rank}</div>${sevBadge(rec.severity)}<span class="rec-event-id">${esc(rec.event_id||'')}</span><span class="rec-score score-${s}">${rec.score.toFixed(1)}<span style="font-size:9px;color:var(--text-muted);font-weight:400"> pts</span></span></div>
         <div class="rec-title-text">${esc(rec.title)}</div><div class="rec-summary">${esc(rec.entities?.summary||'')}</div>
         <div class="score-bar-bg"><div class="bar-cosine" style="width:${cPct.toFixed(1)}%"></div><div class="bar-cpe" style="width:${pPct.toFixed(1)}%"></div><div class="bar-mitre" style="width:${mPct.toFixed(1)}%"></div></div>
         <div class="score-breakdown"><div class="bd-item"><div class="bd-dot" style="background:#3a86ff"></div>cosine ${rec.cosine_sim.toFixed(3)}</div><div class="bd-item"><div class="bd-dot" style="background:#22c55e"></div>CPE +${rec.cpe_boost.toFixed(3)}</div><div class="bd-item"><div class="bd-dot" style="background:var(--amber)"></div>MITRE +${rec.mitre_bonus.toFixed(3)}</div><div class="bd-item" style="margin-left:auto">×${rec.severity_multiplier||1} sev</div></div>
         ${(actors||techs||atks)?`<div class="ent-row">${actors}${techs}${atks}</div>`:''}
+        <button class="rec-detail-btn" onclick="event.stopPropagation();openRecommendationDetail(${idx});">Details</button>
       </div>`;
     }).join('');
   }catch(e){ el('recommendation-container').innerHTML = `<div class="error-state">Engine Offline: ${esc(e.message)}</div>`; }
@@ -1811,6 +2008,20 @@ async function sendChat() {
   }
 }
 </script>
+
+<!-- Recommendation detail modal -->
+<div id="recommendation-detail-overlay" class="detail-overlay" onclick="if(event.target===this) closeRecommendationDetail();">
+  <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="detail-head">
+      <div>
+        <div id="detail-modal-kicker" class="detail-kicker">Recommendation detail</div>
+        <div id="detail-modal-title" class="detail-title">Recommendation detail</div>
+      </div>
+      <button class="detail-close" onclick="closeRecommendationDetail()" aria-label="Close recommendation details">×</button>
+    </div>
+    <div id="detail-modal-body" class="detail-body"></div>
+  </div>
+</div>
 
 <!-- Floating chat bubble -->
 <button id="chat-fab" onclick="toggleChat()" title="SOC AI Analyst">
