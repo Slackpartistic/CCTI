@@ -50,8 +50,6 @@ models/
 Machine learning/secbert_cti_model_final/model.safetensors
 Machine learning/secbert_cti_model_final/training_args.bin
 
-# Claude Code internal session state
-.claude/
 
 Machine learning/secbert_cti_model_final/checkpoint-*
 Machine learning/combined_train_data.json
@@ -70,5 +68,3 @@ _patch_modal.py
 Presentation recordings/
 Sprint Meetings/
 
-# Unpacked Word doc working directory
-report_unpacked/
