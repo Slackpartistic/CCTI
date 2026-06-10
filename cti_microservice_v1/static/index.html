@@ -487,7 +487,6 @@ input[type=text]{width:220px}
           <select class="org-select" id="filter-org">
             <option value="">⬡ Global View — Raw Intelligence Feed</option>
             <option value="analytics">⬡ Global Analytics Dashboard</option>
-            <option value="chat">⬡ SOC AI Chat</option>
           </select>
         </div>
         <div id="generic-filters" style="display:flex;gap:10px;align-items:flex-end">
@@ -1414,7 +1413,6 @@ async function loadOrgDropdown(){
     let html = [
       '<option value="">⬡ Global View — Raw Intelligence Feed</option>',
       '<option value="analytics">⬡ Global Analytics Dashboard</option>',
-      '<option value="chat">⬡ SOC AI Chat</option>'
     ].join("");
 
     profiles.forEach(p=>{
