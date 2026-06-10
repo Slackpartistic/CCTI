@@ -8,6 +8,9 @@ x-ccti-common: &ccti-common
     - ./ner:/app/ner
     - ./cti_microservice_v1/curated_threats_stix3.json:/app/cti_microservice_v1/curated_threats_stix3.json
     - ./cti_microservice_v1/vector_store:/app/cti_microservice_v1/vector_store
+    - ./cti_microservice_v1/static:/app/cti_microservice_v1/static
+    - ./cti_microservice_v1/rag_engine.py:/app/cti_microservice_v1/rag_engine.py
+    - ./cti_microservice_v1/api.py:/app/cti_microservice_v1/api.py
 
 services:
   api:

@@ -162,10 +162,10 @@ CCTI/
 │   ├── api.py                    # Full API with RAG engine
 │   ├── dashboard_only.py         # Lightweight server (dashboard only)
 │   ├── threats_endpoints.py      # All REST endpoints
-│   ├── rag_engine.py             # RAG Q&A engine (ChromaDB + LLM)
+│   ├── rag_engine.py             # RAG Q&A engine (two-pass retrieval: org metadata sort + semantic search)
 │   ├── data_ingestor.py          # Ingests STIX + recommendations into ChromaDB
 │   ├── config.py                 # Environment-variable configuration
-│   └── static/index.html         # Frontend dashboard (Chart.js + Plotly)
+│   └── static/index.html         # Frontend dashboard (Chart.js + Plotly; clickable threat cards with AI analysis)
 │
 ├── Profiling/                    # Organisation profiles
 │   ├── Schemas/                  # JSON schema for profiles
@@ -213,7 +213,7 @@ The exact counts vary with the latest MISP fetch, filtering output, NER results,
 | Cross-org differentiation | Energy vs Healthcare overlap: 0% |
 | IoCs processed | 669,274 |
 | NER-enriched records | 5,085 |
-| ChromaDB chunks ingested | 1,254 (STIX + recommendations) |
+| ChromaDB chunks ingested | 14,429 (STIX indicators + curated recommendations) |
 
 ---
 
